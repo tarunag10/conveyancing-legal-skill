@@ -1,3 +1,14 @@
+# 0.5.1 — 29 November 2026 (property category regression and distribution reconciliation)
+
+- Updated the existing exact profile-count regression assertion from 28 to 38 following the v0.5.0 expansion; no earlier assertions were removed.
+- Aligned the portable and compatibility plugin manifests, Python package/runtime versions, README and feature inventory. Private ChatGPT and GitHub source distribution are separate from the public release ZIP.
+
+# 0.5.0 — 29 November 2026 (specialist property categories)
+
+- Added ten profiles, preserving all previous 28 profiles and the existing 15 stages; mapped the requested 15 property categories including separate equity release and remortgage.
+- Added a dedicated specialist skill, router entry, detailed practice playbook, blank evidence and statutory event review worksheet and focused tests.
+- Added source pointers and point-of-use jurisdiction, commencement, lender, prescribed-form and human review gates; no new blanket legal verification or sign-off is claimed.
+
 # 0.4.11 — 29 November 2026 (unreleased: TR1 panel 6 validation)
 
 - Expanded the 23 November HM Land Registry TR1 panel 6 clarification with the complete address combinations, official rule references and verified current Word/PDF attachment hashes.
