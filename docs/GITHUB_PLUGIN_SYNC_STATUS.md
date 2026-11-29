@@ -29,7 +29,7 @@ This is a **source synchronization**, not confirmation that a legal notice has b
 
 The GitHub repository is public: only neutral precedents and existing repository material were included; matter-specific client details and bank information must not be committed.
 
-The local master DOCX integrity and structural checks passed. Further GitHub CI status, where available, must be checked independently after pushing.
+The local master DOCX integrity and structural checks passed. GitHub CI must be checked after pushing; this release record does not imply legal approval.
 
 
 ## 27 November 2026 scoped TA form update
@@ -38,10 +38,10 @@ The private EW Conveyancing Legal plugin has been updated to **v0.4.9**. This re
 
 This is a scoped content sync, not a fresh whole-package inventory reconciliation. Existing plugin-only and repository-only files are not all reconciled by this update. The licensed TA6 and TA7 binaries were not inspected; their catalogue flags remain unverified. No solicitor approval or issue closure is recorded.
 
-## 29 November 2026 release candidate
+## 29 November 2026 release
 
-The repository's release candidate is v0.4.10. When this candidate was prepared, the private ChatGPT plugin was v0.4.9; the plugin and the public GitHub ZIP are separate distribution channels. The newer package adds the 23 November HM Land Registry TR1 panel 6 care-of address clarification and a dated check of UK Finance's handbook structure and voluntary status. No lender-specific instruction set was comprehensively checked, no proprietary licensed forms were inspected, and no solicitor approval is recorded. See `docs/source-verification/2026-11-29-tr1-and-lender-handbook.md`.
+The GitHub release v0.4.10 publishes the reconciled Python and local plugin manifests, current README, TR1 panel 6 care-of address update, and the UK Finance lender requirements review dated 28 November. The private ChatGPT plugin was separately updated to v0.4.10. This scoped sync does not claim that every lender-specific instruction was verified: some Handbook content requires authorised access and current offers/case documents remain controlling. No proprietary licensed forms were inspected and no qualified solicitor approval is recorded. See `docs/source-verification/2026-11-28-uk-finance-lender-requirements.md` and `docs/source-verification/2026-11-29-tr1-and-lender-handbook.md`.
 
 ## 29 November 2026 private plugin alignment
 
-The private EW Conveyancing Legal plugin was updated separately to **v0.4.10** after the package reconciliation. The update aligned the root and Codex plugin manifests, Python package metadata and runtime version, README/changelog, TR1 catalogue and field guide, dated TR1/UK Finance source records, and the new source-verification note. The update used an overlay and did not delete files, so existing plugin-only files and binary assets were retained. The plugin remains **private**. This does not publish a GitHub release or assert legal approval; point-of-use checks and human review remain necessary.
+The private EW Conveyancing Legal plugin was updated separately to **v0.4.10** after the package reconciliation. The update aligned the root and Codex plugin manifests, Python package metadata and runtime version, README/changelog, TR1 catalogue and field guide, dated TR1/UK Finance source records, and the new source-verification note. The update used an overlay and did not delete files, so existing plugin-only files and binary assets were retained. The plugin remains **private**. The GitHub release was published separately; neither distribution asserts legal approval. Point-of-use checks and human review remain necessary.

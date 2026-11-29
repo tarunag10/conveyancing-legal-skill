@@ -1,9 +1,12 @@
-# 0.4.10 — 29 November 2026 (release candidate; unreleased)
+# 0.4.10 — 29 November 2026 (lender requirements review and distribution release)
 
-- Reconciled Python and local plugin package manifests at 0.4.10; corrected README release/installation guidance and added release-time manifest checks. The private ChatGPT plugin was v0.4.9 when this candidate was prepared and is managed as a separate distribution.
+- Reconciled Python and local plugin package manifests at 0.4.10; corrected README release/installation guidance and added release-time manifest checks. The private ChatGPT plugin is a separate distribution.
 - Updated HM Land Registry TR1 form/guidance records for the 23 November 2026 panel 6 clarification that a care-of address may be used as an address for service.
-- Rechecked UK Finance's official handbook homepage and FAQ: participation is voluntary; Parts 1 and 2 are the general and lender-specific instructions; Part 3 applies to separate lender representation in England and Wales and is read with Parts 1 and 2. Individual lender requirements remain unverified and must be checked from current matter instructions.
-- Prepared a local distribution candidate with a SHA-256 checksum. This entry does not record a published GitHub release, legal sign-off, or a full source refresh.
+- Rechecked UK Finance's official handbook homepage and FAQ: participation is voluntary; Parts 1 and 2 are the general and lender-specific instructions; Part 3 applies to separate lender representation in England and Wales and is read with Parts 1 and 2.
+- Added the 28 November source-backed lender requirements review and a transaction checklist for priority searches, environmental reports, search indemnity, CoT/RoT, separate representation, advance deductions, second-charge consent, delayed completion, post-completion work and bespoke bridging.
+- Added lender-specific public examples for Santander and Together with explicit product scope and access limits. Individual lender instructions remain subject to current offer/case confirmation; no qualified solicitor approval is recorded.
+- Added regression tests. Existing remortgage reconciliation implementation and synthetic tests are unchanged.
+- Published the versioned GitHub package with a SHA-256 checksum. Package publication is not legal verification or qualified solicitor approval.
 
 # 0.4.9 — 27 November 2026 (TA6/TA7 applicability refinements)
 

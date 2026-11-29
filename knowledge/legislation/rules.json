@@ -256,17 +256,17 @@
   },
   {
     "id": "r-lender-parts",
-    "proposition": "For participating lenders, use UK Finance Part 1 and applicable lender Part 2; where separately representing the lender in England and Wales and the lender's instructions apply, use Part 3 with Parts 1 and 2. Participation is voluntary. Verify case-specific requirements for searches/indemnity, certificate of title, advance deductions and delayed completion directly against current lender instructions.",
+    "proposition": "For participating lenders, use UK Finance Part 1 and applicable lender Part 2; where separately representing the lender in England and Wales and the lender's instructions apply, use Part 3 with Parts 1 and 2. Participation is voluntary. Verify the exact product/case and its current requirements for searches/indemnity, certificate of title, advance deductions, second-charge consents, delayed completion and post-completion obligations directly against current lender instructions. If the lender or product is not covered, obtain direct/bespoke instructions.",
     "source_id": "uk-finance",
     "authority_url": "https://lendershandbook.ukfinance.org.uk/",
-    "reference": "Handbook homepage and FAQ; current lender requirements must be checked in the operative offer/instructions",
+    "reference": "Handbook homepage and FAQ; Parts 1, 2 and 3; Part 1 §§5.4, 6.1, 9, 10.1-10.11, 14; FAQ on separate representation and missing/blank Part 2",
     "authority_type": "contractual_instructions",
     "jurisdiction": "England and Wales",
     "effective_date": null,
     "applicability": "conditional_on_lender",
-    "transitional_or_scope_note": "Not every lender uses this handbook and all instruction versions are matter-specific",
+    "transitional_or_scope_note": "Part 1 contains general instructions; Part 2 is lender-specific; Part 3 is for separate lender representation in England and Wales and must be read with Parts 1 and 2. Confirm exact lender entity, product, case, offer and representation: residential instructions do not automatically govern bridging, commercial, company, buy-to-let or second-charge facilities. Distinguish environmental reports from local-search entries and verify search-insurance acceptance/limits by search type. Do not infer blanket search-insurance approval, an unqualified CoT, permission for a fee deduction, a delay grace period, or consent to a further charge. A 403, login wall, absent or blank Part 2 is an access/instruction gap, not evidence that no requirement applies; contact the instructing lender.",
     "last_verified_date": "2026-11-29",
-    "verification_status": "official_source_checked",
+    "verification_status": "official_scope_checked_product_instructions_require_live_confirmation",
     "legal_reviewer_approved": false
   },
   {

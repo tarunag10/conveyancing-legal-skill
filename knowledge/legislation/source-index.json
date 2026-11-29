@@ -266,8 +266,8 @@
     "authority_type": "contractual_instructions",
     "jurisdiction": "England and Wales",
     "last_verified_date": "2026-11-29",
-    "verification_status": "official_source_checked",
-    "scope_note": "Official homepage and FAQ reviewed 29 November 2026: Part 1 general, Part 2 lender-specific, Part 3 for separate lender representation in England and Wales read with Parts 1 and 2; participation is voluntary. Verify the live offer, lender Part 2, any applicable Part 3 and case-specific instructions. Search/indemnity, certificate of title, advance deductions and delayed completion requirements must be checked in the applicable lender instructions; this general source review does not verify any lender's individual terms.",
+    "verification_status": "official_homepage_faq_and_indexed_instructions_reviewed; authenticated_case_access_not_available",
+    "scope_note": "Homepage and FAQ reviewed 29 November 2026 confirm voluntary participation, Part 1 general, Part 2 lender-specific, and Part 3 England/Wales separate representation read with Parts 1 and 2. On 28 November, official indexed Part 1/Santander Part 2 answers and the Together §9.1 answer were reviewed for searches/environmental reports, search insurance, CoT, advance deductions and delay. The FAQ says conveyancers must register to view/search; current authenticated lender cases/products were not accessed. Confirm actual offer/case terms and ask lender where access is restricted or Part 2 absent/blank.",
     "monitor": true,
     "licence": "publisher terms apply; reference/link only",
     "effective_date": null

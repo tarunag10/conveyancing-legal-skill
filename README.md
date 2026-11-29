@@ -6,7 +6,7 @@ Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source roo
 
 # England and Wales Conveyancing Legal Skill
 
-**Release candidate:** 0.4.10 (unreleased; prepared 29 November 2026) | **Private ChatGPT plugin at candidate preparation:** 0.4.9 | **Latest published ZIP:** 0.1.9 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
+**Release:** 0.4.10 (29 November 2026) | **Private ChatGPT plugin:** 0.4.10 (separately distributed) | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, focused on purchase/borrower/lender work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
@@ -24,7 +24,7 @@ For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.
 
 ## Download the complete package
 
-The latest published source ZIP remains [v0.1.9](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.1.9). A complete v0.4.10 release candidate and SHA-256 checksum have been prepared locally but are not published. The private ChatGPT plugin was v0.4.9 when this candidate was prepared; it is a separate distribution channel. Once v0.4.10 is released, download both assets from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
+The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.4.10). Download the ZIP and its SHA-256 checksum from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT plugin is v0.4.10 and is maintained as a separate distribution channel. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
 
 **Permission is required before any use.** The ZIP does not grant a licence. Read the included `LICENSE` and [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md), and obtain prior written permission from the copyright holder for the intended use. Commercial use requires separate prior written permission. Platform installation does not amount to legal verification, professional approval, or permission to use the contents. Check current law, lender instructions, firm requirements, and the supplied research at the point of use.
 
@@ -44,7 +44,7 @@ For the Python CLI, install from that folder with the Quick start commands below
 
 ### Verify the downloaded ZIP
 
-After v0.4.10 is published, download the ZIP and its `.sha256` file from the same release. From the download directory, run `sha256sum -c conveyancing-legal-skill-v0.4.10.zip.sha256` on Linux/macOS, or compare the hash printed by `Get-FileHash .\conveyancing-legal-skill-v0.4.10.zip -Algorithm SHA256` on Windows with the value in the checksum file. Then extract the ZIP and confirm that the top-level folder contains `SKILL.md`, `LICENSE`, `README.md`, `src/`, `knowledge/`, `templates/`, and `adapters/`.
+Download the ZIP and its `.sha256` file from the same release. From the download directory, run `sha256sum -c conveyancing-legal-skill-v0.4.10.zip.sha256` on Linux/macOS, or compare the hash printed by `Get-FileHash .\conveyancing-legal-skill-v0.4.10.zip -Algorithm SHA256` on Windows with the value in the checksum file. Then extract the ZIP and confirm that the top-level folder contains `SKILL.md`, `LICENSE`, `README.md`, `src/`, `knowledge/`, `templates/`, and `adapters/`.
 
 ## Quick start (Python 3.10+)
 
