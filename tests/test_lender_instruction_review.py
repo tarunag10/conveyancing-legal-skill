@@ -13,6 +13,7 @@ class LenderInstructionReviewTests(unittest.TestCase):
         cls.rule = next(row for row in cls.rules if row["id"] == "r-lender-parts")
         cls.source_index = json.loads((ROOT / "knowledge/legislation/source-index.json").read_text(encoding="utf-8"))
         cls.source = next(row for row in cls.source_index if row["id"] == "uk-finance")
+        cls.terms = next(row for row in cls.source_index if row["id"] == "uk-finance-terms")
         cls.practice = (ROOT / "knowledge/lenders/README.md").read_text(encoding="utf-8").lower()
         cls.skill = (ROOT / "skills/lender-certificates/SKILL.md").read_text(encoding="utf-8").lower()
         cls.checklist = (ROOT / "templates/LENDER_TRANSACTION_CHECKLIST.md").read_text(encoding="utf-8").lower()
@@ -34,6 +35,12 @@ class LenderInstructionReviewTests(unittest.TestCase):
         self.assertEqual("2026-11-29", self.source["last_verified_date"])
         self.assertIn("authenticated_case_access_not_available", self.source["verification_status"])
         self.assertIn("blank", self.source["scope_note"].lower())
+
+    def test_uk_finance_automated_monitor_is_disabled_under_publisher_terms(self):
+        self.assertFalse(self.source["monitor"])
+        self.assertFalse(self.terms["monitor"])
+        self.assertIn("automated_handbook_monitoring_not_authorised", self.terms["verification_status"])
+        self.assertIn("prior written consent", self.terms["scope_note"])
 
     def test_checklist_covers_requested_lender_transaction_controls(self):
         for phrase in (

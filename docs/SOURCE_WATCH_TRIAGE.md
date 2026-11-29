@@ -19,6 +19,8 @@ The first run established a raw-byte baseline; the next three runs flagged 44–
 
 Law Society TA forms pages and UK Finance Handbook pages have returned HTTP 403. **Do not bypass technical restrictions, spoof credentials, or claim monitoring coverage for those sites.** The workflow records `access_restricted` and opens a distinct review issue. A practitioner must check the official publisher using permitted firm access and document the current version and findings. An inaccessible page is not a legal change or proof of unchanged law.
 
+UK Finance's published terms prohibit automated extraction/crawling without prior written consent and restrict professional use without permission. The Handbook URL is excluded from automated monitoring (`monitor: false`) pending written permission or a publisher-authorised feed. Do not re-enable it solely because the public homepage or FAQ is reachable. Use permitted firm access or obtain current instructions directly from the lender, and record any remaining product or matter-specific verification gap.
+
 ## Reviewer decision steps
 
 For each open `Legal source review` issue:

@@ -268,8 +268,21 @@
     "last_verified_date": "2026-11-29",
     "verification_status": "official_homepage_faq_and_indexed_instructions_reviewed; authenticated_case_access_not_available",
     "scope_note": "Homepage and FAQ reviewed 29 November 2026 confirm voluntary participation, Part 1 general, Part 2 lender-specific, and Part 3 England/Wales separate representation read with Parts 1 and 2. On 28 November, official indexed Part 1/Santander Part 2 answers and the Together §9.1 answer were reviewed for searches/environmental reports, search insurance, CoT, advance deductions and delay. The FAQ says conveyancers must register to view/search; current authenticated lender cases/products were not accessed. Confirm actual offer/case terms and ask lender where access is restricted or Part 2 absent/blank.",
-    "monitor": true,
+    "monitor": false,
     "licence": "publisher terms apply; reference/link only",
+    "effective_date": null
+  },
+  {
+    "id": "uk-finance-terms",
+    "title": "UK Finance website terms of use",
+    "url": "https://lendershandbook.ukfinance.org.uk/Terms-of-use-Public",
+    "authority_type": "publisher_terms",
+    "jurisdiction": "United Kingdom",
+    "last_verified_date": "2026-11-28",
+    "verification_status": "official_publisher_terms_reviewed; automated_handbook_monitoring_not_authorised",
+    "scope_note": "UK Finance terms restrict professional use without permission and prohibit automated extraction/crawling without prior written consent. Keep Handbook automated monitoring disabled unless written permission or a publisher-authorised feed is obtained. Confirm current lender instructions through permitted firm access or directly with the lender.",
+    "monitor": false,
+    "licence": "reference/link only; no automated extraction",
     "effective_date": null
   },
   {

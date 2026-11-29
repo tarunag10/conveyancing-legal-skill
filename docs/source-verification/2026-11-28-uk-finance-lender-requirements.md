@@ -9,6 +9,8 @@
 
 The automated source monitor recorded HTTP 403 at `2026-11-24T22:35:00.617045Z`. The issue was open, had no comments, and requested publisher-approved current text plus a manual reviewer checklist when checked on 28 November. The Handbook FAQ states conveyancers must register to view/search the site and directs queries about instructions to the instructing lender. This review used public official homepage/FAQ material, publicly indexed official Part 1/Part 2 answers and direct public lender guidance. No authenticated lender account or case was accessed; no access control was bypassed. The complete current Part 1 and all product/case-specific Part 2 instructions therefore remain to be confirmed by an authorised conveyancer.
 
+UK Finance's [public Handbook terms of use](https://lendershandbook.ukfinance.org.uk/Terms-of-use-Public) were also checked on 28 November. They restrict professional use without express prior permission and prohibit automated extraction/crawling without prior written consent. Accordingly, the Handbook monitor is disabled in `source-index.json`; re-enable it only after written permission or confirmation of a publisher-authorised monitoring feed. This technical safeguard does not replace current lender verification through permitted firm access or direct lender instructions.
+
 ## Verified scope propositions
 
 | Proposition | Official evidence | Application to the skill |
