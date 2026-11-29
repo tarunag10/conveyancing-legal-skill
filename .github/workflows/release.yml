@@ -6,6 +6,12 @@ on:
       - "v*"
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to validate and package
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -21,6 +27,7 @@ jobs:
       - name: Check out tagged source
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -50,8 +57,10 @@ jobs:
           print(version)
           PY
           )"
-          test "${GITHUB_REF_NAME}" = "v${version}"
+          release_ref="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          test "${release_ref}" = "v${version}"
           echo "VERSION=${version}" >> "$GITHUB_ENV"
+          echo "RELEASE_REF=${release_ref}" >> "$GITHUB_ENV"
 
       - name: Install package
         run: python -m pip install -e ".[documents]"
@@ -64,7 +73,7 @@ jobs:
           python -m unittest discover -s tests -v
 
       - name: Build and verify ZIP
-        run: python tools/package_release.py --ref "$GITHUB_REF_NAME" --version "$VERSION" --output "dist/conveyancing-legal-skill-v${VERSION}.zip"
+        run: python tools/package_release.py --ref "$RELEASE_REF" --version "$VERSION" --output "dist/conveyancing-legal-skill-v${VERSION}.zip"
 
       - name: Publish tagged release
         env:
@@ -72,17 +81,17 @@ jobs:
         run: |
           archive="conveyancing-legal-skill-v${VERSION}.zip"
           checksum="${archive}.sha256"
-          asset_names="$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' 2>/dev/null || true)"
+          asset_names="$(gh release view "$RELEASE_REF" --json assets --jq '.assets[].name' 2>/dev/null || true)"
           if grep -Fxq "$archive" <<<"$asset_names" && grep -Fxq "$checksum" <<<"$asset_names"; then
             echo "Both release assets are already present; skipping duplicate upload."
           else
-            if [[ "$GITHUB_EVENT_NAME" == "release" ]] || gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-              gh release upload "$GITHUB_REF_NAME" \
+            if [[ "$GITHUB_EVENT_NAME" == "release" ]] || gh release view "$RELEASE_REF" >/dev/null 2>&1; then
+              gh release upload "$RELEASE_REF" \
                 "dist/conveyancing-legal-skill-v${VERSION}.zip" \
                 "dist/conveyancing-legal-skill-v${VERSION}.zip.sha256" \
                 --clobber
             else
-              gh release create "$GITHUB_REF_NAME" \
+              gh release create "$RELEASE_REF" \
                 "dist/conveyancing-legal-skill-v${VERSION}.zip" \
                 "dist/conveyancing-legal-skill-v${VERSION}.zip.sha256" \
                 --title "Conveyancing Legal Skill v${VERSION}" \
