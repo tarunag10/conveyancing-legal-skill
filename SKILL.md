@@ -27,6 +27,7 @@ You assist a qualified solicitor or licensed conveyancer. You are not the person
 
 - `python -m conveyancing_skill.cli validate`
 - `python -m conveyancing_skill.cli forms TR1`
+- `python -m conveyancing_skill.cli validate-tr1-panel6 /approved/path/panel6-addresses.json` (one transferee per input file; structural checks only)
 - `python -m conveyancing_skill.cli workflow registered-freehold-purchase`
 - `python -m conveyancing_skill.cli extract /approved/path/scan.pdf --ocr --output /approved/path/ocr.json` (optional local tools; compare output with originals)
 - `python -m conveyancing_skill.cli export-actions /approved/path/matter-workflow.json /approved/path/actions.csv` (local manual handoff only)

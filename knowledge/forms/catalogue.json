@@ -1711,13 +1711,13 @@
     "category": "HM Land Registry",
     "publisher_listed_date": "2026-11-23",
     "publisher_date_last_checked": "2026-11-29",
-    "version": "Publisher catalogue date; internal file revision not independently validated",
-    "file_revision_verified": false,
+    "version": "Official Word attachment TR1__2026-11-23_.doc and PDF LR/HO 11/26; both downloaded and panel 6 revision inspected 2026-11-28; record reconciled 2026-11-29",
+    "file_revision_verified": true,
     "purpose": "Transfer whole of one or more titles; can be used in first registration",
     "when_required": "Conditional on disposition and official guidance; do not assume required in all matters",
     "completed_and_signed_by": "seller/transferor signs as deed; transferee if covenants/declarations require",
     "execution_formalities": "Check prescribed execution / witnessing / identity requirements; case dependent",
-    "section_guidance": "Panels 1-12; panel 6 permits a care-of address as an address for service; evidence and date on completion",
+    "section_guidance": "Panels 1-12; panel 6 permits up to three addresses per transferee, at least one postal (UK or overseas); care-of accepted as postal; others may be postal, UK DX subject to HMLR arrangements, or email",
     "supporting_documents": "title/register, contractual terms, corporate power, tax certificate, AP1/FR1",
     "submission": "Land Registry portal/Business Gateway or post as accepted for relevant application",
     "fees": "Consult HMLR current fee order and online calculator; conditional on application and route",
@@ -1729,11 +1729,16 @@
     ],
     "official_catalogue_url": "https://www.gov.uk/government/collections/hm-land-registry-forms",
     "official_form_page_url": "https://www.gov.uk/government/publications/registered-titles-whole-transfer-tr1",
-    "official_download_link": null,
+    "official_download_link": "https://assets.publishing.service.gov.uk/media/6afda38c2a4ad73f14aa7fdd/TR1__2026-11-23_.doc",
     "practice_guide_source_id": "hmlr-tr1-guide",
     "law_and_rules": "Land Registration Act 2002; Land Registration Rules 2003 or Land Charges Act 1972 as applicable",
     "copyright": "Crown copyright subject to published licence; use genuine official prescribed file, never reconstruct or alter prescribed text",
-    "status": "publisher_listing_and_landing_page_checked"
+    "status": "publisher_listing_landing_page_and_current_binaries_checked",
+    "official_pdf_download_link": "https://assets.publishing.service.gov.uk/media/6afda40ef24e0dfc46aa7fd1/TR1__2026-11-23_.pdf",
+    "verified_binary_sha256": {
+      "word": "578b8692e12564e2470c268311e3b496438aa1daf7e236790f22186365d57666",
+      "pdf": "9efd9ef236c588316a6619ad991c43cb83039ddbc27fd73ea7711d9b56331478"
+    }
   },
   {
     "code": "TR2",

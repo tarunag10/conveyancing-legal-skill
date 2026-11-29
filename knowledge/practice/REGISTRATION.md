@@ -10,7 +10,7 @@ Use official original form; do not rebuild an imitation and submit it as prescri
 
 ## Common workflows
 
-- Transfer of whole registered estate: TR1, signed as deed where applicable, date on completion, tax compliance proof where needed and AP1. TR1 panel 7 must not be changed, including in templates.
+- Transfer of whole registered estate: TR1, signed as deed where applicable, date on completion, tax compliance proof where needed and AP1. TR1 panel 7 must not be changed, including in templates. For panel 6, validate each transferee separately: maximum three service addresses, at least one postal (UK or overseas); a care-of address is permitted as a postal address; additional addresses can be postal, UK DX (subject to HMLR's provider arrangements) or email. See `knowledge/forms/TR1_PANEL6_VALIDATION.json` and the TR1 checklist.
 - Transfer of part: TP1, sufficient plan, granted/reserved easements, retained land risks and possible discharge/release of part; AP1 and certified copies.
 - First registration: FR1 + DL in duplicate, title documents/plan, class of title, registration fee and ancillary applications. Refer PG1; originals needed for first registration subject to updated guidance.
 - Mortgage discharge: confirm actual e-DS1/DS1/DS3, cancellation and registration acceptability; check all-moneys and further charges, not just redeemed amount. Use PG31 (updated June 2026).

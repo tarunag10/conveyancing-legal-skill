@@ -4,6 +4,7 @@ Matter / title(s) / reviewer / actual review date:
 
 - [ ] Correct current official form and registration route (AP1, FR1, other as applicable)
 - [ ] Parties, names, spelling, company numbers and capacities matched to original register/deeds
+- [ ] For TR1 panel 6, each transferee's intended service addresses checked separately: no more than three; at least one postal (UK or overseas); care-of address may be postal; any other address is postal, UK DX accepted by HMLR, or email
 - [ ] Property, title number, extent and estate matched to actual official title plan/approved deed plans
 - [ ] Executed transfer/charge/deeds and attestation method reviewed against current HMLR guidance
 - [ ] Existing charges and DS1/e-DS1 or undertakings accounted for; incoming charge registered at correct rank

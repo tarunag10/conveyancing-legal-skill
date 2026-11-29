@@ -493,5 +493,20 @@
     "last_verified_date": null,
     "verification_status": "needs_provision_verification",
     "legal_reviewer_approved": false
+  },
+  {
+    "id": "r-tr1-panel6-care-of",
+    "proposition": "The current HM Land Registry TR1 panel 6 note and its guidance expressly confirm that a care-of address may be used as an address for service. Each transferee may provide up to three addresses, with at least one postal; further addresses may be postal, UK DX or email within the applicable requirements.",
+    "source_id": "hmlr-tr1-guide",
+    "authority_url": "https://www.gov.uk/government/publications/registered-titles-whole-transfer-tr1/guidance-completing-form-tr1-for-the-transfer-of-registered-property",
+    "reference": "section 3.6 and panel 6 side note; see also Land Registration Rules 2003 rule 198 and Practice Guide 55 sections 3–4",
+    "authority_type": "official_guidance",
+    "jurisdiction": "England and Wales",
+    "effective_date": null,
+    "applicability": "current_publisher_guidance",
+    "transitional_or_scope_note": "Publisher clarification dated 23 November 2026. No new or amended legislation, commencement date or transition is identified by the publication; rule 198 already provides the address framework. This records publisher guidance only and is not qualified solicitor approval.",
+    "last_verified_date": "2026-11-28",
+    "verification_status": "publisher_guidance_checked",
+    "legal_reviewer_approved": false
   }
 ]

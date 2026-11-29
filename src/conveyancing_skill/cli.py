@@ -9,11 +9,12 @@ from . import __version__
 from .engine import ROOT, LegalReviewRequired, completion, forms, load, review_matter, statutory_deadline, tax_estimate, workflow
 from .extract import extract_document
 from .source_watch import watch
+from .form_validation import validate_tr1_panel6
 
 
 def validate() -> dict:
     errors=[]; warnings=[]
-    expected=['SKILL.md','core/OPERATING_STANDARD.md','core/EVIDENCE_AND_RISK.md','core/SOURCE_POLICY.md','knowledge/forms/catalogue.json','knowledge/legislation/source-index.json','knowledge/legislation/rules.json','knowledge/legislation/tax-rates.json','knowledge/workflows/stages.json','knowledge/workflows/profiles.json','plugin.json','skills/conveyancing-legal/SKILL.md','README.md','docs/VALIDATION_AND_LIMITATIONS.md']
+    expected=['SKILL.md','core/OPERATING_STANDARD.md','core/EVIDENCE_AND_RISK.md','core/SOURCE_POLICY.md','knowledge/forms/catalogue.json','knowledge/forms/TR1_PANEL6_VALIDATION.json','knowledge/legislation/source-index.json','knowledge/legislation/rules.json','knowledge/legislation/tax-rates.json','knowledge/workflows/stages.json','knowledge/workflows/profiles.json','plugin.json','skills/conveyancing-legal/SKILL.md','README.md','docs/VALIDATION_AND_LIMITATIONS.md']
     for s in expected:
         path=ROOT/s
         if not path.is_file() or not path.stat().st_size:errors.append(f'Missing or empty: {s}')
@@ -82,6 +83,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(prog='conveyancing',description='Evidence-gated England & Wales conveyancing tools; not legal sign-off')
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    p=sub.add_parser('validate-tr1-panel6');p.add_argument('file',help='JSON object with an addresses array for one transferee')
     p=sub.add_parser('forms');p.add_argument('query')
     p=sub.add_parser('workflow');p.add_argument('profile',nargs='?');p.add_argument('--list',action='store_true')
     p=sub.add_parser('export-actions');p.add_argument('file');p.add_argument('output')
@@ -98,6 +100,10 @@ def main(argv=None):
     args=parser.parse_args(argv)
     try:
         if args.command=='validate':result=validate()
+        elif args.command=='validate-tr1-panel6':
+            record=json.loads(Path(args.file).read_text(encoding='utf8'))
+            errors=validate_tr1_panel6(record.get('addresses') if isinstance(record,dict) else None)
+            result={'status':'FAIL' if errors else 'PASS','errors':errors,'disclaimer':'Structural panel 6 checks only; this does not establish address authenticity, authority, complete form validity or readiness to register.'}
         elif args.command=='forms':result=forms(args.query)
         elif args.command=='workflow':result=load('knowledge/workflows/profiles.json') if args.list else workflow(args.profile or '')
         elif args.command=='export-actions':

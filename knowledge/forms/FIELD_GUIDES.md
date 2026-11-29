@@ -11,7 +11,7 @@
 | 3 Date | Actual completion confirmation | Leave **blank until completion**; not exchange date |
 | 4 Transferor(s) | Current register or legal authority of successor / PR | Exact full names, corporate status, power of attorney evidence |
 | 5 Transferee(s) | Signed client instructions and CDD | Full legal names, company number/other required corporate details |
-| 6 Address(es) for service | Express instructions from each transferee | Up to three service addresses per transferee; one must be postal. A care-of address may be used. Verify addresses and client instructions. |
+| 6 Address(es) for service | Express instructions from each transferee | Per transferee, enter up to three addresses; at least one must be postal (UK or overseas, postcode where applicable). A care-of address is permitted as a postal address. Any additional address may be postal, a UK DX box (subject to HMLR's arrangements), or email. Validate each transferee separately. |
 | 7 Transfer | PRESCRIBED text | **Do not add to or amend** |
 | 8 Consideration | Contract price and settlement terms | Distinguish price/other consideration/gift; avoid assumption |
 | 9 Title guarantee | Agreed contract and special conditions | Full/limited guarantee according to legal instructions; any modification agreed and correctly recorded |
@@ -20,6 +20,8 @@
 | 12 Execution | Genuine signatures and prescribed execution block | Correct witnesses/corporate authority; no false attestation |
 
 Authority: https://www.gov.uk/government/publications/registered-titles-whole-transfer-tr1/guidance-completing-form-tr1-for-the-transfer-of-registered-property
+
+The publisher updated the TR1 form and its guidance on 23 November 2026. The amendment clarifies that a care-of address can be used as an address for service; it does not change the existing statutory address framework. No transitional rule or implementation cut-off is stated. Use the current official form at the point of preparation and check the application-specific position. See `knowledge/forms/TR1_PANEL6_VALIDATION.json` and `docs/source-verification/2026-11-28-hmlr-tr1.md`.
 
 ## TP1
 

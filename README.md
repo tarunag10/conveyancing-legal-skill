@@ -1,12 +1,12 @@
 # Conveyancing skill
 
-The 9 November 2026 review and limitations are recorded in `docs/REVIEW_2026-11-09.md`. The package includes 98 form entries, 52 source records, 33 rule records, 28 workflow profiles and 15 stages. Counts describe inventory, not live legal verification. Source-check dates have not been refreshed wholesale.
+The 9 November 2026 review and limitations are recorded in `docs/REVIEW_2026-11-09.md`. The package includes 98 form entries, 55 source records, 34 rule records, 28 workflow profiles and 15 stages. Counts describe inventory, not live legal verification. Source-check dates have not been refreshed wholesale.
 
 Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source root. Python wheels also include the reference bundle. GitHub has verification and scheduled source-watch workflows; the installed plugin does not itself run those workflows. Host adapters are provided for convenience; their presence does not prove host integration testing. See `docs/PRACTITIONER_HANDOFF.md` for matter records, source review and host acceptance.
 
 # England and Wales Conveyancing Legal Skill
 
-**Release:** 0.4.10 (29 November 2026) | **Private ChatGPT plugin:** 0.4.10 (separately distributed) | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
+**Main-branch release candidate:** 0.4.11 (unpublished) | **Private ChatGPT plugin:** 0.4.11 (separately distributed) | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, focused on purchase/borrower/lender work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
@@ -16,15 +16,15 @@ For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.
 
 - 15 stages for intake, CDD/AML, title, searches, enquiries, finance, reporting, exchange, completion, tax, registration and closing. Each workflow output includes stage-specific deliverables and fillable evidence, findings, actions, client/lender decisions and human-review records. **28 transaction profiles**, including commercial, auction, unregistered, bridging, corporate, transfers, shared ownership and development.
 - 9 substantial practice modules and a registered/unregistered title risk-review protocol. An explicit risk scheme R0–R4 and evidence trace requirements.
-- **98 indexed forms**, their official provider page or directory, verification status, general execution/filing considerations and specific first-priority panel guides. The binary versions and numerous individual form paragraphs remain **unverified**: no PDF/Word facsimiles are included.
-- **52 authoritative source records** and **33 indexed legal rules** with a general 27 October 2026 research baseline and separately dated source checks. The source directory is **not** an assurance that all legislation is current at the later point of use.
+- **98 indexed forms**, their official provider page or directory, verification status, general execution/filing considerations and specific first-priority panel guides. Most binary versions and numerous individual form paragraphs remain **unverified**; the current TR1 Word and PDF attachments were inspected on 28 November. No form facsimiles are included.
+- **55 authoritative source records** and **34 indexed legal rules** with a general 27 October 2026 research baseline and separately dated source checks. The source directory is **not** an assurance that all legislation is current at the later point of use.
 - UK Finance Handbook checks, lender condition extractor workflow, conveyancing pre-completion/auction workflow and case-specific lender-reporting flags. Bank confirmations, actual Handbook Part 2 requirements and certificate sign-off cannot be automatically inferred.
 - Python standard-library completion statement, deadline and restricted tax calculation functions; optional PDF/DOCX extraction and evidence-controlled DOCX changes with exact logs.
 - GitHub Actions unit tests and a scheduled read-only source watch. A detected source change is a review item, not an automatic legal update.
 
 ## Download the complete package
 
-The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.4.10). Download the ZIP and its SHA-256 checksum from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT plugin is v0.4.10 and is maintained as a separate distribution channel. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
+The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.4.10). Download the ZIP and its SHA-256 checksum from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT plugin is v0.4.11 and is maintained as a separate distribution channel. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
 
 **Permission is required before any use.** The ZIP does not grant a licence. Read the included `LICENSE` and [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md), and obtain prior written permission from the copyright holder for the intended use. Commercial use requires separate prior written permission. Platform installation does not amount to legal verification, professional approval, or permission to use the contents. Check current law, lender instructions, firm requirements, and the supplied research at the point of use.
 
@@ -40,7 +40,7 @@ The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/convey
 | **Gemini CLI** | Open the extracted repository root. The `.gemini/skills/` entrypoint and `GEMINI.md` provide the project instructions. |
 | **Claude Desktop and other supported agents** | Use the host's current Agent Skills or project-knowledge interface. Add the canonical root `SKILL.md` and the relevant linked repository files; retain the extracted directory layout when the host can access files. The repository ZIP is not a standalone skill-folder ZIP. Check the host's current documentation for its supported import method. |
 
-For the Python CLI, install from that folder with the Quick start commands below. Run `python -m conveyancing_skill.cli validate` (or `conveyancing validate` after installation) to check the local package. To run the test suite, use `PYTHONPATH=src python -m unittest discover -s tests -v`. These checks validate package structure and software behaviour only. They do not verify legal correctness for a live matter or provide professional sign-off.
+For the Python CLI, install from that folder with the Quick start commands below. Run `python -m conveyancing_skill.cli validate` (or `conveyancing validate` after installation) to check the local package. TR1 panel 6 address sets can be structurally checked per transferee using `validate-tr1-panel6` and a JSON file containing an `addresses` array; this does not verify address authenticity or legal readiness. To run the test suite, use `PYTHONPATH=src python -m unittest discover -s tests -v`. These checks validate package structure and software behaviour only. They do not verify legal correctness for a live matter or provide professional sign-off.
 
 ### Verify the downloaded ZIP
 

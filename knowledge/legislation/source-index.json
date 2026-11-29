@@ -137,7 +137,7 @@
     "jurisdiction": "England and Wales",
     "last_verified_date": "2026-11-29",
     "verification_status": "official_source_checked",
-    "scope_note": "Publisher updated form/guidance on 23 November 2026; panel 6 side note clarifies a care-of address may be used as an address for service. Verify the current form and guidance at use.",
+    "scope_note": "Publisher updated form/guidance on 23 November 2026; panel 6 side note clarifies a care-of address may be used as an address for service. Current Word and PDF attachments were inspected 28 November; address combinations and transition position checked against official guidance and Rule 198; rechecked 29 November.",
     "monitor": true,
     "licence": "publisher terms apply; reference/link only",
     "effective_date": null
@@ -150,7 +150,7 @@
     "jurisdiction": "England and Wales",
     "last_verified_date": "2026-11-29",
     "verification_status": "official_source_checked",
-    "scope_note": "Updated 23 November 2026; panel 6 permits a care-of address as an address for service. Panel 7 must not be amended; date on completion; AP1/FR1.",
+    "scope_note": "Updated 23 November 2026; section 3.6 confirms up to three addresses per transferee, at least one postal, care-of accepted, and other addresses may be postal, UK DX or email. Panel 7 remains unamended; date on completion; AP1/FR1.",
     "monitor": true,
     "licence": "publisher terms apply; reference/link only",
     "effective_date": null
@@ -686,6 +686,32 @@
     "scope_note": "Separate public notes for TA6 sixth edition. Transaction forms page recommends sharing the notes with sellers and buyers. TA6 guidance described a planned 2026 Protocol clarification; check current final Protocol before treating sending/reading the notes as mandatory.",
     "monitor": true,
     "licence": "Public guidance; transaction forms remain proprietary and supplier-licensed",
+    "effective_date": null
+  },
+  {
+    "id": "hmlr-pg55",
+    "title": "Practice guide 55: address for service",
+    "url": "https://www.gov.uk/government/publications/address-for-service-pg55/practice-guide-55-address-for-service",
+    "authority_type": "official_guidance",
+    "jurisdiction": "England and Wales",
+    "last_verified_date": "2026-11-28",
+    "verification_status": "official_source_checked",
+    "scope_note": "Page last updated 18 May 2026. Sections 3–4 accept a care-of address and explain postal, UK DX and email address combinations; UK DX must be with a provider covered by HMLR arrangements.",
+    "monitor": true,
+    "licence": "publisher terms apply; reference/link only",
+    "effective_date": null
+  },
+  {
+    "id": "hmlr-lrr-198",
+    "title": "Land Registration Rules 2003, rule 198: address for service",
+    "url": "https://www.legislation.gov.uk/uksi/2003/1417/article/198",
+    "authority_type": "legislation",
+    "jurisdiction": "England and Wales",
+    "last_verified_date": "2026-11-28",
+    "verification_status": "official_source_checked",
+    "scope_note": "Rule 198(3) requires a postal address, whether or not in the UK; rules 198(4), (7)–(9) provide up to two additional postal, qualifying UK DX or electronic addresses. Checked to distinguish publisher clarification from legislation.",
+    "monitor": true,
+    "licence": "legislation.gov.uk terms apply; reference/link only",
     "effective_date": null
   }
 ]

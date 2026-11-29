@@ -9,7 +9,7 @@
 - [ ] All lender conditions and reporting/consents, insurance and COT accepted as required
 - [ ] Sufficient cleared client and lender funds actually verified by authorised staff
 - [ ] Seller completion statement approved and independently reconciled
-- [ ] Executed TR1/TP1/deed and any lease covenants checked in current prescribed form
+- [ ] Executed TR1/TP1/deed and any lease covenants checked in current prescribed form; for TR1 panel 6, each transferee has up to three addresses, at least one postal, with care-of accepted as postal and any additional address limited to postal, UK DX or email
 - [ ] Agreed undertakings and mortgage redemption/release documents sufficient
 - [ ] Restrictions and third-party certificates/consents accounted for
 - [ ] Keys, vacant possession or tenancy continuation and agreed arrangements confirmed

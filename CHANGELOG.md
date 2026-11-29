@@ -1,3 +1,10 @@
+# 0.4.11 — 29 November 2026 (unreleased: TR1 panel 6 validation)
+
+- Expanded the 23 November HM Land Registry TR1 panel 6 clarification with the complete address combinations, official rule references and verified current Word/PDF attachment hashes.
+- Added a per-transferee structural validator and CLI, a dedicated panel 6 checklist, and registration/completion preflight prompts.
+- Recorded that the update clarifies the existing Rule 198 framework; no legislative amendment or transitional measure was identified.
+- Added source review and regression coverage for care-of postal addresses, the postal minimum, the three-address cap, UK DX confirmation and permitted combinations. Legal approval and GitHub issue closure remain separate human decisions.
+
 # 0.4.10 — 29 November 2026 (lender requirements review and distribution release)
 
 - Reconciled Python and local plugin package manifests at 0.4.10; corrected README release/installation guidance and added release-time manifest checks. The private ChatGPT plugin is a separate distribution.

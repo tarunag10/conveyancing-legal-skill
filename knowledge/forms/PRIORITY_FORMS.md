@@ -5,7 +5,7 @@ These are navigation prompts, not approved panel-by-panel instructions or a bina
 | Form | Potential use and review focus | Official starting point |
 |---|---|---|
 | AP1 | Change a registered title; reconcile applications, parties, documents, restrictions, identity and fee | https://www.gov.uk/government/publications/change-the-register-ap1 |
-| TR1 | Transfer whole of registered title; check parties, extent, consideration, trusts and execution | https://www.gov.uk/government/publications/registered-titles-whole-transfer-tr1 |
+| TR1 | Transfer whole of registered title; check parties, extent, consideration, trusts and execution. Panel 6: per transferee, up to three addresses, at least one postal; care-of postal accepted; others may be postal, UK DX or email. | https://www.gov.uk/government/publications/registered-titles-whole-transfer-tr1 |
 | TP1 | Transfer part; inspect plan, rights and retained land, and consider lender release | https://www.gov.uk/government/publications/registered-titles-part-transfer-tp1 |
 | FR1 / DL | First registration; examine title evidence, plan and applicable original/copy requirements | https://www.gov.uk/government/publications/first-application-registration-fr1 |
 | CH1 | Legal charge; check lender’s approved instrument and requirements | https://www.gov.uk/government/publications/legal-charges-registration-ch1 |
