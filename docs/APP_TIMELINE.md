@@ -3,7 +3,7 @@
 **Repository/package update:** 28 October 2026  
 **Latest published release:** 0.1.9 (`v0.1.9`)
 
-**Current development package:** 0.1.10 (unreleased)
+**Release candidate:** 0.4.10 (unreleased; prepared 29 November 2026)
 
 **General legal research baseline:** 27 October 2026
 
@@ -26,7 +26,8 @@ For the detailed matter sequence, see [`PRACTICAL_MATTER_WORKFLOW.md`](PRACTICAL
 
 | Date | What it records |
 |---|---|
-| 27 October 2026 | Legal research reference date for the current source registry and rules. It is not an assurance that the material remains current after that date. |
+| 27 October 2026 | General legal research reference date for the source registry and rules. Individual later source checks are dated separately; this is not an assurance that all material is current. |
+| 29 November 2026 | Prepared release candidate 0.4.10. HM Land Registry TR1 guidance and the UK Finance Handbook framework were checked and recorded separately. This is not a full legal-content review or professional approval. |
 | 28 October 2026 | Version 0.1.0 published as a downloadable GitHub release; installation and distribution guidance recorded. No new legal research baseline is claimed by the packaging update. |
 | 2 November 2026 | Development package version advanced to 0.1.2 for post-release maintenance. This is not a new full legal research baseline. |
 | 2 November 2026 | Workflow output records added for all 15 stages in development package 0.1.3. No new legal research baseline is claimed. |

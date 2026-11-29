@@ -121,17 +121,17 @@
   },
   {
     "id": "r-tr1-prescribed",
-    "proposition": "TR1 panel 7 must not be amended; panel 3 is completion date",
+    "proposition": "TR1 panel 7 must not be amended; panel 3 is completion date; panel 6 permits a care-of address as an address for service",
     "source_id": "hmlr-tr1-guide",
     "authority_url": "https://www.gov.uk/government/publications/registered-titles-whole-transfer-tr1/guidance-completing-form-tr1-for-the-transfer-of-registered-property",
-    "reference": "3.3 and 3.7",
+    "reference": "3.3, 3.6 and 3.7",
     "authority_type": "official_guidance",
     "jurisdiction": "England and Wales",
     "effective_date": null,
     "applicability": "applicable_guidance",
     "transitional_or_scope_note": "Do not fill completion date in advance",
-    "last_verified_date": "2026-10-27",
-    "verification_status": "checked_at_reference_date",
+    "last_verified_date": "2026-11-29",
+    "verification_status": "official_source_checked",
     "legal_reviewer_approved": false
   },
   {
@@ -256,17 +256,17 @@
   },
   {
     "id": "r-lender-parts",
-    "proposition": "Use UK Finance Part 1 and applicable lender Part 2; Part 3 if separate lender representation",
+    "proposition": "For participating lenders, use UK Finance Part 1 and applicable lender Part 2; where separately representing the lender in England and Wales and the lender's instructions apply, use Part 3 with Parts 1 and 2. Participation is voluntary. Verify case-specific requirements for searches/indemnity, certificate of title, advance deductions and delayed completion directly against current lender instructions.",
     "source_id": "uk-finance",
     "authority_url": "https://lendershandbook.ukfinance.org.uk/",
-    "reference": "Handbook homepage",
+    "reference": "Handbook homepage and FAQ; current lender requirements must be checked in the operative offer/instructions",
     "authority_type": "contractual_instructions",
     "jurisdiction": "England and Wales",
     "effective_date": null,
     "applicability": "conditional_on_lender",
     "transitional_or_scope_note": "Not every lender uses this handbook and all instruction versions are matter-specific",
-    "last_verified_date": "2026-10-27",
-    "verification_status": "checked_at_reference_date",
+    "last_verified_date": "2026-11-29",
+    "verification_status": "official_source_checked",
     "legal_reviewer_approved": false
   },
   {

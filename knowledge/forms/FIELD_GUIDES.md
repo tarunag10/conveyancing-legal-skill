@@ -2,7 +2,7 @@
 
 **Never substitute this guide for the current HMLR form and instructions.** Publisher date and last-checked date are stored in `catalogue.json`; binary attachments and exact blank Word layout must be checked when preparing individual forms. These are paraphrased workflow prompts, not a reproduction of prescribed language.
 
-## TR1 whole transfer: official HMLR guidance updated 23 January 2024
+## TR1 whole transfer: official HMLR guidance updated 23 November 2026
 
 | Panel | Populate only from | Validation |
 |---|---|---|
@@ -11,7 +11,7 @@
 | 3 Date | Actual completion confirmation | Leave **blank until completion**; not exchange date |
 | 4 Transferor(s) | Current register or legal authority of successor / PR | Exact full names, corporate status, power of attorney evidence |
 | 5 Transferee(s) | Signed client instructions and CDD | Full legal names, company number/other required corporate details |
-| 6 Address(es) for service | Express instructions from each transferee | Verify current valid correspondence address(es) |
+| 6 Address(es) for service | Express instructions from each transferee | Up to three service addresses per transferee; one must be postal. A care-of address may be used. Verify addresses and client instructions. |
 | 7 Transfer | PRESCRIBED text | **Do not add to or amend** |
 | 8 Consideration | Contract price and settlement terms | Distinguish price/other consideration/gift; avoid assumption |
 | 9 Title guarantee | Agreed contract and special conditions | Full/limited guarantee according to legal instructions; any modification agreed and correctly recorded |

@@ -37,3 +37,7 @@ The local master DOCX integrity and structural checks passed. Further GitHub CI 
 The private EW Conveyancing Legal plugin has been updated to **v0.4.9**. This repository update aligns the TA6/TA7 source review, rule, catalogue and affected workflow guidance, with the same plugin version in both package manifests. The dated source-verification record is at `docs/source-verification/2026-11-27-law-society-ta-forms.md`.
 
 This is a scoped content sync, not a fresh whole-package inventory reconciliation. Existing plugin-only and repository-only files are not all reconciled by this update. The licensed TA6 and TA7 binaries were not inspected; their catalogue flags remain unverified. No solicitor approval or issue closure is recorded.
+
+## 29 November 2026 release candidate
+
+The repository's release candidate is v0.4.10. This local package reconciliation does not update the private ChatGPT plugin, which remains v0.4.9 until separately synchronized. The newer package adds the 23 November HM Land Registry TR1 panel 6 care-of address clarification and a dated check of UK Finance's handbook structure and voluntary status. No lender-specific instruction set was comprehensively checked, no proprietary licensed forms were inspected, and no solicitor approval is recorded. See `docs/source-verification/2026-11-29-tr1-and-lender-handbook.md`.

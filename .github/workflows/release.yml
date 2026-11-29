@@ -28,9 +28,28 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Confirm release tag matches package version
+      - name: Confirm release tag and distribution manifests match
         run: |
-          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          version="$(python - <<'PY'
+          import json, re, sys, tomllib
+          from pathlib import Path
+          version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          manifests = [json.loads(Path(p).read_text())["version"] for p in ("plugin.json", ".codex-plugin/plugin.json")]
+          if any(item != version for item in manifests):
+              raise SystemExit(f"Distribution manifest versions differ: pyproject={version}, plugins={manifests}")
+          sys.path.insert(0, "src")
+          from conveyancing_skill import __version__
+          if __version__ != version:
+              raise SystemExit(f"Runtime version {__version__} does not match package metadata {version}")
+          changelog = Path("CHANGELOG.md").read_text()
+          readme = Path("README.md").read_text()
+          if not re.search(rf"^# {re.escape(version)}(?:\s|—)", changelog, re.M):
+              raise SystemExit("CHANGELOG.md does not start with the package version")
+          if version not in readme:
+              raise SystemExit("README.md does not mention the package version")
+          print(version)
+          PY
+          )"
           test "${GITHUB_REF_NAME}" = "v${version}"
           echo "VERSION=${version}" >> "$GITHUB_ENV"
 

@@ -1,3 +1,10 @@
+# 0.4.10 — 29 November 2026 (release candidate; unreleased)
+
+- Reconciled Python and local plugin package manifests at 0.4.10; corrected README release/installation guidance and added release-time manifest checks. The private ChatGPT plugin remains at 0.4.9 until separately synchronized.
+- Updated HM Land Registry TR1 form/guidance records for the 23 November 2026 panel 6 clarification that a care-of address may be used as an address for service.
+- Rechecked UK Finance's official handbook homepage and FAQ: participation is voluntary; Parts 1 and 2 are the general and lender-specific instructions; Part 3 applies to separate lender representation in England and Wales and is read with Parts 1 and 2. Individual lender requirements remain unverified and must be checked from current matter instructions.
+- Prepared a local distribution candidate with a SHA-256 checksum. This entry does not record a published GitHub release, legal sign-off, or a full source refresh.
+
 # 0.4.9 — 27 November 2026 (TA6/TA7 applicability refinements)
 
 - Tightened TA6/TA7 edition wording to use the solicitor instruction date and the publisher's already-used condition for pre-cutoff matters.
