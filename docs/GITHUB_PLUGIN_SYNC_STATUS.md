@@ -41,3 +41,7 @@ This is a scoped content sync, not a fresh whole-package inventory reconciliatio
 ## 29 November 2026 release candidate
 
 The repository's release candidate is v0.4.10. When this candidate was prepared, the private ChatGPT plugin was v0.4.9; the plugin and the public GitHub ZIP are separate distribution channels. The newer package adds the 23 November HM Land Registry TR1 panel 6 care-of address clarification and a dated check of UK Finance's handbook structure and voluntary status. No lender-specific instruction set was comprehensively checked, no proprietary licensed forms were inspected, and no solicitor approval is recorded. See `docs/source-verification/2026-11-29-tr1-and-lender-handbook.md`.
+
+## 29 November 2026 private plugin alignment
+
+The private EW Conveyancing Legal plugin was updated separately to **v0.4.10** after the package reconciliation. The update aligned the root and Codex plugin manifests, Python package metadata and runtime version, README/changelog, TR1 catalogue and field guide, dated TR1/UK Finance source records, and the new source-verification note. The update used an overlay and did not delete files, so existing plugin-only files and binary assets were retained. The plugin remains **private**. This does not publish a GitHub release or assert legal approval; point-of-use checks and human review remain necessary.
