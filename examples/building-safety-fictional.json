@@ -1,0 +1,32 @@
+{
+  "jurisdiction": "England",
+  "as_of": "2026-08-26",
+  "notice": {
+    "issue_date": "2026-07-01",
+    "received_date": "2026-07-03",
+    "receipt_ref": "Fictional receipt evidence",
+    "reply_date": "2026-08-28",
+    "notice_ref": "Fictional notice page 1",
+    "statutory_request_received_date": "2026-08-25",
+    "statutory_request_ref": "Fictional request delivery evidence",
+    "further_requested_date": "2026-10-31"
+  },
+  "history": {
+    "current_acquisition_date": "2025-03-10",
+    "current_tenant_company": true,
+    "historical_tenant_ref": "Fictional historic title and transfer"
+  },
+  "valuation_example": {
+    "sale_date": "2020-10-01",
+    "sale_price": 200000,
+    "sale_ref": "Fictional prior completion record",
+    "basis_confirmed": true,
+    "prescribed_multiplier": "1.04",
+    "multiplier_ref": "Fictional scenario: assumed verified against SI 2022/711 Schedule 2"
+  },
+  "cap_example": {
+    "full_interest_value": 500000,
+    "greater_london": true,
+    "statutory_basis_confirmed": true
+  }
+}

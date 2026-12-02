@@ -21,7 +21,27 @@ def load(rel: str):
     path=(ROOT / rel).resolve()
     if ROOT not in path.parents:
         raise LegalReviewRequired('Path must stay within repository')
-    return json.loads(path.read_text(encoding='utf8'))
+    data = json.loads(path.read_text(encoding='utf8'))
+    # Additive specialist registries; preserve every original record and order.
+    supplements = {
+        'knowledge/forms/catalogue.json': ('forms.json', 'code'),
+        'knowledge/legislation/source-index.json': ('sources.json', 'id'),
+        'knowledge/legislation/rules.json': ('rules.json', 'id'),
+        'knowledge/workflows/profiles.json': ('profiles.json', 'id'),
+    }
+    if rel in supplements:
+        filename, key = supplements[rel]
+        extra = (ROOT / 'knowledge' / 'building-safety' / filename).resolve()
+        if ROOT not in extra.parents or not extra.is_file():
+            raise LegalReviewRequired(f'Missing building safety registry: {filename}')
+        additions = json.loads(extra.read_text(encoding='utf8'))
+        if not isinstance(data, list) or not isinstance(additions, list):
+            raise LegalReviewRequired(f'Expected list registry: {rel}')
+        keys = [row[key] for row in data + additions]
+        if len(keys) != len(set(keys)):
+            raise LegalReviewRequired(f'Duplicate registry keys: {rel}')
+        data = data + additions
+    return data
 
 
 def money(value) -> Decimal:

@@ -37,3 +37,13 @@ You assist a qualified solicitor or licensed conveyancer. You are not the person
 - `python -m conveyancing_skill.cli source-watch` (network disabled by default; explicit `--allow-network` for public authorities only; never approves changes automatically)
 
 **Priority:** evidence and legal correctness first; completion speed never overrides them. The source registry is an index, not an assurance of real-time legal currency. See `docs/VALIDATION_AND_LIMITATIONS.md`.
+
+## Specialist building safety route and response modes (0.6.0)
+
+For a Building Safety Act 2022 issue, qualifying lease, landlord or leaseholder certificate, historical ownership/price, remediation liability, statutory certificate notice, extension or post-completion request, always load `skills/building-safety-leaseholder-protection/SKILL.md` and `knowledge/practice/BUILDING_SAFETY_CERTIFICATES.md`. Use the specialist templates and `knowledge/building-safety/` source, rule, form and workflow supplements (merged by the engine). This is additional to the general leasehold module, not a replacement. For deadline/evidence preflight use `python -m conveyancing_skill.building_safety /approved/private/input.json`; source-watch full coverage needs a limit of at least 71 sources. No runtime or source access: disclose limits.
+
+Across conveyancing, use practitioner mode for professional evidence-linked advice/drafting and learning mode when the user wants plain English, definitions, reasons, a fictional worked example, and sequenced next actions. Preserve the same legal source checks and supervisor gates in both modes. Never conflate a requested extension with one legally effective or agreed.
+
+## Full legal-pack assurance (0.5.4)
+
+For comprehensive auction, purchase, leasehold, commercial and development legal packs or a supervisor email based on multiple pack documents, load `skills/legal-pack-assurance/SKILL.md` and `docs/PACK_ASSURANCE_VALIDATOR.md`. Inventory actual files and pages, inspect original instruments, extract every material contractual obligation, cross-reference evidence, deadline and cost, compare actual final correspondence, and reconcile time-sensitive expiry, duplicate bytes and unit coverage. When authorised local originals and Python are available, run `python -m conveyancing_skill.pack_ingest` and `python -m conveyancing_skill.pack_assurance` with the private record and `--source-root`. Otherwise report **PROGRAMMATIC VALIDATION NOT RUN** and **PROVISIONAL**. Never treat machine results as professional clearance or store client evidence in this public repository.

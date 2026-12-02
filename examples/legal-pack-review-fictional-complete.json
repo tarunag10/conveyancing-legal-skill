@@ -1,0 +1,229 @@
+{
+  "review_type": "auction",
+  "supervisor_email_requested": true,
+  "validation_execution": "local_python",
+  "documents": [
+    {
+      "id": "D-01",
+      "name": "Example contract.pdf",
+      "status": "reviewed",
+      "total_pages": 3,
+      "reviewed_pages": [
+        1,
+        2,
+        3
+      ],
+      "visual_pages_required": [
+        3
+      ],
+      "visual_pages_reviewed": [
+        3
+      ],
+      "source_locator": "fictional uploaded source"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "risk": "R2",
+      "material": true,
+      "document_id": "D-01",
+      "locator": "p.2 cl.6",
+      "fact": "Fictional obligation",
+      "report_section": "contract_schedule",
+      "action": "raise enquiry",
+      "enquiry_or_resolution": "seek confirmation",
+      "email_location": "email section 2",
+      "evidence_status": "documented"
+    }
+  ],
+  "report_sections": {
+    "inventory": "page 1",
+    "executive_summary": "page 1",
+    "document_analysis": "page 1",
+    "contract_schedule": "page 1",
+    "title_and_deeds": "page 1",
+    "planning_and_works": "page 1",
+    "enquiries": "page 1",
+    "readiness": "page 1",
+    "recommendations": "page 1",
+    "email": "page 1"
+  },
+  "limitations": [],
+  "contract_terms": {
+    "lot_and_title": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "auction_and_contract_trigger": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "condition_versions_addenda": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "deposit_and_holder": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "buyer_premium_fees": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "completion_period": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "completion_day_definition": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "interest_and_default": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "notice_to_complete": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "search_reimbursements_and_extra_costs": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "tax_and_vat": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "insurance_risk": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "title_guarantee": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "restrictions_and_discharge": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "rights_and_covenants": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "occupation_and_vacant_possession": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "warranties_and_exclusions": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "transfer_execution": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    },
+    "purchaser_indemnities": {
+      "status": "evidenced",
+      "value": "sample provision",
+      "document_id": "D-01",
+      "locator": "p.2, cl.6",
+      "email_location": "email section 2"
+    }
+  },
+  "possible_trigger_dates": [
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "deadline_calculations": [
+    {
+      "trigger_date": "2026-12-08",
+      "business_days": 30,
+      "calculated_date": "2027-01-22",
+      "counting_convention": "exclusive_start",
+      "excluded_bank_holidays": [
+        "2026-12-25",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "verified_holiday_source": "fictional independent source confirmed for test",
+      "contract_locator": "D-01 p.2 cl.6",
+      "confirmed": false,
+      "trigger_confirmed": false
+    },
+    {
+      "trigger_date": "2026-12-09",
+      "business_days": 30,
+      "calculated_date": "2027-01-25",
+      "counting_convention": "exclusive_start",
+      "excluded_bank_holidays": [
+        "2026-12-25",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "verified_holiday_source": "fictional independent source confirmed for test",
+      "contract_locator": "D-01 p.2 cl.6",
+      "confirmed": false,
+      "trigger_confirmed": false
+    }
+  ],
+  "report_artifacts": {
+    "email_text": "Internal email [F-1] Fictional obligation plus Legal Pack Schedule",
+    "schedule_title": "Legal Pack Schedule",
+    "schedule_text": "Legal Pack Schedule [CT:deposit_and_holder] sample provision [CT:buyer_premium_fees] sample provision [CT:completion_period] sample provision [CT:interest_and_default] sample provision [CT:notice_to_complete] sample provision [CT:search_reimbursements_and_extra_costs] sample provision [CT:tax_and_vat] sample provision [CT:insurance_risk] sample provision [CT:title_guarantee] sample provision [CT:restrictions_and_discharge] sample provision [CT:rights_and_covenants] sample provision [CT:occupation_and_vacant_possession] sample provision [CT:warranties_and_exclusions] sample provision [CT:transfer_execution] sample provision [CT:purchaser_indemnities] sample provision"
+  }
+}

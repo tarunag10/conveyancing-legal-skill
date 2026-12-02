@@ -11,6 +11,8 @@ on:
       - 'src/conveyancing_skill/source_watch.py'
       - 'tools/legal_source_review.py'
       - 'knowledge/legislation/source-index.json'
+      - 'knowledge/building-safety/**'
+      - 'src/conveyancing_skill/engine.py'
 
 permissions:
   contents: read
@@ -46,7 +48,7 @@ jobs:
           PYTHONPATH: src
         run: |
           python -m conveyancing_skill.cli source-watch \
-            --allow-network --limit 60 \
+            --allow-network --limit 100 \
             --baseline source-snapshots/runtime/fingerprints.json \
             --baseline-out source-snapshots/runtime/fingerprints.json \
             --output source-snapshots/runtime/source-watch.json

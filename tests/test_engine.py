@@ -21,7 +21,7 @@ class RegistryTests(unittest.TestCase):
         self.assertGreaterEqual(res['counts']['forms'],80)
         self.assertGreaterEqual(res['counts']['sources'],40)
         self.assertEqual(15,res['counts']['stages'])
-        self.assertEqual(38,res['counts']['profiles'])
+        self.assertEqual(39,res['counts']['profiles'])
 
     def test_tr1_land_charges_and_licensed_forms_present(self):
         for name in ['TR1','TP1','FR1','DL','DS1','CH1','OC1','OC2','OS1','OS2','RX1','RX3','RX4','AN1','UN1','ID1','ID2','K15','TA6','TA7','TA10','TA13','LPE1','CPSE1']:

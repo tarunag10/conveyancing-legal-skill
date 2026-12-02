@@ -10,3 +10,5 @@ Matter ID / acting for / pack version / bid or exchange position / reviewer:
 | Funding, lender conditions and realistic exit | | | |
 | Client advice, authority and decision | | | |
 Record what is actually supplied and agreed. Escalate before a binding step; no assumed timetable or authority.
+
+**Mandatory assurance attachment for full auction packs:** `skills/legal-pack-assurance/references/EXTRACTION_AND_COVERAGE.md`. Complete its document coverage register, clause-and-cost matrix, planning/construction chronology, title burdens matrix and supervisor-email crosswalk. Do not describe this matrix alone as a complete page-by-page review.

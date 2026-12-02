@@ -1,3 +1,10 @@
+# 0.6.0 — 2 December 2026 (building safety and legal-pack assurance source sync)
+
+- Add building safety specialist skill, 16 official-source entries, 23 rules, 2 form references, 1 workflow profile, 12 neutral correspondence precedents, evidence worksheet, tracker and fictional regression cases.
+- Add separate statutory and further-agreed deadline checks, qualifying-time historical ownership review, corporate execution flags and illustrative financial protection calculations; no legal sign-off.
+- Add the intervening legal-pack assurance updates 0.5.2–0.5.4: original hash and page-count ingestion, completeness audit, material contractual terms, deadlines, time-sensitive evidence, multi-unit checks and actual correspondence crosswalk. See dedicated changelogs and validator documentation.
+- Synchronise package/manifest versions and registry counts. Expand actual GitHub source-watch coverage; retain existing lender, remortgage, release and other GitHub-only functionality. Private supplied lender terms remain private. Source synchronization does not publish a release tag or constitute legal approval.
+
 # 0.5.1 — 29 November 2026 (property category regression and distribution reconciliation)
 
 - Updated the existing exact profile-count regression assertion from 28 to 38 following the v0.5.0 expansion; no earlier assertions were removed.

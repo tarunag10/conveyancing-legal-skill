@@ -45,3 +45,7 @@ The GitHub release v0.4.10 publishes the reconciled Python and local plugin mani
 ## 29 November 2026 private plugin alignment
 
 The private EW Conveyancing Legal plugin was updated separately to **v0.4.10** after the package reconciliation. The update aligned the root and Codex plugin manifests, Python package metadata and runtime version, README/changelog, TR1 catalogue and field guide, dated TR1/UK Finance source records, and the new source-verification note. The update used an overlay and did not delete files, so existing plugin-only files and binary assets were retained. The plugin remains **private**. The GitHub release was published separately; neither distribution asserts legal approval. Point-of-use checks and human review remain necessary.
+
+## 2 December 2026 scoped sync: 0.6.0
+
+Main source candidate and private plugin version 0.6.0 align for the building safety specialist and the intervening 0.5.2–0.5.4 legal-pack assurance modules. Existing repository-only remortgage reconciliation, lender instructions, community and release automation are retained. The separately supplied private Together lender document, extracted text and dependent private skill/checklist are deliberately excluded from this public repository. No client records are included. The new source-watch configuration covers up to 100 monitored records, including the building safety supplements. No GitHub release tag or legal approval is implied. See CI for actual test results; check live sources at use.

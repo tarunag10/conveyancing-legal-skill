@@ -1,12 +1,12 @@
 # Conveyancing skill
 
-The 9 November 2026 review and limitations are recorded in `docs/REVIEW_2026-11-09.md`. The package includes 98 form entries, 55 source records, 34 rule records, 38 workflow profiles and 15 stages. Counts describe inventory, not live legal verification. Source-check dates have not been refreshed wholesale.
+The 9 November 2026 review and limitations are recorded in `docs/REVIEW_2026-11-09.md`. The package includes 100 form entries, 71 source records, 57 rule records, 39 workflow profiles (including additive building safety supplements) and 15 stages. Counts describe inventory, not live legal verification. Source-check dates have not been refreshed wholesale.
 
 Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source root. Python wheels also include the reference bundle. GitHub has verification and scheduled source-watch workflows; the installed plugin does not itself run those workflows. Host adapters are provided for convenience; their presence does not prove host integration testing. See `docs/PRACTITIONER_HANDOFF.md` for matter records, source review and host acceptance.
 
 # England and Wales Conveyancing Legal Skill
 
-**Main-branch release candidate:** 0.5.1 (unpublished) | **Private ChatGPT plugin:** 0.5.1 (separately distributed) | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
+**Main-branch release candidate:** 0.6.0 (source; no new tagged ZIP yet) | **Private ChatGPT plugin:** 0.6.0 (separately distributed) | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
@@ -14,7 +14,7 @@ For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.
 
 ## What is included
 
-- 15 stages for intake, CDD/AML, title, searches, enquiries, finance, reporting, exchange, completion, tax, registration and closing. Each workflow output includes stage-specific deliverables and fillable evidence, findings, actions, client/lender decisions and human-review records. **38 transaction profiles**, including commercial, auction, unregistered, bridging, corporate, transfers, shared ownership and development.
+- 15 stages for intake, CDD/AML, title, searches, enquiries, finance, reporting, exchange, completion, tax, registration and closing. Each workflow output includes stage-specific deliverables and fillable evidence, findings, actions, client/lender decisions and human-review records. **39 transaction profiles**, including commercial, auction, unregistered, bridging, corporate, transfers, shared ownership and development.
 - Specialist practice modules and a registered/unregistered title risk-review protocol. An explicit risk scheme R0–R4 and evidence trace requirements.
 - **98 indexed forms**, their official provider page or directory, verification status, general execution/filing considerations and specific first-priority panel guides. Most binary versions and numerous individual form paragraphs remain **unverified**; the current TR1 Word and PDF attachments were inspected on 28 November. No form facsimiles are included.
 - **55 authoritative source records** and **34 indexed legal rules** with a general 27 October 2026 research baseline and separately dated source checks. The source directory is **not** an assurance that all legislation is current at the later point of use.
@@ -28,7 +28,7 @@ For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.
 
 ## Download the complete package
 
-The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.4.10). Download the ZIP and its SHA-256 checksum from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT plugin is v0.5.1 and is maintained as a separate distribution channel. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
+The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.4.10). Download the ZIP and its SHA-256 checksum from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT plugin is v0.6.0 and is maintained as a separate distribution channel. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
 
 **Permission is required before any use.** The ZIP does not grant a licence. Read the included `LICENSE` and [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md), and obtain prior written permission from the copyright holder for the intended use. Commercial use requires separate prior written permission. Platform installation does not amount to legal verification, professional approval, or permission to use the contents. Check current law, lender instructions, firm requirements, and the supplied research at the point of use.
 
@@ -94,7 +94,7 @@ The **authoritative skill is the root `SKILL.md`**. Platform `SKILL.md` files ar
 
 1. Create a client-authorised confidential workspace outside a public repository. Never add live client documents, IDs, bank statements, matter credentials, lender offers or privileged advice to Git, CI logs or third-party AI tools without approved firm policy.
 2. Start from [`templates/matter-intake.template.json`](templates/matter-intake.template.json) in that private workspace. Use a pseudonymous matter ID, give each document a stable ID, and cite the actual document plus page/clause for every recorded fact. The template is only an intake aid; it contains no client data.
-3. Select one of 38 profiles: `conveyancing workflow --list`. Collect matter facts and documents; the default status for every stage is **outstanding**. See [`docs/PRACTICAL_MATTER_WORKFLOW.md`](docs/PRACTICAL_MATTER_WORKFLOW.md) for a step-by-step example.
+3. Select one of 39 profiles: `conveyancing workflow --list`. Collect matter facts and documents; the default status for every stage is **outstanding**. See [`docs/PRACTICAL_MATTER_WORKFLOW.md`](docs/PRACTICAL_MATTER_WORKFLOW.md) for a step-by-step example.
 4. Extract documents only when firm policy permits; compare the original, page, plan and execution with extracted text. OCR is not automatic. Record each applicable lender condition in [`templates/LENDER_CONDITION_CHECKLIST.md`](templates/LENDER_CONDITION_CHECKLIST.md), against the actual current offer/instructions.
 5. Put structured facts and source locators into the intake JSON; run `conveyancing review /private/approved/path/matter.json` for unresolved issues. Findings carry document ID/page references when supplied. An empty blocker list **never** equals clearance to exchange or complete.
 6. Check up-to-date legislation, HMLR forms, HMRC/WRA tax guidance, firm policies, lender offer and the actual applicable UK Finance Part 1/2/3 (or bespoke) instructions. Raise and record enquiries.
@@ -109,7 +109,7 @@ core/                            Evidence protocol and source policy
 knowledge/legislation/           Legislation/source registry and illustrative tax snapshots
 knowledge/forms/                 Forms catalogue, status, panel guidance
 knowledge/practice/              Specialist substantive practice modules
-knowledge/workflows/             15 stages and 38 transaction profiles
+knowledge/workflows/             15 stages and 39 transaction profiles
 templates/                       Original, non-prescribed editable text drafts
 src/conveyancing_skill/          Python CLI, extraction, output and source watcher
 schemas/                         Structured matter and source schemas
@@ -147,3 +147,6 @@ conveyancing compare-documents /path/to/title-register.pdf /path/to/transfer.doc
 
 These are deliberately **candidate** extractors, not exhaustive document readers: text-only pages and key phrases may be missed and every extracted sentence remains unverified until the solicitor checks the original. The lender-checklist command will never mark a requirement satisfied.
 
+## 0.6.0 Building safety and legal-pack assurance
+
+The [building safety specialist workflow](skills/building-safety-leaseholder-protection/SKILL.md) provides a notice/extension diary, qualifying-time evidence review, historical valuation and financial-protection illustrations, official-form routing, 12 correspondence precedents and a matter tracker. The four supplemental registries are merged by the Python loader, retaining the original records. Use `conveyancing-building-safety /approved/private/input.json` or `python -m conveyancing_skill.building_safety /approved/private/input.json`; see [the release notes](docs/BUILDING_SAFETY_RELEASE_0.6.0.md). The [0.5.4 legal-pack assurance validator](docs/PACK_ASSURANCE_VALIDATOR.md) checks evidence-linked records, original file hashes, deadline and cost calculations, unit coverage and correspondence crosswalk; use `conveyancing-pack-ingest` and `conveyancing-pack-audit` with approved local originals. All outputs remain supervised, provisional if required checks cannot be run. The scheduled source watch now allows up to 100 records and includes supplemental registry changes. No live legal approval, client records or privately supplied lender documents are published. Practitioner and learning modes retain identical evidence gates.

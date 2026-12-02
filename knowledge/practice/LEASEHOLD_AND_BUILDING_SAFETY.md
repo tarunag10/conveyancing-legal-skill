@@ -23,3 +23,7 @@ The Leasehold and Freehold Reform Act 2024 has commenced in part and prospective
 ## Output
 
 Provide lease particulars, financial obligations and arrears, consents/restrictions, building-safety applicability evidence, proposed enquiries, lender constraints, statutory timing, registration actions and a solicitor-reviewed completion decision. Distinguish disputed demands from balances actually payable.
+
+## Mandatory specialist route (0.6.0)
+
+For a certificate, notice, qualifying-lease question, historical ownership/valuation, extension, remediation liability or post-completion BSA instruction load `BUILDING_SAFETY_CERTIFICATES.md` and `../../skills/building-safety-leaseholder-protection/SKILL.md`. Apply the historical qualifying-time test, verified receipt/notice requirements, statutory and agreed deadline separation, evidence/execution checks, financial assessment and correspondence templates. Never use a present purchaser's portfolio or price to replace qualifying-time facts. Check the additional registries at `knowledge/building-safety/` and run the standalone preflight when available.

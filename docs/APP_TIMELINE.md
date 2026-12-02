@@ -1,9 +1,9 @@
 # App use and update timeline
 
-**Repository/package update:** 29 November 2026
+**Repository/package update:** 2 December 2026 (main source candidate v0.6.0)
 **Latest published release:** 0.4.10 (`v0.4.10`)
 
-**Private ChatGPT plugin:** 0.4.10 (separate distribution)
+**Private ChatGPT plugin:** 0.6.0 (separate distribution)
 
 **General legal research baseline:** 27 October 2026
 
@@ -26,6 +26,7 @@ For the detailed matter sequence, see [`PRACTICAL_MATTER_WORKFLOW.md`](PRACTICAL
 
 | Date | What it records |
 |---|---|
+| 2 December 2026 | Source sync v0.6.0 includes building safety and legal-pack validation updates; no new tagged ZIP or wholesale legal review is implied. |
 | 27 October 2026 | General legal research reference date for the source registry and rules. Individual later source checks are dated separately; this is not an assurance that all material is current. |
 | 29 November 2026 | Published package v0.4.10 with HM Land Registry TR1 guidance and the UK Finance lender requirements review recorded separately. This is not a full legal-content review or professional approval. |
 | 28 October 2026 | Version 0.1.0 published as a downloadable GitHub release; installation and distribution guidance recorded. No new legal research baseline is claimed by the packaging update. |
