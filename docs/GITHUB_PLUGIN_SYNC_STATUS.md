@@ -49,3 +49,8 @@ The private EW Conveyancing Legal plugin was updated separately to **v0.4.10** a
 ## 2 December 2026 scoped sync: 0.6.0
 
 Main source candidate and private plugin version 0.6.0 align for the building safety specialist and the intervening 0.5.2–0.5.4 legal-pack assurance modules. Existing repository-only remortgage reconciliation, lender instructions, community and release automation are retained. The separately supplied private Together lender document, extracted text and dependent private skill/checklist are deliberately excluded from this public repository. No client records are included. The new source-watch configuration covers up to 100 monitored records, including the building safety supplements. No GitHub release tag or legal approval is implied. See CI for actual test results; check live sources at use.
+
+
+## 2 December 2026 PG85 update
+
+The PG85/PG82 electronic-signing change was merged to the repository on 2 December 2026 in PR #17. The packaged `skills/conveyancing-legal/SKILL.md` launcher now routes execution-method questions to `knowledge/practice/ELECTRONIC_SIGNING.md`. The earlier note that the private ChatGPT plugin was aligned at v0.6.0 predates this update. A GitHub merge does not synchronize the separate private plugin; its current installed contents were not available for inspection or update in this workflow. Treat private-plugin PG85 synchronization as pending. Qualified solicitor review, particularly confirmation of the provider's effective date/time capture without changing the QES document, also remains pending. Issue #16 remains open.
