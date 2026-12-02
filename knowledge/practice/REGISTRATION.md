@@ -2,6 +2,8 @@
 
 **Load when:** TR1, TP1, AP1, FR1, DL, CH1, DS1, DS2, K15, OS1/OS2, restrictions, prescribed forms, requisitions and charge registration.
 
+For any electronic execution method, first use `knowledge/practice/ELECTRONIC_SIGNING.md`. Do not conflate a deed executed through Mercury/CCES under PG82 with a non-deed Notice 2 QES dispositionary document under LRA 2002 s91 or with the separate Notice 1 digital mortgage service. Keep HMLR eligibility, lender requirements and internal approval as separate evidenced gates.
+
 ## Form control
 
 Current official HMLR index is `https://www.gov.uk/government/collections/hm-land-registry-forms`. All form names and listed update dates in `knowledge/forms/catalogue.json` were checked against publisher index on 27 October 2026; that is NOT independent binary form revision verification. Retrieve the latest original Word/PDF and matching instructions when actually preparing a form. Check Land Registration Rules 2003 and HMLR PG8 (updated 14 September 2026) for prescribed execution.

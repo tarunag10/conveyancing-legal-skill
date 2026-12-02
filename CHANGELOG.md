@@ -1,3 +1,7 @@
+# Unreleased — 2 December 2026 (PG85 electronic disposition review)
+
+- Add current PG85/PG82 and rule 54C Notice 1/2 guidance, conventional deed/Mercury/CCES/QES route distinctions, transaction-specific execution preflight, monitored legal sources and regression tests. Lender conditions and solicitor approval remain separate human-reviewed gates. This is a proposed change for review; it does not constitute a release, solicitor approval, or confirmation that a separately installed private ChatGPT plugin has been updated.
+
 # 0.6.0 — 2 December 2026 (building safety and legal-pack assurance source sync)
 
 - Add building safety specialist skill, 16 official-source entries, 23 rules, 2 form references, 1 workflow profile, 12 neutral correspondence precedents, evidence worksheet, tracker and fictional regression cases.

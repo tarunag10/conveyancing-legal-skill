@@ -212,6 +212,128 @@ def execution_preflight(m:dict)->list[dict]:
                 result.append(issue('EXEC-WIT-'+ref,'Witness details/presence evidence incomplete','high',e,'Check original executed document and the correct deed formalities.','solicitor','hmlr_execution'))
         if x.get('electronic_signature') and not x.get('electronic_signing_route_reviewed'):
             result.append(issue('EXEC-ESIG-'+ref,'Electronic-signature method requires independent legal review','high',e,'Apply the relevant current HMLR practice guide and lender/transaction restrictions.','solicitor','hmlr_execution'))
+        method=x.get('signing_method')
+        def require_fields(code, fields, message):
+            missing=[field for field in fields if x.get(field) is not True]
+            if missing:
+                result.append(issue(code+'-'+ref,message,'high',e,
+                    'Record verified evidence for: '+', '.join(missing)+'. Do not infer satisfaction from a platform label or a signature image.','solicitor','hmlr_execution'))
+        if method in ('conventional_deed','qes_notice2','digital_mortgage_notice1','mercury','conveyancer_certified'):
+            if not isinstance(x.get('signing_evidence_refs'),list) or not x.get('signing_evidence_refs'):
+                result.append(issue('EXEC-EVIDENCE-'+ref,'Signing route evidence is not referenced','high',e,
+                    'Link the executed instrument, identity/authority material, platform validation and relevant approval records in approved matter storage.','solicitor','hmlr_execution'))
+            if x.get('lender_requirements_checked') is not True or x.get('lender_accepts_signing_method') is not True:
+                result.append(issue('EXEC-LENDER-'+ref,'Lender-specific signing instructions are not evidenced as satisfied','high',e,
+                    'Check the actual lender, product, offer, case and security instructions; record any bespoke approval separately from HMLR acceptance.','solicitor','lender_instructions'))
+            elif not x.get('lender_signing_decision_ref'):
+                result.append(issue('EXEC-LENDER-EVIDENCE-'+ref,'Lender signing decision has no evidence reference','high',e,
+                    'Reference the current offer/instructions or a written lender decision in approved matter storage.','solicitor','lender_instructions'))
+            if (x.get('internal_signing_approval') is not True or not x.get('internal_signing_approver')
+                    or not x.get('internal_approval_date') or not x.get('internal_approval_ref')):
+                result.append(issue('EXEC-APPROVAL-'+ref,'Internal professional approval of the signing method is outstanding','high',e,
+                    'Record the responsible solicitor, decision date and evidence reference for independent approval; this check cannot give legal sign-off.','solicitor','hmlr_execution'))
+        if method=='conventional_deed':
+            require_fields('EXEC-CONVENTIONAL',('deed_execution_form_checked','deed_delivery_confirmed'),
+                'Conventional deed form and delivery are unverified')
+            if x.get('signatory_is_individual') is True and x.get('deed_requires_attesting_witness') is True:
+                require_fields('EXEC-CONVENTIONAL-WITNESS',('individual_witness_physically_present','individual_attestation_complete'),
+                    'Individual deed witness formalities are unverified')
+            if x.get('signatory_is_company') is True:
+                require_fields('EXEC-CONVENTIONAL-COMPANY',('company_execution_authority_confirmed',),
+                    'Company authority for deed execution is unverified')
+                mode=x.get('company_signing_mode')
+                if mode not in ('two_directors','director_and_secretary','director_plus_witness','common_seal'):
+                    result.append(issue('EXEC-CONVENTIONAL-COMPANY-MODE-'+ref,'Conventional company deed execution route is not identified','high',e,
+                        'Confirm a lawful Companies Act route, the exact prescribed form wording and company authority.','solicitor','hmlr_execution'))
+                if mode=='director_plus_witness':
+                    require_fields('EXEC-CONVENTIONAL-COMPANY-WITNESS',('witness_physically_present_for_signature','witness_attestation_complete'),
+                        'Company director witness formalities are unverified')
+        if method=='qes_notice2':
+            require_fields('EXEC-QES-HMLR',(
+                'registered_estate','registrable_disposition','effective_date_time_provided',
+                'qes_effective_date_time_mechanism_validated_before_signing',
+                'one_document_signed_by_all_required_signatories','all_required_signatures_are_qes',
+                'qes_embedded_timestamps','qes_ltv_enabled','qes_signature_validated',
+                'final_document_integrity_verified','notice2_form_and_signature_block_checked',
+                'party_names_consistent_across_register_application_document_and_signer_identity',
+                'registration_channel_drs_or_business_gateway'),
+                'Notice 2 QES disposition conditions are unverified or incomplete')
+            if x.get('registered_estate') is not True or x.get('registrable_disposition') is not True:
+                result.append(issue('EXEC-QES-SCOPE-'+ref,'Notice 2 scope is not established','critical',e,
+                    'Confirm a disposition of a registered estate/charge that is required to be completed by registration; Notice 2 is not a route for unregistered land.','solicitor','hmlr_execution'))
+            if x.get('company_signing_mode')=='director_plus_witness':
+                result.append(issue('EXEC-QES-COMPANY-'+ref,'A company director plus witness is not an accepted Notice 2 signature route','critical',e,
+                    'Use the Notice 2 block and two QES-authorised signatories (two directors, or a director and secretary), or choose a separately reviewed deed route.','solicitor','hmlr_execution'))
+            elif x.get('signatory_is_company') is True and (x.get('company_signatory_count')!=2 or x.get('company_signing_mode') not in ('two_directors','director_and_secretary')):
+                result.append(issue('EXEC-QES-COMPANY-'+ref,'Notice 2 company execution does not show two authorised signatories','critical',e,
+                    'Verify authority and use the applicable Notice 2 company signature block.','solicitor','hmlr_execution'))
+            if x.get('signatory_is_overseas_company') is True:
+                require_fields('EXEC-QES-OVERSEAS',('overseas_company_law_and_authority_checked',),
+                    'Overseas-company authority for the Notice 2 signature block is unverified')
+            if x.get('signer_is_agent_for_corporation') is True or x.get('agent_signs_for_trustees') is True:
+                result.append(issue('EXEC-QES-AGENT-'+ref,'The proposed Notice 2 agent route is not accepted for this corporate/trustee capacity','critical',e,
+                    'PG85 only describes acceptance of an agent acting for an individual, subject to evidenced authority; assess trustee overreaching and corporate execution separately.','solicitor','hmlr_execution'))
+            if x.get('qes_any_post_signature_edit') is True:
+                result.append(issue('EXEC-QES-INTEGRITY-'+ref,'The QES document was changed after signing','critical',e,
+                    'Do not lodge it as an effective Notice 2 dispositionary document; obtain a fresh valid execution or review the distinct PG85 correction route.','solicitor','hmlr_execution'))
+            if x.get('separate_counterparts_or_mixed_execution') is True:
+                result.append(issue('EXEC-QES-SINGLE-'+ref,'Notice 2 requires one document signed by all signatories','critical',e,
+                    'Do not combine a QES dispositionary document with wet-ink or other-signature counterparts. Rebuild and execute one compliant document.','solicitor','hmlr_execution'))
+            kind=x.get('document_kind')
+            if kind=='transfer':
+                require_fields('EXEC-QES-TRANSFER',('notice2_transfer_panels_and_effective_time_checked','transferee_signature_requirement_assessed'),
+                    'Notice 2 transfer form and signatory requirements are unverified')
+            elif kind=='charge':
+                require_fields('EXEC-QES-CHARGE',('notice2_ch1_panels_and_effective_time_checked','further_advance_lender_signature_assessed'),
+                    'Notice 2 charge form and any lender signature requirement are unverified')
+            elif kind=='lease':
+                require_fields('EXEC-QES-LEASE',('lease_registrability_basis_checked','notice2_lr1_and_effective_time_checked'),
+                    'Lease registrability and Notice 2 prescribed-clause changes are unverified')
+            elif kind not in ('other_registrable_disposition',):
+                result.append(issue('EXEC-QES-KIND-'+ref,'The Notice 2 disposition type is not classified','high',e,
+                    'Identify whether this is a transfer, charge, registrable lease or other registrable disposition and check the applicable Notice 2 form and blocks.','solicitor','hmlr_execution'))
+        elif method=='digital_mortgage_notice1':
+            if x.get('document_kind')!='digital_mortgage':
+                result.append(issue('EXEC-DM-KIND-'+ref,'Notice 1 route is selected for a non-digital-mortgage instrument','critical',e,
+                    'Confirm the HMLR-generated digital mortgage instrument and current Notice 1 template/API route.','solicitor','hmlr_execution'))
+            require_fields('EXEC-DM-HMLR',(
+                'registered_estate','single_registered_title_whole_estate','individual_registered_borrower',
+                'remortgage_and_existing_charge_discharge','first_charge','hmlr_digital_mortgage_template_and_api',
+                'borrower_signed_in_hmlr_service','identity_checks_confirmed_before_signing',
+                'authorised_subscriber_makes_effective','business_gateway_registration',
+                'all_other_notice1_conditions_checked'),
+                'Notice 1 digital mortgage conditions are unverified or incomplete')
+            if x.get('corporate_borrower') is True or x.get('corporate_joint_borrower') is True:
+                result.append(issue('EXEC-DM-CORPORATE-'+ref,'Notice 1 excludes a corporate borrower or joint borrower','critical',e,
+                    'Do not use the Notice 1 digital mortgage route for this borrower structure; obtain lender instructions and choose a valid alternative.','solicitor','hmlr_execution'))
+        elif method in ('mercury','conveyancer_certified'):
+            require_fields('EXEC-PG82-TABLE',('pg82_signature_table_checked',),
+                'The current PG82 Signature Table eligibility is unverified')
+            if x.get('document_kind')=='digital_mortgage':
+                result.append(issue('EXEC-PG82-DIGITAL-MORTGAGE-'+ref,'Mercury and CCES are not accepted for digital mortgages','critical',e,
+                    'Follow the separate Notice 1 digital mortgage service and current lender template.','solicitor','hmlr_execution'))
+            if x.get('document_kind') not in ('transfer','charge','lease','other_pg82_listed','digital_mortgage'):
+                result.append(issue('EXEC-PG82-KIND-'+ref,'The document type is not mapped to the current PG82 Signature Table','high',e,
+                    'Confirm the exact document row and signing method in the current PG82 table; do not infer acceptance from a similar instrument.','solicitor','hmlr_execution'))
+            if method=='mercury':
+                require_fields('EXEC-MERCURY',('all_relevant_parties_represented_or_pg82_exception','wet_ink_signature_page','final_document_and_page_returned_together','single_copy_assembled_and_conveyancer_certified'),
+                    'PG82 Mercury process is unverified or incomplete')
+                require_fields('EXEC-MERCURY-DEED',('deed_delivery_confirmed','deed_execution_form_checked'),
+                    'Underlying deed formalities or delivery are unverified')
+                if x.get('deed_requires_attesting_witness') is True:
+                    require_fields('EXEC-MERCURY-WITNESS',('witness_physically_present_for_signature',),
+                        'Mercury deed witness presence is unverified')
+            else:
+                require_fields('EXEC-CCES',('conveyancer_controls_platform','deed_dated_in_platform_at_completion','regulated_conveyancer_certificate_signed','certified_original_document_retained'),
+                    'PG82 conveyancer-certified signature process is unverified or incomplete')
+                require_fields('EXEC-CCES-DEED',('deed_delivery_confirmed','deed_execution_form_checked'),
+                    'Underlying deed formalities or delivery are unverified')
+                if x.get('deed_requires_attesting_witness') is True:
+                    require_fields('EXEC-CCES-WITNESS',('witness_physically_present_for_signature','signatory_and_witness_use_same_platform_process'),
+                        'CCES deed witness presence is unverified')
+            if x.get('signatory_is_company') is True and x.get('company_signatory_count')==2:
+                require_fields('EXEC-PG82-COMPANY',('company_two_signatories_same_document_and_method',),
+                    'PG82 company two-authorised-signatory process is unverified')
         if x.get('status')!='original_reviewed':
             result.append(issue('EXEC-ORIGINAL-'+ref,'Execution original/electronic source not reviewed','high',e,'Visual verification of signed instrument is required.'))
     return result
