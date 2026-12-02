@@ -44,7 +44,7 @@ The new wording records the changes and process requirements stated by the offic
 | Decision and approved scope | Pending independent legal review |
 | Decision date | Pending |
 | Matters requiring further source check | Confirm current Notice wording/forms and the signing platform/QTSP details at point of use. In particular, verify the provider's effective date/time capture process against QES validity and document integrity. Check any lender's bespoke requirements. |
-| Implementation status | Proposed and regression-tested locally; not pushed |
+| Implementation status | Implemented in the repository review branch; separate private ChatGPT plugin synchronization and qualified solicitor approval remain pending |
 | Issue #16 | Open; no comment or closure made |
 
 ## Local verification results
