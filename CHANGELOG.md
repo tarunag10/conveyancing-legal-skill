@@ -1,3 +1,7 @@
+# Unreleased — 4 December 2026 (Together funding workflow)
+
+- Add an evidence-gated, 44-item operational checklist and fictional acceptance scenarios for Together commercial bridging, covering title and security scope, funds, ROT, searches, execution, underwriting, release and registration. Public guidance is an original practitioner aid; private case evidence, lender terms and forms are excluded. No runtime validator or legal approval is implied. Private ChatGPT distribution is maintained separately.
+
 # 0.6.2 — 4 December 2026 (joint purchaser SDLT candidate)
 
 - Separate per-purchaser and relevant-spouse A-D eligibility from arithmetic; require material fact evidence references and UK presence basis, prevent standard-rate fallback on missing/unsupported facts, retain worldwide interest/share-value checks and pending-sale refund warnings.

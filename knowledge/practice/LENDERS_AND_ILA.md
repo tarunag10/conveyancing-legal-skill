@@ -43,3 +43,7 @@ If an adverse issue might require reporting, produce a careful neutral draft spe
 ## Integrated workbench check (added v0.2.0)
 
 For a live lender-funded matter, read `knowledge/practice/MATTER_WORKBENCH.md` to link each condition, actual source file + page, security parcel, expected rank, outstanding consent, human reviewer, real lender decision and drawdown cut-off to the case-specific record. The offline workbench can use the dated directory for research, but **cannot log into LMS, submit CoT/RoT, request funds or confirm lender receipt**. A second-charge or third-party-security property requires its own charge instrument and evidence; do not conflate it with a purchase TR1.
+
+## Together funding quality control
+
+For confirmed Together Commercial Finance Limited commercial/bridging instructions, use `skills/together-bridging/SKILL.md` and its operational checklist. Track each charged estate separately, verify source and accumulation of funds, document-specific signing, actual insurance coverage, underwriting conditions and authority to release. The checklist is a discovery aid, never a substitute for current case instructions or lender acceptance.

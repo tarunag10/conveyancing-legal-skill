@@ -53,3 +53,7 @@ For comprehensive auction, purchase, leasehold, commercial and development legal
 ## Joint purchaser SDLT eligibility
 
 For SDLT eligibility, joint purchasers, replacement main residences, worldwide ownership, spouses/civil partners, residence or refunds, read `docs/SDLT_JOINT_PURCHASERS.md` and use `templates/SDLT_CLIENT_QUESTIONNAIRE.md`. Run `python -m conveyancing_skill.cli sdlt-assess input.json` when available. Assess every purchaser and relevant spouse independently before arithmetic. Never use the manual `tax-estimate` flag as an eligibility decision. Missing facts or evidence and unsupported exceptions remain unresolved; retain Welsh LTT routing and specialist review. The client questionnaire and source references are evidence requests, never professional approval.
+
+## Together commercial bridging funding workflow
+
+When the lender is Together Commercial Finance Limited, load `skills/together-bridging/SKILL.md` and its `references/operational-funding-checklist.md` before assessing ROT, source of funds, security scope, pre-funding or release. Obtain current case instructions and private lender conditions; never infer acceptance or permission to complete from submitted documents or receipt of funds. This is a practitioner aid, not published lender policy.
