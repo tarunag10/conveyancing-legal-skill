@@ -6,7 +6,7 @@ Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source roo
 
 # England and Wales Conveyancing Legal Skill
 
-**Main-branch release candidate:** 0.6.2 (source; no new tagged ZIP yet) | **Private ChatGPT plugin:** separately distributed; installed version not verified by this source build | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
+**Main-branch release candidate:** 0.6.3 (source; no new tagged ZIP yet) | **Private ChatGPT plugin:** separately distributed; installed version not verified by this source build | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
@@ -154,3 +154,7 @@ The [building safety specialist workflow](skills/building-safety-leaseholder-pro
 ## Joint purchaser SDLT (0.6.2 candidate)
 
 Use [the eligibility workflow](docs/SDLT_JOINT_PURCHASERS.md) and [client questionnaire](templates/SDLT_CLIENT_QUESTIONNAIRE.md). Run `PYTHONPATH=src python -m conveyancing_skill.cli sdlt-assess examples/sdlt-joint-synthetic.json`. Individual evidence and spouse assessments precede arithmetic; unsupported facts remain unresolved. Wales retains separate LTT rules. This source/plugin package does not update an installed ChatGPT plugin or constitute legal approval.
+
+## InterBay funding and completion (0.6.3 candidate)
+
+Use the [InterBay specialist skill](skills/interbay-funding/SKILL.md), [16-control checklist](skills/interbay-funding/references/common-delays-and-release.md) and [funding tracker](templates/INTERBAY_FUNDING_TRACKER.md) for supervised case-instruction review, delay prevention, original security, tenancy evidence, purchase documents and drawdown. This original public practitioner aid is not verified lender policy; private correspondence and payment details are excluded. Public directory status remains lookup-only. Existing Together, SDLT, electronic-signing and lender-review workflows are retained. See [release notes](docs/INTERBAY_FUNDING_RELEASE_0.6.3.md). No tagged ZIP or automatic legal sign-off is implied.

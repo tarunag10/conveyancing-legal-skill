@@ -1,3 +1,7 @@
+# 0.6.3 — 4 December 2026 (InterBay funding workflow candidate)
+
+- Add supervised InterBay specialist skill, IB01–IB16 practitioner checklist and JSON controls, funding tracker, practice guidance, acceptance scenarios and canonical routing. Verify applicability against live instructions; separate tenancy classification, diligence, dispatch, original receipt, drawdown and final financial checks. Preserve directory lookup-only status and existing runtime features. Private correspondence, banking details and proprietary forms are excluded. Synchronise package versions.
+
 # Unreleased — 4 December 2026 (Together funding workflow)
 
 - Add an evidence-gated, 44-item operational checklist and fictional acceptance scenarios for Together commercial bridging, covering title and security scope, funds, ROT, searches, execution, underwriting, release and registration. Public guidance is an original practitioner aid; private case evidence, lender terms and forms are excluded. No runtime validator or legal approval is implied. Private ChatGPT distribution is maintained separately.
