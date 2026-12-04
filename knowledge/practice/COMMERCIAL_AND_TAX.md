@@ -28,3 +28,7 @@ The simple calculator in this project implements **ordinary straightforward resi
 ## Completion accounting
 
 Separate completion price, deposit credit, net lender drawdown, cleared client funds, SDLT/LTT, professional charges and VAT, fixed fees, lender retention, apportioned rents/service charges, redemption, seller reimbursements and other disbursements. Identify payer/payee, contractual authority, exact VAT basis, and whether money is actually cleared. Use Decimal arithmetic and a solicitor's double-entry reconciliation. A spreadsheet or automated computation cannot verify bank receipt.
+
+## Joint purchaser eligibility (0.6.2)
+
+Use `docs/SDLT_JOINT_PURCHASERS.md`, `templates/SDLT_CLIENT_QUESTIONNAIRE.md` and `python -m conveyancing_skill.cli sdlt-assess input.json`. This separate evidence-gated workflow assesses each purchaser and relevant spouse under Schedule 4ZA before selecting the arithmetic regime. Missing or unsupported facts never default to standard rates. Residence and refunds are separate assessments; nonresident and exceptional cases require specialist review. The manual flag calculator above remains arithmetic-only. Welsh LTT eligibility is not inferred from SDLT rules.

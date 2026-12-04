@@ -48,3 +48,8 @@ Across conveyancing, use practitioner mode for professional evidence-linked advi
 ## Full legal-pack assurance (0.5.4)
 
 For comprehensive auction, purchase, leasehold, commercial and development legal packs or a supervisor email based on multiple pack documents, load `skills/legal-pack-assurance/SKILL.md` and `docs/PACK_ASSURANCE_VALIDATOR.md`. Inventory actual files and pages, inspect original instruments, extract every material contractual obligation, cross-reference evidence, deadline and cost, compare actual final correspondence, and reconcile time-sensitive expiry, duplicate bytes and unit coverage. When authorised local originals and Python are available, run `python -m conveyancing_skill.pack_ingest` and `python -m conveyancing_skill.pack_assurance` with the private record and `--source-root`. Otherwise report **PROGRAMMATIC VALIDATION NOT RUN** and **PROVISIONAL**. Never treat machine results as professional clearance or store client evidence in this public repository.
+
+
+## Joint purchaser SDLT eligibility
+
+For SDLT eligibility, joint purchasers, replacement main residences, worldwide ownership, spouses/civil partners, residence or refunds, read `docs/SDLT_JOINT_PURCHASERS.md` and use `templates/SDLT_CLIENT_QUESTIONNAIRE.md`. Run `python -m conveyancing_skill.cli sdlt-assess input.json` when available. Assess every purchaser and relevant spouse independently before arithmetic. Never use the manual `tax-estimate` flag as an eligibility decision. Missing facts or evidence and unsupported exceptions remain unresolved; retain Welsh LTT routing and specialist review. The client questionnaire and source references are evidence requests, never professional approval.

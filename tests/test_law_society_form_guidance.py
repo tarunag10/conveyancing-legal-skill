@@ -16,7 +16,7 @@ class LawSocietyFormGuidanceTests(unittest.TestCase):
         self.assertEqual("2026-11-27", rule["last_verified_date"])
         self.assertFalse(rule["legal_reviewer_approved"])
         self.assertIn("already been used", rule["transitional_or_scope_note"])
-        self.assertIn("not new-build", rule["transitional_or_scope_note"])
+        self.assertIn("not intended for new-build", rule["transitional_or_scope_note"])
         self.assertIn("auctions", rule["transitional_or_scope_note"])
 
     def test_catalogue_distinguishes_guidance_from_binary_review(self):

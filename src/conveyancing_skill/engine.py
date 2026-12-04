@@ -115,6 +115,8 @@ def tax_estimate(jurisdiction: str, price, as_of: str, additional=False, *, ackn
     if d<date.fromisoformat(rate['effective_from']):
         verification_notes.append(f'Requested date predates the available rate schedule effective {rate["effective_from"]}; this illustration may not represent tax due. Check the historical schedule.')
     verification_notes.append('Check effective date, contract exchange and transitional provisions, eligibility, chargeable consideration, reliefs and the applicable official schedule; bands alone do not establish liability.')
+    if type(additional) is not bool:
+        raise LegalReviewRequired('Additional-property arithmetic selector must be an explicit boolean')
     if additional:
         verification_notes.append('Higher-rate eligibility and any relevant transaction threshold must be checked separately; the selected flag does not establish that higher rates apply.')
     value=money(price)
@@ -130,7 +132,7 @@ def tax_estimate(jurisdiction: str, price, as_of: str, additional=False, *, ackn
         lower=upper
     verification_status='live_confirmation_required' if verification_notes else 'dated_snapshot'
     verification_note=' '.join(verification_notes) if verification_notes else f'Snapshot last checked {verified_date}; confirm rates for the actual effective date.'
-    return {'jurisdiction':jurisdiction,'regime':rate['id'],'price':str(value),'tax':str(tax),'breakdown':breakdown,'source_url':rate['source'],'snapshot_verified':verified_date,'verification_status':verification_status,'verification_note':verification_note,'effective_from':rate['effective_from'],'review_reminder_date':review_reminder,'legal_status':'ILLUSTRATIVE ONLY; '+verification_note+' Validate reliefs, surcharges, chargeable consideration and rates at actual effective date.'}
+    return {'jurisdiction':jurisdiction,'regime':rate['id'],'price':str(value),'tax':str(tax),'breakdown':breakdown,'source_url':rate['source'],'snapshot_verified':verified_date,'verification_status':verification_status,'verification_note':verification_note,'effective_from':rate['effective_from'],'review_reminder_date':review_reminder,'eligibility_status':'NOT ASSESSED; manual arithmetic selector only. Use sdlt workflow for joint purchasers.', 'legal_status':'ILLUSTRATIVE ONLY; '+verification_note+' Validate reliefs, surcharges, chargeable consideration and rates at actual effective date.'}
 
 
 def statutory_deadline(event: str, on: str, holidays=None):

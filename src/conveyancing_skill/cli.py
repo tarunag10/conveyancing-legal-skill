@@ -89,6 +89,7 @@ def main(argv=None):
     p=sub.add_parser('export-actions');p.add_argument('file');p.add_argument('output')
     p=sub.add_parser('review');p.add_argument('file')
     p=sub.add_parser('completion');p.add_argument('file')
+    p=sub.add_parser('sdlt-assess');p.add_argument('file')
     p=sub.add_parser('tax-estimate');p.add_argument('--jurisdiction',choices=['england','wales'],required=True);p.add_argument('--price',required=True);p.add_argument('--as-of',required=True);p.add_argument('--additional',action='store_true');p.add_argument('--acknowledge-simple',action='store_true');p.add_argument('--complexity',action='append',default=[])
     p=sub.add_parser('deadline');p.add_argument('type');p.add_argument('event_date');p.add_argument('--holidays')
     p=sub.add_parser('extract');p.add_argument('file');p.add_argument('--output');p.add_argument('--ocr',action='store_true',help='Run optional local OCR instead of text extraction')
@@ -112,6 +113,9 @@ def main(argv=None):
         elif args.command in ('review','completion'):
             j=json.loads(Path(args.file).read_text(encoding='utf-8'))
             result=review_matter(j) if args.command=='review' else completion(j)
+        elif args.command=='sdlt-assess':
+            from .sdlt import estimate_assessed_sdlt
+            result=estimate_assessed_sdlt(json.loads(Path(args.file).read_text(encoding='utf8')))
         elif args.command=='tax-estimate':result=tax_estimate(args.jurisdiction,args.price,args.as_of,args.additional,acknowledge_simple=args.acknowledge_simple,complexity_flags=args.complexity)
         elif args.command=='deadline':
             holidays=json.loads(Path(args.holidays).read_text(encoding='utf-8')) if args.holidays else None

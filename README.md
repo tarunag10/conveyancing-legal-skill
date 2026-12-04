@@ -1,12 +1,12 @@
 # Conveyancing skill
 
-The 9 November 2026 review and limitations are recorded in `docs/REVIEW_2026-11-09.md`. The package includes 100 form entries, 71 source records, 57 rule records, 39 workflow profiles (including additive building safety supplements) and 15 stages. Counts describe inventory, not live legal verification. Source-check dates have not been refreshed wholesale.
+The 9 November 2026 review and limitations are recorded in `docs/REVIEW_2026-11-09.md`. The package includes 100 form entries, 83 source records, 63 rule records, 39 workflow profiles (including additive building safety supplements) and 15 stages. Counts describe inventory, not live legal verification. Source-check dates have not been refreshed wholesale.
 
 Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source root. Python wheels also include the reference bundle. GitHub has verification and scheduled source-watch workflows; the installed plugin does not itself run those workflows. Host adapters are provided for convenience; their presence does not prove host integration testing. See `docs/PRACTITIONER_HANDOFF.md` for matter records, source review and host acceptance.
 
 # England and Wales Conveyancing Legal Skill
 
-**Main-branch release candidate:** 0.6.0 (source; no new tagged ZIP yet) | **Private ChatGPT plugin:** 0.6.0 (separately distributed) | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
+**Main-branch release candidate:** 0.6.2 (source; no new tagged ZIP yet) | **Private ChatGPT plugin:** separately distributed; installed version not verified by this source build | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
@@ -150,3 +150,7 @@ These are deliberately **candidate** extractors, not exhaustive document readers
 ## 0.6.0 Building safety and legal-pack assurance
 
 The [building safety specialist workflow](skills/building-safety-leaseholder-protection/SKILL.md) provides a notice/extension diary, qualifying-time evidence review, historical valuation and financial-protection illustrations, official-form routing, 12 correspondence precedents and a matter tracker. The four supplemental registries are merged by the Python loader, retaining the original records. Use `conveyancing-building-safety /approved/private/input.json` or `python -m conveyancing_skill.building_safety /approved/private/input.json`; see [the release notes](docs/BUILDING_SAFETY_RELEASE_0.6.0.md). The [0.5.4 legal-pack assurance validator](docs/PACK_ASSURANCE_VALIDATOR.md) checks evidence-linked records, original file hashes, deadline and cost calculations, unit coverage and correspondence crosswalk; use `conveyancing-pack-ingest` and `conveyancing-pack-audit` with approved local originals. All outputs remain supervised, provisional if required checks cannot be run. The scheduled source watch now allows up to 100 records and includes supplemental registry changes. No live legal approval, client records or privately supplied lender documents are published. Practitioner and learning modes retain identical evidence gates.
+
+## Joint purchaser SDLT (0.6.2 candidate)
+
+Use [the eligibility workflow](docs/SDLT_JOINT_PURCHASERS.md) and [client questionnaire](templates/SDLT_CLIENT_QUESTIONNAIRE.md). Run `PYTHONPATH=src python -m conveyancing_skill.cli sdlt-assess examples/sdlt-joint-synthetic.json`. Individual evidence and spouse assessments precede arithmetic; unsupported facts remain unresolved. Wales retains separate LTT rules. This source/plugin package does not update an installed ChatGPT plugin or constitute legal approval.

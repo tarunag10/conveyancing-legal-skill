@@ -1,0 +1,193 @@
+{
+  "jurisdiction": {
+    "value": "england",
+    "evidence": [
+      "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+    ]
+  },
+  "effective_date": {
+    "value": "2026-12-04",
+    "evidence": [
+      "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+    ]
+  },
+  "consideration": {
+    "value": "300000",
+    "evidence": [
+      "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+    ]
+  },
+  "single_dwelling_major_interest_unlinked_no_rent": {
+    "value": true,
+    "evidence": [
+      "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+    ]
+  },
+  "special_factors": {
+    "value": [],
+    "evidence": [
+      "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+    ]
+  },
+  "subject_to_lease_over_21_years": {
+    "value": false,
+    "evidence": [
+      "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+    ]
+  },
+  "purchasers": [
+    {
+      "id": "A",
+      "adult_individual": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "beneficial_interest": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "worldwide_interests": {
+        "value": [],
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "replacement": {
+        "value": "completed",
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "sdlt_residence": {
+        "value": "uk",
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "spouse_status": {
+        "value": "none",
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "disposal_date": {
+        "value": "2026-12-04",
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "intends_new_main_home": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "old_home_main_within_three_years": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "purchaser_and_relevant_spouse_fully_disposed": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "no_intervening_main_home_acquisition": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "uk_days_in_365_ending_effective_date": {
+        "value": 300,
+        "evidence": [
+          "SYNTHETIC travel calendar D5 p1; UK end-of-day presence 365-day window ending 2026-12-04"
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "adult_individual": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "beneficial_interest": {
+        "value": true,
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "worldwide_interests": {
+        "value": [
+          {
+            "held_end_of_effective_day": {
+              "value": true,
+              "evidence": [
+                "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+              ]
+            },
+            "major_residential_interest": {
+              "value": true,
+              "evidence": [
+                "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+              ]
+            },
+            "subject_to_lease_over_21_years": {
+              "value": false,
+              "evidence": [
+                "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+              ]
+            },
+            "share_market_value_gbp": {
+              "value": "90000",
+              "evidence": [
+                "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+              ]
+            },
+            "exceptions": {
+              "value": [],
+              "evidence": [
+                "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+              ]
+            }
+          }
+        ],
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "replacement": {
+        "value": "none",
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "sdlt_residence": {
+        "value": "uk",
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "spouse_status": {
+        "value": "none",
+        "evidence": [
+          "SYNTHETIC-Q1, signed questionnaire para 1; synthetic supporting records D1-D4"
+        ]
+      },
+      "uk_days_in_365_ending_effective_date": {
+        "value": 300,
+        "evidence": [
+          "SYNTHETIC travel calendar D5 p1; UK end-of-day presence 365-day window ending 2026-12-04"
+        ]
+      }
+    }
+  ]
+}
