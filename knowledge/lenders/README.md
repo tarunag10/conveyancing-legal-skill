@@ -85,3 +85,7 @@ The LMS public list contains lender CoT forms for Bath, BHO, Bluestone, Buckingh
 ## Source change control
 
 For any new case, retrieve current versions, record the **time and actual source** checked, and ensure a solicitor reviews changed CoT text. A URL accessible in November 2026 does not establish future applicability. Do not use web search summaries as substitutes for the primary page/document or the matter's offer. Do not crawl authenticated LMS, Lender Exchange, Smoove or bank portals without authorisation. Change-detection evidence is not legal sign-off. Record uncertain results in `templates/LENDER_COT_ROUTING_AND_SUBMISSION_CHECKLIST.md` and `templates/SOURCE_REVIEW_RECORD.md`; never mark unknown channels or conditions satisfied.
+
+### InterBay
+
+InterBay Commercial remains `lookup_only` in the public directory. For supervised review use `../../skills/interbay-funding/SKILL.md` and `../../templates/INTERBAY_FUNDING_TRACKER.md`. The 16 practitioner controls are discovery prompts; verify current instructions, applicable notice, appointed solicitor, tenancy evidence, original security and conditional release terms. No public verified form or submission route established; private correspondence and payment details are excluded.

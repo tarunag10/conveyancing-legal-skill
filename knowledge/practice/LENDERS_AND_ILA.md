@@ -47,3 +47,7 @@ For a live lender-funded matter, read `knowledge/practice/MATTER_WORKBENCH.md` t
 ## Together funding quality control
 
 For confirmed Together Commercial Finance Limited commercial/bridging instructions, use `skills/together-bridging/SKILL.md` and its operational checklist. Track each charged estate separately, verify source and accumulation of funds, document-specific signing, actual insurance coverage, underwriting conditions and authority to release. The checklist is a discovery aid, never a substitute for current case instructions or lender acceptance.
+
+## InterBay funding quality control
+
+For **InterBay Funding Ltd / InterBay Commercial** purchase, refinance, lender requirements, CoT, common delays, original security, exchange or drawdown, load `skills/interbay-funding/SKILL.md`, `knowledge/practice/INTERBAY_FUNDING.md` and `templates/INTERBAY_FUNDING_TRACKER.md`. Verify applicability of IB01–IB16 against actual live instructions, separate internal diligence from dispatch, verify tenancy law, and track actual condition satisfaction, clear-working-day notice, CoT, conditional release, final checks, cleared funds and human authority independently. Private correspondence is not bundled; do not infer a verified public submission route or apply Together requirements by analogy.

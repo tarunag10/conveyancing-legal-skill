@@ -57,3 +57,7 @@ For SDLT eligibility, joint purchasers, replacement main residences, worldwide o
 ## Together commercial bridging funding workflow
 
 When the lender is Together Commercial Finance Limited, load `skills/together-bridging/SKILL.md` and its `references/operational-funding-checklist.md` before assessing ROT, source of funds, security scope, pre-funding or release. Obtain current case instructions and private lender conditions; never infer acceptance or permission to complete from submitted documents or receipt of funds. This is a practitioner aid, not published lender policy.
+
+## InterBay specialist funding route
+
+For **InterBay Funding Ltd / InterBay Commercial** purchase, refinance, lender requirements, CoT, common delays, original security, exchange or drawdown, load `skills/interbay-funding/SKILL.md`, `knowledge/practice/INTERBAY_FUNDING.md` and `templates/INTERBAY_FUNDING_TRACKER.md`. Verify applicability of IB01–IB16 against actual live instructions, separate internal diligence from dispatch, verify tenancy law, and track actual condition satisfaction, clear-working-day notice, CoT, conditional release, final checks, cleared funds and human authority independently. Private correspondence is not bundled; do not infer a verified public submission route or apply Together requirements by analogy.
