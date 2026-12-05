@@ -1,9 +1,9 @@
 # App use and update timeline
 
-**Repository/package update:** 2 December 2026 (main source candidate v0.6.0)
-**Latest published release:** 0.4.10 (`v0.4.10`)
+**Repository/package update:** 4 December 2026 (source v0.6.3 prepared for the `v0.6.3` release)
+**Latest published release:** 0.4.10 (`v0.4.10`); confirm the current release on GitHub
 
-**Private ChatGPT plugin:** 0.6.0 (separate distribution)
+**Private ChatGPT plugin:** last source-aligned at 0.6.0 (separate distribution); later sync unverified
 
 **General legal research baseline:** 27 October 2026
 
@@ -26,6 +26,7 @@ For the detailed matter sequence, see [`PRACTICAL_MATTER_WORKFLOW.md`](PRACTICAL
 
 | Date | What it records |
 |---|---|
+| 4 December 2026 | Source v0.6.3 prepares the InterBay funding, Together bridging and PG85 electronic-disposition content; its ZIP is built from the `v0.6.3` tag. No wholesale legal review or sign-off is implied. |
 | 2 December 2026 | Source sync v0.6.0 includes building safety and legal-pack validation updates; no new tagged ZIP or wholesale legal review is implied. |
 | 27 October 2026 | General legal research reference date for the source registry and rules. Individual later source checks are dated separately; this is not an assurance that all material is current. |
 | 29 November 2026 | Published package v0.4.10 with HM Land Registry TR1 guidance and the UK Finance lender requirements review recorded separately. This is not a full legal-content review or professional approval. |

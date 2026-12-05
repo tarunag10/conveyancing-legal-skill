@@ -6,7 +6,7 @@ Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source roo
 
 # England and Wales Conveyancing Legal Skill
 
-**Main-branch release candidate:** 0.6.3 (source; no new tagged ZIP yet) | **Private ChatGPT plugin:** separately distributed; installed version not verified by this source build | **Latest published ZIP:** 0.4.10 | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
+**Source version:** 0.6.3 | **Private ChatGPT plugin:** separately distributed; installed version not verified by this source build | **Published releases:** see the GitHub Releases page; the v0.6.3 ZIP is built from the `v0.6.3` tag | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
@@ -16,8 +16,8 @@ For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.
 
 - 15 stages for intake, CDD/AML, title, searches, enquiries, finance, reporting, exchange, completion, tax, registration and closing. Each workflow output includes stage-specific deliverables and fillable evidence, findings, actions, client/lender decisions and human-review records. **39 transaction profiles**, including commercial, auction, unregistered, bridging, corporate, transfers, shared ownership and development.
 - Specialist practice modules and a registered/unregistered title risk-review protocol. An explicit risk scheme R0–R4 and evidence trace requirements.
-- **98 indexed forms**, their official provider page or directory, verification status, general execution/filing considerations and specific first-priority panel guides. Most binary versions and numerous individual form paragraphs remain **unverified**; the current TR1 Word and PDF attachments were inspected on 28 November. No form facsimiles are included.
-- **55 authoritative source records** and **34 indexed legal rules** with a general 27 October 2026 research baseline and separately dated source checks. The source directory is **not** an assurance that all legislation is current at the later point of use.
+- **100 indexed forms**, their official provider page or directory, verification status, general execution/filing considerations and specific first-priority panel guides. Most binary versions and numerous individual form paragraphs remain **unverified**; the current TR1 Word and PDF attachments were inspected on 28 November. No form facsimiles are included.
+- **83 authoritative source records** and **63 indexed legal rules** with a general 27 October 2026 research baseline and separately dated source checks. The source directory is **not** an assurance that all legislation is current at the later point of use.
 - UK Finance Handbook checks, lender condition extractor workflow, conveyancing pre-completion/auction workflow and case-specific lender-reporting flags. Bank confirmations, actual Handbook Part 2 requirements and certificate sign-off cannot be automatically inferred.
 - Python standard-library completion statement, deadline and restricted tax calculation functions; optional PDF/DOCX extraction and evidence-controlled DOCX changes with exact logs.
 - GitHub Actions unit tests and a scheduled read-only source watch. A detected source change is a review item, not an automatic legal update.
@@ -28,7 +28,7 @@ For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.
 
 ## Download the complete package
 
-The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.4.10). Download the ZIP and its SHA-256 checksum from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT plugin is v0.6.0 and is maintained as a separate distribution channel. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
+The source ZIP for 0.6.3 and its SHA-256 checksum are attached to the [`v0.6.3` GitHub release](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.6.3). If that release is not yet visible, download the latest published version from the [GitHub Releases page](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT plugin is separately distributed and was last source-aligned at v0.6.0. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
 
 **Permission is required before any use.** The ZIP does not grant a licence. Read the included `LICENSE` and [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md), and obtain prior written permission from the copyright holder for the intended use. Commercial use requires separate prior written permission. Platform installation does not amount to legal verification, professional approval, or permission to use the contents. Check current law, lender instructions, firm requirements, and the supplied research at the point of use.
 
@@ -36,7 +36,7 @@ The latest published source ZIP is [v0.4.10](https://github.com/tarunag10/convey
 
 | Platform | Steps |
 |---|---|
-| **ChatGPT desktop plugin** | Open a terminal in the extracted `conveyancing-legal-skill-v0.4.10` folder and run `codex plugin marketplace add .`. In ChatGPT desktop, open the Plugins Directory, select the `conveyancing-legal-skill` marketplace, and install **Conveyancing Legal Skill**. Restart the app if it does not appear. This installs the local copy for the signed-in desktop app. See [OpenAI's plugin packaging and installation guide](https://developers.openai.com/plugins/build/plugins). |
+| **ChatGPT desktop plugin** | Open a terminal in the extracted `conveyancing-legal-skill-v0.6.3` folder and run `codex plugin marketplace add .`. In ChatGPT desktop, open the Plugins Directory, select the `conveyancing-legal-skill` marketplace, and install **Conveyancing Legal Skill**. Restart the app if it does not appear. This installs the local copy for the signed-in desktop app. See [OpenAI's plugin packaging and installation guide](https://developers.openai.com/plugins/build/plugins). |
 | **ChatGPT Projects** | Create a Project. Copy `adapters/chatgpt/PROJECT_INSTRUCTIONS.md` into the Project instructions, then upload the root `SKILL.md` and only the reference files needed for that Project. Keep related files together where possible because the instructions use relative paths. This is a manual, knowledge-file installation; the Python CLI is not available in ordinary Projects chat. |
 | **Claude Code** | Open the extracted repository folder as the project. Claude Code discovers `.claude/skills/conveyancing-legal` and `CLAUDE.md`. Alternatively, copy that skill folder into the project and keep the referenced repository files accessible. |
 | **OpenAI Codex** | Open the extracted repository root as the workspace. Codex discovers `.agents/skills/conveyancing-legal/SKILL.md` and `AGENTS.md` in supported versions. |
@@ -48,7 +48,7 @@ For the Python CLI, install from that folder with the Quick start commands below
 
 ### Verify the downloaded ZIP
 
-Download the ZIP and its `.sha256` file from the same release. From the download directory, run `sha256sum -c conveyancing-legal-skill-v0.4.10.zip.sha256` on Linux/macOS, or compare the hash printed by `Get-FileHash .\conveyancing-legal-skill-v0.4.10.zip -Algorithm SHA256` on Windows with the value in the checksum file. Then extract the ZIP and confirm that the top-level folder contains `SKILL.md`, `LICENSE`, `README.md`, `src/`, `knowledge/`, `templates/`, and `adapters/`.
+Download the ZIP and its `.sha256` file from the same release. From the download directory, run `sha256sum -c conveyancing-legal-skill-v0.6.3.zip.sha256` on Linux/macOS, or compare the hash printed by `Get-FileHash .\conveyancing-legal-skill-v0.6.3.zip -Algorithm SHA256` on Windows with the value in the checksum file. Then extract the ZIP and confirm that the top-level folder contains `SKILL.md`, `LICENSE`, `README.md`, `src/`, `knowledge/`, `templates/`, and `adapters/`.
 
 ## Quick start (Python 3.10+)
 
@@ -155,6 +155,6 @@ The [building safety specialist workflow](skills/building-safety-leaseholder-pro
 
 Use [the eligibility workflow](docs/SDLT_JOINT_PURCHASERS.md) and [client questionnaire](templates/SDLT_CLIENT_QUESTIONNAIRE.md). Run `PYTHONPATH=src python -m conveyancing_skill.cli sdlt-assess examples/sdlt-joint-synthetic.json`. Individual evidence and spouse assessments precede arithmetic; unsupported facts remain unresolved. Wales retains separate LTT rules. This source/plugin package does not update an installed ChatGPT plugin or constitute legal approval.
 
-## InterBay funding and completion (0.6.3 candidate)
+## InterBay funding and completion (0.6.3)
 
 Use the [InterBay specialist skill](skills/interbay-funding/SKILL.md), [16-control checklist](skills/interbay-funding/references/common-delays-and-release.md) and [funding tracker](templates/INTERBAY_FUNDING_TRACKER.md) for supervised case-instruction review, delay prevention, original security, tenancy evidence, purchase documents and drawdown. This original public practitioner aid is not verified lender policy; private correspondence and payment details are excluded. Public directory status remains lookup-only. Existing Together, SDLT, electronic-signing and lender-review workflows are retained. See [release notes](docs/INTERBAY_FUNDING_RELEASE_0.6.3.md). No tagged ZIP or automatic legal sign-off is implied.

@@ -1,4 +1,8 @@
-# Current release validation: 0.1.6
+# Current release validation: 0.6.3
+
+4 December 2026 (source prepared for the `v0.6.3` release; not tagged or published at the time of this record): with optional `documents` dependencies installed, `python -m unittest discover -s tests` ran **282 tests: OK (skipped=2)**. `python -m conveyancing_skill.cli validate` returned **PASS** at version 0.6.3 with merged counts of **83 sources, 63 rules, 100 forms, 15 stages and 39 profiles**. `tools/package_release.py --working-tree --version 0.6.3` built the source ZIP, confirmed the two plugin manifests and runtime version match `pyproject.toml`, checked required members and extraction, and wrote a SHA-256 checksum. These checks cover software behaviour, package structure and metadata consistency only; they do not validate legal propositions, current lender instructions, form binaries or Word layout, and no solicitor approval is recorded.
+
+# Historical release validation: 0.1.6
 
 9 November 2026: 58 unittest methods passed, including the existing 48 tests with newly supplied synthetic inputs and 10 regression tests. Registry validation passed: 98 forms, 51 sources, 33 rules, 28 profiles, 15 stages. Reference-bundle wheel build and isolated installation validation passed. These checks do not validate legal propositions, current lender instructions, prescribed form binaries, rendered Word layout or fresh-host behaviour. No new formal accessibility certification is claimed.
 

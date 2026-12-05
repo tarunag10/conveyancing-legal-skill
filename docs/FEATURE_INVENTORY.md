@@ -7,13 +7,13 @@
 | ChatGPT Projects fallback | Yes | Copy-ready instructions; manual upload required |
 | ChatGPT desktop plugin package | Yes; repo marketplace configured and local CLI reports installed/enabled | ChatGPT UI visibility, workspace publication and public directory listing have not been verified |
 | 15 end-to-end conveyancing stages | Yes | Stage-specific expected deliverables plus fillable evidence, findings, action, client/lender and human-review records; all start outstanding |
-| 38 matter-specific profiles | Yes | Detailed variation tasks; workflow approval remains manual |
+| 39 matter-specific profiles | Yes | Detailed variation tasks; workflow approval remains manual |
 | All 15 property categories, including separate equity release/remortgage | Yes (specialist skill, playbook and original worksheet) | Current law, forms, lender and matter-specific approvals remain subject to point-of-use checks |
 | Registered/unregistered title, deeds, charges, access | Yes (reference and risk triage) | No automatic title opinion or visually verified plan interpretation |
 | Auction, buy-to-let, bridging, corporate borrowers, ILA | Yes (reference and checklist) | No lender-specific Part 2 content, approved security package or lawyer certification |
 | Leasehold, building safety, commercial, VAT/TOGC | Yes (reference) | Specialist provisions require matter-specific review |
-| Forms library (98 entries) | Yes (index) | TR1 Word and PDF hashes checked on 28 November 2026; other binary revisions and panel coverage remain selective |
-| Dated source registry (55) | Yes | Source pages checked 27 Oct 2026; 34 rule records await legal sign-off |
+| Forms library (100 entries) | Yes (index) | TR1 Word and PDF hashes checked on 28 November 2026; other binary revisions and panel coverage remain selective |
+| Dated source registry (83) | Yes | Source pages checked 27 Oct 2026; 63 rule records indexed, legal sign-off remains outstanding |
 | Buyer-side completion money reconciliation | Yes, executable | Input-only; actual client account/lender evidence not confirmed |
 | Narrow basic residential SDLT/LTT calculator | Yes, executable | Illustrative bands with freshness warnings; complex cases refused |
 | Selected statutory days / OS priority date | Yes, executable | Holiday list required; contractual notice analysis manual |
