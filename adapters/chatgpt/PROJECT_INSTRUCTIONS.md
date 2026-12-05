@@ -12,3 +12,7 @@ For execution of deeds and registrable dispositions, consult `knowledge/practice
 ## Joint purchaser SDLT eligibility
 
 For SDLT eligibility, joint purchasers, replacement main residences, worldwide ownership, spouses/civil partners, residence or refunds, read `docs/SDLT_JOINT_PURCHASERS.md` and use `templates/SDLT_CLIENT_QUESTIONNAIRE.md`. Run `python -m conveyancing_skill.cli sdlt-assess input.json` when available. Assess every purchaser and relevant spouse independently before arithmetic. Never use the manual `tax-estimate` flag as an eligibility decision. Missing facts or evidence and unsupported exceptions remain unresolved; retain Welsh LTT routing and specialist review. The client questionnaire and source references are evidence requests, never professional approval.
+
+## Seller-side freehold sales
+
+For sale instructions, seller pack, replies, exchange, redemption or completion, load `knowledge/practice/SELLER_FREEHOLD_SALE.md` and `templates/SELLER_FREEHOLD_SALE.md`. Use the registered-freehold-sale profile for conventional whole-title sales. For commercial, tenanted and auction matters also apply the relevant existing specialist routes. Use learning mode for explanations and the same evidence and supervising-solicitor approval gates for all modes.

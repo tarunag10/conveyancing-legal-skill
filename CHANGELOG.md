@@ -1,3 +1,7 @@
+# 0.6.4 — 5 December 2026 (seller freehold workflow)
+
+- Add the evidence-linked registered freehold seller workflow, practical form guidance, pack and completion worksheets, and synthetic test scenarios.
+
 # 0.6.3 — 4 December 2026 (InterBay funding workflow)
 
 Includes the Together bridging checklist and PG85 electronic-disposition review recorded below; no separate unreleased entries remain in this package.
