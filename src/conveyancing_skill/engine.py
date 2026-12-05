@@ -68,12 +68,27 @@ def forms(query:str):
     return [x for x in load('knowledge/forms/catalogue.json') if q in x['code'].lower() or q in x['official_title'].lower()]
 
 
+# Stage identity and all default review statuses remain controlled by the engine.
+WORKFLOW_OVERRIDE_FIELDS = {
+    'sequence', 'applies', 'mandatory_tasks', 'conditional_tasks', 'documents_required',
+    'responsible_parties', 'dependencies', 'deadlines', 'professional_obligations',
+    'risks', 'client_confirmation', 'lender_reporting', 'completion_criteria',
+    'expected_outputs', 'review_prompts', 'escalation_triggers',
+}
+
+
 def workflow(profile: str):
     stages=load('knowledge/workflows/stages.json')
     matches=[x for x in load('knowledge/workflows/profiles.json') if x['id']==profile]
     if not matches:
         raise LegalReviewRequired(f'Unknown profile {profile}; use workflow --list')
+    selected_profile = matches[0]
+    overrides = selected_profile.get('stage_overrides', {})
     for stage in stages:
+        for field, value in overrides.get(stage['id'], {}).items():
+            if field not in WORKFLOW_OVERRIDE_FIELDS:
+                raise LegalReviewRequired(f'Unsupported workflow override field: {field}')
+            stage[field] = value
         stage['work_record']={
             'status':'outstanding',
             'deliverables':[{'item':item,'status':'outstanding','evidence_refs':[],'notes':None} for item in stage['expected_outputs']],
@@ -86,7 +101,8 @@ def workflow(profile: str):
             'lender_reports':[],
             'human_review':{'reviewer':None,'decision':'pending','reviewed_at':None},
         }
-    return {'profile': matches[0], 'stages': stages, 'approval_state':'none; all evidence gates remain outstanding'}
+    stages.sort(key=lambda stage: stage['sequence'])
+    return {'profile': selected_profile, 'stages': stages, 'approval_state':'none; all evidence gates remain outstanding'}
 
 
 def tax_estimate(jurisdiction: str, price, as_of: str, additional=False, *, acknowledge_simple=False, complexity_flags=()):

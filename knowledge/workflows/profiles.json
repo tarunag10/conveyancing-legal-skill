@@ -29,13 +29,17 @@
     "title": "Registered Freehold Sale",
     "roles": "Seller",
     "module": "title",
-    "scope": "Prove ability to convey full/limited guarantee as agreed and discharge securities at completion",
+    "scope": "Conventional seller-side registered freehold sale, with separate occupation and specialist routes",
     "priority_documents": [
-      "OC1",
-      "TA6/TA10",
-      "redemption statement",
-      "TR1",
-      "TA13"
+      "Sale memorandum and seller authority",
+      "Official register, plan and relevant filed deeds",
+      "Licensed contract, TA6, TA10 and supporting documents",
+      "Agreed enquiries and replies",
+      "Agreed TR1",
+      "Charge releases and completion-date redemption statements if applicable",
+      "Licensed TA13 or agreed requisitions and undertakings",
+      "Buyer and seller completion statements",
+      "Completion, discharge and undertaking performance evidence"
     ],
     "mandatory_variation_tasks": [
       "Resolve title impediments and mortgage payoff",
@@ -46,7 +50,295 @@
       "Apply applicable lender, tax, local authority and company rules only if triggered by actual facts"
     ],
     "risk_escalation": "Any title/security defect, inability to comply with contract or missing evidence triggers lawyer review",
-    "stage_overrides": {},
+    "stage_overrides": {
+      "intake": {
+        "mandatory_tasks": [
+          "Open a seller matter, agree scope and fees, and identify all owners, titles, property jurisdiction and proposed timetable.",
+          "Obtain sale memorandum, occupation instructions, mortgages, estate agent terms, related purchase and arrangements for an EPC."
+        ],
+        "expected_outputs": [
+          "Seller instruction and route record"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ]
+      },
+      "aml": {
+        "mandatory_tasks": [
+          "Apply the firm’s risk-based seller AML process and verify the source and authority for any funds or shortfall contribution actually required.",
+          "Escalate unexplained third-party payments, rapid resale, changed payment instructions or other financial crime indicators."
+        ],
+        "expected_outputs": [
+          "Seller AML decision reference and shortfall funding record if relevant"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ]
+      },
+      "title": {
+        "mandatory_tasks": [
+          "Obtain official register, plan and relevant filed deeds; reconcile proprietor, authority, extent, rights, charges and restrictions.",
+          "Record a legally deliverable route for each consent, release or restriction, including post-completion evidence where appropriate."
+        ],
+        "expected_outputs": [
+          "Seller title and clearance schedule"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ],
+        "dependencies": [
+          "aml"
+        ],
+        "sequence": 4
+      },
+      "contract": {
+        "mandatory_tasks": [
+          "Prepare and index the draft contract pack after seller title review, check approved conditions and reconcile signed seller forms and attachments.",
+          "Record numbered, seller-confirmed replies and supporting evidence, obtain approval for supplemental issues, and correct earlier replies promptly."
+        ],
+        "expected_outputs": [
+          "Approved issue pack and dispatch record",
+          "Versioned enquiry and reply log"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ],
+        "dependencies": [
+          "title"
+        ],
+        "sequence": 5
+      },
+      "searches": {
+        "mandatory_tasks": [
+          "Respond to evidenced buyer search enquiries and check anything the seller has agreed to obtain or provide."
+        ],
+        "expected_outputs": [
+          "Search-related reply log or reviewed applicability record"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Buyer conveyancer",
+          "Seller conveyancer"
+        ],
+        "dependencies": [
+          "contract"
+        ],
+        "review_prompts": [
+          "Which results or enquiry evidence did the buyer actually supply?"
+        ],
+        "documents_required": [
+          "Any buyer results or questions supplied",
+          "Applicable seller source documents and replies"
+        ],
+        "completion_criteria": [
+          "Seller search-related replies agreed for dispatch and any material issues escalated"
+        ]
+      },
+      "leasehold": {
+        "mandatory_tasks": [
+          "Confirm actual tenure and occupation; record why leasehold tasks do not apply or refer leases, tenancies or estate management obligations for review."
+        ],
+        "expected_outputs": [
+          "Tenure and possession decision"
+        ],
+        "conditional_tasks": [
+          "Load occupational tenancy, leasehold or estate management guidance if triggered."
+        ],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ],
+        "documents_required": [
+          "Register, contract and occupancy evidence",
+          "Leases, occupation contracts or estate documents if relevant"
+        ],
+        "completion_criteria": [
+          "Contract occupation and any necessary consents supported by evidence"
+        ],
+        "review_prompts": [
+          "Is the sale with vacant possession or subject to a named occupation arrangement?"
+        ]
+      },
+      "mortgage": {
+        "mandatory_tasks": [
+          "Identify each charge and secured facility; obtain lender authority, an indicative payoff and a verified discharge route.",
+          "Quantify any shortfall and resolve funding or obtain an acceptable lender-approved release before exchange."
+        ],
+        "expected_outputs": [
+          "Charge and redemption plan or evidence-backed no-charge determination"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer",
+          "Seller lender if applicable"
+        ],
+        "documents_required": [
+          "Official title",
+          "Lender authority, secured facility records and indicative redemption if applicable"
+        ],
+        "lender_reporting": "Seek confirmed payoff, consent or release from the seller lender as applicable.",
+        "completion_criteria": [
+          "All securities matched to a deliverable release route or evidenced as inapplicable"
+        ],
+        "review_prompts": [
+          "Does every lender figure identify all facilities and relevant titles?"
+        ],
+        "escalation_triggers": [
+          "Unfunded shortfall, unavailable release or conflicting security evidence"
+        ]
+      },
+      "client-report": {
+        "mandatory_tasks": [
+          "Explain price and net proceeds, possession obligations, defect solutions, exchange liability, insurance and dates.",
+          "Obtain informed seller instructions and refer any material unresolved issue for supervising solicitor review."
+        ],
+        "expected_outputs": [
+          "Seller advice, decisions and authority record"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ],
+        "lender_reporting": "Record any approved communication with the seller lender and its actual decision.",
+        "documents_required": [
+          "Seller advice record, draft net proceeds and client decisions"
+        ]
+      },
+      "exchange": {
+        "mandatory_tasks": [
+          "Check final contract counterparts and attachments, signed seller contract, deposit basis and chain, completion date, insurance and possession plan.",
+          "Confirm title, restrictions and every charge have deliverable clearance; record seller authority and separate supervising solicitor approval.",
+          "Record the actual approved exchange mechanism, parties, date/time, release limits where used and deposit treatment only after exchange is confirmed."
+        ],
+        "expected_outputs": [
+          "Exchange readiness record",
+          "Actual exchange record if exchanged"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ],
+        "escalation_triggers": [
+          "Unresolved title, occupation or repayment risk; missing approved authority; incompatible chain terms"
+        ]
+      },
+      "precompletion": {
+        "mandatory_tasks": [
+          "Check agreed TR1 and execution; answer TA13 or agreed requisitions under authorised supervision.",
+          "Refresh dated redemption statements for every relevant facility, verify payment instructions independently, and reconcile buyer and seller statements.",
+          "Confirm signed documents, consent and possession plans, cleared shortfall if required, client instructions and supervisor approval."
+        ],
+        "expected_outputs": [
+          "Agreed TR1 and execution record",
+          "Requisitions and undertaking register",
+          "Completion-date redemption and reconciled statements"
+        ],
+        "conditional_tasks": [
+          "Confirm any seller-side searches or priority evidence the contract actually requires; buyer searches usually belong to the buyer conveyancer."
+        ],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ],
+        "documents_required": [
+          "Final TR1, agreed contract, requisitions, buyer and seller statements",
+          "All live payoff statements and verified payment evidence as applicable"
+        ],
+        "review_prompts": [
+          "Are payoff figures valid for the actual completion date and sufficient after adding all applicable payments?"
+        ],
+        "completion_criteria": [
+          "Seller deed, authorities, requisitions, discharge and funds checks reviewed before completion"
+        ]
+      },
+      "completion": {
+        "mandatory_tasks": [
+          "Verify cleared incoming funds against the agreed balance, validate any required shortfall and escalate any deficit or late receipt.",
+          "Record authorised actual completion and execution/delivery of the dated transfer; confirm key or tenancy handover under the contract.",
+          "Record authorised loan repayment, accounting and other undertaking actions with diary dates and proof of payments."
+        ],
+        "expected_outputs": [
+          "Cleared funds and completion record",
+          "Key or tenancy handover and payment evidence"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ]
+      },
+      "tax": {
+        "mandatory_tasks": [
+          "Record seller tax referral and deadlines where applicable, including UK property CGT and any commercial VAT obligations.",
+          "Record buyer conveyancer ownership of SDLT in England or LTT in Wales where applicable and retain any evidence relevant to seller obligations."
+        ],
+        "expected_outputs": [
+          "Seller tax applicability, referral and diary record"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller",
+          "Seller tax adviser if appointed",
+          "Buyer conveyancer for buyer transaction tax"
+        ],
+        "documents_required": [
+          "Contract, completion date and applicable seller tax advice or VAT evidence"
+        ],
+        "deadlines": "Check actual seller tax deadline by jurisdiction, tax and taxpayer status.",
+        "completion_criteria": [
+          "Seller obligations and owner evidenced or applicability reviewed"
+        ]
+      },
+      "registration": {
+        "mandatory_tasks": [
+          "Deliver agreed registrable documents, restriction evidence and discharge information; track seller undertakings and assist with seller-side requisitions.",
+          "Record buyer conveyancer responsibility for the buyer registration application and track seller evidence needed by that application."
+        ],
+        "expected_outputs": [
+          "Dispatch and seller requisition record",
+          "Discharge and restriction evidence where applicable"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Buyer conveyancer",
+          "Seller conveyancer",
+          "Seller lender where applicable"
+        ],
+        "documents_required": [
+          "Delivered TR1 and contractually required supporting documents",
+          "Discharge or restriction evidence where applicable"
+        ],
+        "completion_criteria": [
+          "Seller dispatch and required discharge steps evidenced; open requisitions allocated"
+        ],
+        "review_prompts": [
+          "What evidence shows repayment, and what separate evidence confirms discharge?"
+        ],
+        "dependencies": [
+          "completion"
+        ]
+      },
+      "closure": {
+        "mandatory_tasks": [
+          "Reconcile ledger, final statement, authorised client payment and proof of each undertaking’s performance.",
+          "Report to seller, advise on remaining deadlines and follow up or formally transfer residual actions under firm policy."
+        ],
+        "expected_outputs": [
+          "Final seller report, ledger and closure decision"
+        ],
+        "conditional_tasks": [],
+        "responsible_parties": [
+          "Seller conveyancer"
+        ],
+        "documents_required": [
+          "Final seller statement, ledger, undertaking register and discharge evidence where relevant"
+        ],
+        "completion_criteria": [
+          "Outstanding promises and balances accounted for; supervisor approves closure."
+        ]
+      }
+    },
     "human_approval_required": true
   },
   {
