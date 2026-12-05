@@ -15,6 +15,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -25,13 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out tagged source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.11"
 
@@ -78,15 +80,48 @@ jobs:
       - name: Build and verify ZIP
         run: python tools/package_release.py --ref "$RELEASE_REF" --version "$VERSION" --output "dist/conveyancing-legal-skill-v${VERSION}.zip"
 
+      - name: Generate SBOM
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/conveyancing-legal-skill-v${{ env.VERSION }}.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        with:
+          subject-path: dist/conveyancing-legal-skill-v${{ env.VERSION }}.zip
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sbom-v${{ env.VERSION }}
+          path: dist/conveyancing-legal-skill-v${{ env.VERSION }}.spdx.json
+          if-no-files-found: error
+
       - name: Publish tagged release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           archive="conveyancing-legal-skill-v${VERSION}.zip"
           checksum="${archive}.sha256"
+          existing_dir="$(mktemp -d)"
           asset_names="$(gh release view "$RELEASE_REF" --json assets --jq '.assets[].name' 2>/dev/null || true)"
           if grep -Fxq "$archive" <<<"$asset_names" && grep -Fxq "$checksum" <<<"$asset_names"; then
-            echo "Both release assets are already present; skipping duplicate upload."
+            gh release download "$RELEASE_REF" --dir "$existing_dir" \
+              --pattern "$archive" --pattern "$checksum" --clobber
+            if cmp -s "dist/$archive" "$existing_dir/$archive" \
+              && (cd "$existing_dir" && sha256sum -c "$checksum"); then
+              echo "Existing assets match the rebuilt archive; skipping duplicate upload."
+            else
+              echo "Existing assets differ from the rebuilt archive; replacing them."
+              gh release upload "$RELEASE_REF" \
+                "dist/conveyancing-legal-skill-v${VERSION}.zip" \
+                "dist/conveyancing-legal-skill-v${VERSION}.zip.sha256" \
+                --clobber
+            fi
           else
             if [[ "$GITHUB_EVENT_NAME" == "release" ]] || gh release view "$RELEASE_REF" >/dev/null 2>&1; then
               gh release upload "$RELEASE_REF" \

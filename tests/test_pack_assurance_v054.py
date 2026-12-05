@@ -1,5 +1,4 @@
 """Synthetic, no-client-data regression tests for new v0.5.4 safeguards."""
-import copy
 import hashlib
 import tempfile
 from pathlib import Path

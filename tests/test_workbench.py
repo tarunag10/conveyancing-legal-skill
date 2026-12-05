@@ -1,20 +1,16 @@
 """Synthetic offline workbench tests. No real matters, live lenders or filings."""
 from __future__ import annotations
-from copy import deepcopy
-from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 import json
-import os
-import sys
 
 from conveyancing_skill.matter_store import (MatterError,new_matter,read_matter,write_matter,validate_matter,verify_audit)
-from conveyancing_skill.matter_intelligence import (read_pages,detect_candidates,ingest_into,contradictions,compare_text_files,lender_condition_candidates,Page)
-from conveyancing_skill.matter_rules import (issue,deadlines,lender_lookup,evaluate_requirements,security_preflight,registration_preflight,execution_preflight,
-                                              accounting,specialist_preflight,review,as_date,days_before,days_after)
+from conveyancing_skill.matter_intelligence import (read_pages,detect_candidates,ingest_into,contradictions,compare_text_files)
+from conveyancing_skill.matter_rules import (deadlines,lender_lookup,evaluate_requirements,security_preflight,registration_preflight,execution_preflight,
+                                              accounting,specialist_preflight,review)
 from conveyancing_skill.matter_outputs import (draft,html_dashboard,markdown_report,export_handoff,DRAFTS)
-from conveyancing_skill.workbench import main,merge_manual,obs_add,lender_data
+from conveyancing_skill.workbench import main,merge_manual,obs_add
 
 class MatterTests(TestCase):
  def setUp(self):

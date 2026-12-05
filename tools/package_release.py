@@ -6,12 +6,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
+import json
 import re
 import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
 
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10; install the dev extra
+    import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,27 +36,32 @@ def main() -> int:
     if args.working_tree and args.ref != "HEAD":
         parser.error("--working-tree cannot be combined with a non-default --ref")
     prefix = f"conveyancing-legal-skill-v{args.version}/"
+    ref: str | None = None
     if args.working_tree:
-        names = git("ls-files", "--cached", "--others", "--exclude-standard").decode().splitlines()
+        tracked = git("ls-files", "--cached", "--others", "--exclude-standard").decode().splitlines()
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as package:
-            for name in sorted(set(names)):
+            for name in sorted(set(tracked)):
                 path = ROOT / name
                 if path.is_file():
                     package.write(path, f"{prefix}{name}")
         archive = buffer.getvalue()
-        commit = git("rev-parse", "HEAD").decode().strip() + " (working tree; may include uncommitted changes)"
+        commit_label = git("rev-parse", "HEAD").decode().strip() + " (working tree; may include uncommitted changes)"
     else:
-        commit = git("rev-parse", "--verify", f"{args.ref}^{{commit}}").decode().strip()
-        archive = git("archive", "--format=zip", f"--prefix={prefix}", commit)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(archive)
+        ref = git("rev-parse", "--verify", f"{args.ref}^{{commit}}").decode().strip()
+        archive = git("archive", "--format=zip", f"--prefix={prefix}", ref)
+        commit_label = ref
+    def read_member(path: str) -> bytes:
+        """Read release metadata from the packaged ref, or disk for a working-tree build."""
+        if ref is None:
+            return (ROOT / path).read_bytes()
+        return git("show", f"{ref}:{path}")
 
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
         bad_member = package.testzip()
         if bad_member:
             raise RuntimeError(f"Corrupt ZIP member: {bad_member}")
-        names = set(package.namelist())
+        member_names = set(package.namelist())
         required = {
             f"{prefix}SKILL.md",
             f"{prefix}README.md",
@@ -69,18 +79,19 @@ def main() -> int:
             f"{prefix}.gemini/skills/conveyancing-legal/SKILL.md",
             f"{prefix}docs/source-verification/2026-11-29-tr1-and-lender-handbook.md",
         }
-        missing = required - names
+        missing = required - member_names
         if missing:
             raise RuntimeError(f"ZIP is missing required paths: {sorted(missing)}")
-        import json
-        import tomllib
 
-        package_version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
-        plugin_versions = [json.loads((ROOT / path).read_text(encoding="utf-8"))["version"] for path in ("plugin.json", ".codex-plugin/plugin.json")]
+        package_version = tomllib.loads(read_member("pyproject.toml").decode("utf-8"))["project"]["version"]
+        plugin_versions = [
+            json.loads(read_member(path).decode("utf-8"))["version"]
+            for path in ("plugin.json", ".codex-plugin/plugin.json")
+        ]
         if any(version != package_version for version in plugin_versions):
             raise RuntimeError(f"Manifest version mismatch: pyproject={package_version}, plugin manifests={plugin_versions}")
-        version_module = (ROOT / "src/conveyancing_skill/__init__.py").read_text(encoding="utf-8")
-        match = re.search(r'^__version__\s*=\s*[\"\']([^\"\']+)', version_module, re.M)
+        version_module = read_member("src/conveyancing_skill/__init__.py").decode("utf-8")
+        match = re.search(r'^__version__\s*=\s*["\']([^"\']+)', version_module, re.M)
         if not match or match.group(1) != package_version:
             raise RuntimeError(f"Runtime version does not match package metadata {package_version}")
         if package_version != args.version:
@@ -91,12 +102,14 @@ def main() -> int:
             if not (extracted_root / "LICENSE").is_file():
                 raise RuntimeError("ZIP extraction check failed")
 
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes(archive)
     digest = hashlib.sha256(archive).hexdigest()
     checksum_path = args.output.with_suffix(args.output.suffix + ".sha256")
     checksum_path.write_text(f"{digest}  {args.output.name}\n", encoding="utf-8")
     print(f"Verified {args.output} ({len(archive)} bytes)")
     print(f"SHA-256: {digest}")
-    print(f"Source commit: {commit}")
+    print(f"Source commit: {commit_label}")
     return 0
 
 

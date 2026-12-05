@@ -27,17 +27,17 @@ PYTHONPATH=src python -m conveyancing_skill.cli validate
 # expect: PASS, 0.6.3, the same counts
 
 PYTHONPATH=src python -m unittest discover -s tests
-# expect: Ran 282 tests ... OK (skipped=2)
+# expect: Ran 295 tests ... OK (skipped=2)
 
 python tools/package_release.py \
   --ref "$RELEASE_COMMIT" --version 0.6.3 \
   --output dist/conveyancing-legal-skill-v0.6.3.zip
 
-unzip -Z1 dist/conveyancing-legal-skill-v0.6.3.zip | grep -vc '/$'   # 349 files
-unzip -Z1 dist/conveyancing-legal-skill-v0.6.3.zip | wc -l           # 421 entries
+unzip -Z1 dist/conveyancing-legal-skill-v0.6.3.zip | grep -vc '/$'   # 357 files
+unzip -Z1 dist/conveyancing-legal-skill-v0.6.3.zip | wc -l           # 429 entries
 ```
 
-The tag-built archive has **349 file entries** and **72 directory entries**: **421 `unzip -Z1` entries** in total, including this runbook. `unzip -l` reports "421 files" because it counts directory entries; `unzip -Z1` is the reliable count.
+The tag-built archive has **357 file entries** and **72 directory entries**: **429 `unzip -Z1` entries** in total, including this runbook. `unzip -l` reports "421 files" because it counts directory entries; `unzip -Z1` is the reliable count.
 
 ```bash
 git fetch origin --prune --tags
@@ -112,8 +112,8 @@ gh release download v0.6.3 --dir "$tmp"
 (cd "$tmp" && sha256sum -c conveyancing-legal-skill-v0.6.3.zip.sha256)
 
 ZIP="$tmp/conveyancing-legal-skill-v0.6.3.zip"
-unzip -Z1 "$ZIP" | grep -vc '/$'   # 349 files
-unzip -Z1 "$ZIP" | wc -l           # 421 entries (349 files + 72 dirs)
+unzip -Z1 "$ZIP" | grep -vc '/$'   # 357 files
+unzip -Z1 "$ZIP" | wc -l           # 429 entries (357 files + 72 dirs)
 sha256sum "$ZIP"
 gh run view "$RUN_ID" --log | grep "SHA-256"   # must match the published checksum
 ```
@@ -158,13 +158,13 @@ cd "$vc/repo"
 
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[documents]'
+python -m pip install -e '.[documents,ocr]'
 
 PYTHONPATH=src python tools/check_release_docs.py
 # expect: PASS, 0.6.3
 
 PYTHONPATH=src python -m unittest discover -s tests
-# expect: Ran 282 tests ... OK (skipped=2)
+# expect: Ran 295 tests ... OK (skipped=2)
 
 PYTHONPATH=src python -m conveyancing_skill.cli validate
 # expect: PASS, 0.6.3, 83 sources / 63 rules / 100 forms / 15 stages / 39 profiles
@@ -183,5 +183,5 @@ git status --porcelain
 ## Notes
 
 - The local `dist/` ZIP is a verification build. The workflow rebuilds from the tag and publishes its own ZIP and checksum; use only those published assets.
-- The archive counts above apply only while the release commit contains 348 files before this runbook, making 349 with it, and 72 directories. Recount after any further commit.
+- The archive counts above apply only while the release commit contains 356 files other than this runbook, making 357 with it, and 72 directories. Recount after any further commit.
 - Validation and tests are software checks only. They are not legal verification, lender approval or solicitor sign-off.

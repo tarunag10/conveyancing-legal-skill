@@ -4,7 +4,6 @@ No heuristic output is a verified legal fact or exhaustive conditions list.
 """
 from __future__ import annotations
 import re
-from pathlib import Path
 from .extract import extract_document
 from .engine import LegalReviewRequired
 

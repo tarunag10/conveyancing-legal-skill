@@ -5,9 +5,6 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
-from pathlib import Path
-import json
-import re
 
 from .matter_store import MatterError, validate_matter
 from .matter_intelligence import contradictions, normalize

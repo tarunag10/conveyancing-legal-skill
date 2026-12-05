@@ -10,7 +10,7 @@ Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source roo
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
-For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.md). For a step-by-step use sequence, recorded update dates and the 2030-and-later position, see [the app use and update timeline](docs/APP_TIMELINE.md). There is no general 2030 expiry, but stored legal research is not guaranteed current through 2030; check current sources before relying on it.
+For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.md). Release steps and post-publish checks are in the [tag and publish runbook](docs/RELEASE_RUNBOOK_0.6.3.md); private-plugin distribution is covered by the [sync checklist](docs/PRIVATE_PLUGIN_SYNC_CHECKLIST.md). For a step-by-step use sequence, recorded update dates and the 2030-and-later position, see [the app use and update timeline](docs/APP_TIMELINE.md). There is no general 2030 expiry, but stored legal research is not guaranteed current through 2030; check current sources before relying on it.
 
 ## What is included
 

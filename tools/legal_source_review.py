@@ -12,9 +12,6 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
-from urllib.error import HTTPError
-from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 API = 'https://api.github.com'

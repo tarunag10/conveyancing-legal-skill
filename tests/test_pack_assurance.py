@@ -1,8 +1,4 @@
 """Synthetic non-client fixtures for the deterministic pack-assurance gate."""
-import copy
-import hashlib
-import tempfile
-from pathlib import Path
 from datetime import date
 import unittest
 from conveyancing_skill.pack_assurance import validate, add_business_days, AUCTION_CONTRACT_TOPICS

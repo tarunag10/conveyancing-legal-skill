@@ -1,7 +1,5 @@
 """Synthetic registration, security and post-completion unit tests."""
 from __future__ import annotations
-from copy import deepcopy
-from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase

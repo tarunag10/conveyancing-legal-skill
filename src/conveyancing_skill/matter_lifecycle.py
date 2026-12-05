@@ -1,7 +1,5 @@
 """Matter lifecycle views and quality checks. All deadlines are provisional and sources local."""
 from __future__ import annotations
-from datetime import date
-from .matter_store import MatterError
 from .matter_rules import issue,deadlines,as_date,security_preflight
 
 

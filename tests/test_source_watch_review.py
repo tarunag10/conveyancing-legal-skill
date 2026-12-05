@@ -2,7 +2,7 @@
 import json
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from conveyancing_skill import source_watch as watchmod
 
@@ -66,6 +66,14 @@ class SourceWatchReviewTests(unittest.TestCase):
             result=watchmod.watch(allow_network=True,limit=1)
         self.assertEqual(result['sources'][0]['status'],'access_restricted')
         self.assertEqual(len(result['source_access_queue']),1)
+        self.assertFalse(result['legal_review_queue'])
+
+    def test_fetch_failure_is_not_treated_as_unchanged(self):
+        with patch.object(watchmod, 'load', return_value=[SOURCE]), patch.object(watchmod, '_fetch_source', side_effect=URLError('offline')):
+            result=watchmod.watch(allow_network=True, baseline={SOURCE['id']:'govuk-content-v1:'+'a'*64}, limit=1)
+        self.assertEqual(result['sources'][0]['status'], 'fetch_failed')
+        self.assertEqual(result['summary']['fetch_failed'], 1)
+        self.assertEqual(len(result['source_access_queue']), 1)
         self.assertFalse(result['legal_review_queue'])
 
     def test_security_for_redirect_and_url(self):

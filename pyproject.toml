@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,12 +7,32 @@ name = "ew-conveyancing-legal-skill"
 version = "0.6.3"
 description = "Evidence-gated England and Wales conveyancing skill and deterministic workbench"
 requires-python = ">=3.10"
-license = {text = "Proprietary; prior written permission required for all use; commercial use requires separate prior written permission"}
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
 authors = [{name = "Conveyancing Skill Maintainers"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Legal Industry",
+  "Topic :: Office/Business",
+]
+
+[project.urls]
+Repository = "https://github.com/tarunag10/conveyancing-legal-skill"
 
 [project.optional-dependencies]
 documents = ["python-docx>=1.0", "pypdf>=4.0"]
 ocr = ["Pillow>=10.0", "pypdf>=4.0"]
+dev = [
+  "build>=1.2",
+  "mypy>=1.10",
+  "pip-audit>=2.7",
+  "ruff>=0.6",
+  "tomli>=2.0; python_version < '3.11'",
+]
 
 [project.scripts]
 conveyancing = "conveyancing_skill.cli:main"
@@ -20,8 +40,18 @@ conveyancing-gift-deeds = "conveyancing_skill.gift_deeds:main"
 conveyancing-workbench = "conveyancing_skill.workbench:main"
 conveyancing-pack-ingest = "conveyancing_skill.pack_ingest:main"
 conveyancing-pack-audit = "conveyancing_skill.pack_assurance:main"
-
 conveyancing-building-safety = "conveyancing_skill.building_safety:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E9"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true

@@ -1,6 +1,5 @@
 import re
 import unittest
-from pathlib import Path
 from conveyancing_skill.engine import ROOT
 
 class SetupPackTests(unittest.TestCase):

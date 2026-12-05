@@ -54,3 +54,9 @@ Main source candidate and private plugin version 0.6.0 align for the building sa
 ## 2 December 2026 PG85 update
 
 The PG85/PG82 electronic-signing change was merged to the repository on 2 December 2026 in PR #17. The packaged `skills/conveyancing-legal/SKILL.md` launcher now routes execution-method questions to `knowledge/practice/ELECTRONIC_SIGNING.md`. The earlier note that the private ChatGPT plugin was aligned at v0.6.0 predates this update. A GitHub merge does not synchronize the separate private plugin; its current installed contents were not available for inspection or update in this workflow. Treat private-plugin PG85 synchronization as pending. Qualified solicitor review, particularly confirmation of the provider's effective date/time capture without changing the QES document, also remains pending. Issue #16 remains open.
+
+## 5 December 2026 release-preparation record: 0.6.3
+
+The repository source was prepared for v0.6.3 at commit `2c14b23`. An annotated tag exists locally, but the remote tag and GitHub release were **not published** at the time of this record. Expected release assets, when published, are `conveyancing-legal-skill-v0.6.3.zip` and its `.sha256`; no checksum is published here, so read the checksum from the actual release rather than this record. The public CI run `47558852020` for that commit passed the offline verification job.
+
+No 0.6.3 private-plugin sync has been performed or verified. The last recorded private plugin state is v0.6.0, with PG85 alignment still pending. Follow `docs/PRIVATE_PLUGIN_SYNC_CHECKLIST.md` and record the installed version after the separate update. Publication, tag creation or a private sync is not legal approval; see `docs/LEGAL_REVIEW_REGISTER.md` for outstanding review.
