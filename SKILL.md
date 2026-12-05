@@ -61,3 +61,7 @@ When the lender is Together Commercial Finance Limited, load `skills/together-br
 ## InterBay specialist funding route
 
 For **InterBay Funding Ltd / InterBay Commercial** purchase, refinance, lender requirements, CoT, common delays, original security, exchange or drawdown, load `skills/interbay-funding/SKILL.md`, `knowledge/practice/INTERBAY_FUNDING.md` and `templates/INTERBAY_FUNDING_TRACKER.md`. Verify applicability of IB01–IB16 against actual live instructions, separate internal diligence from dispatch, verify tenancy law, and track actual condition satisfaction, clear-working-day notice, CoT, conditional release, final checks, cleared funds and human authority independently. Private correspondence is not bundled; do not infer a verified public submission route or apply Together requirements by analogy.
+
+## Seller-side freehold sales
+
+For sale instructions, seller pack, replies, exchange, redemption or completion, load `knowledge/practice/SELLER_FREEHOLD_SALE.md` and `templates/SELLER_FREEHOLD_SALE.md`. Use the registered-freehold-sale profile for conventional whole-title sales. For commercial, tenanted and auction matters also apply the relevant existing specialist routes. Use learning mode for explanations and the same evidence and supervising-solicitor approval gates for all modes.

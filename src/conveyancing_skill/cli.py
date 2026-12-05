@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from datetime import date
 from . import __version__
-from .engine import ROOT, LegalReviewRequired, completion, forms, load, review_matter, statutory_deadline, tax_estimate, workflow
+from .engine import ROOT, WORKFLOW_OVERRIDE_FIELDS, LegalReviewRequired, completion, forms, load, review_matter, statutory_deadline, tax_estimate, workflow
 from .extract import extract_document
 from .source_watch import watch
 from .form_validation import validate_tr1_panel6
@@ -55,6 +55,16 @@ def validate() -> dict:
     for profile in profiles:
         for stage in profile.get('additional_stages',[]):
             if stage not in stids:warnings.append(f'Profile {profile["id"]} has external stage: {stage}')
+        for stage_id, override in profile.get('stage_overrides', {}).items():
+            if stage_id not in stids:
+                errors.append(f'Unknown override stage: {profile["id"]}: {stage_id}')
+                continue
+            base_stage = stages[stids.index(stage_id)]
+            for field, value in override.items():
+                if field not in WORKFLOW_OVERRIDE_FIELDS or type(value) is not type(base_stage[field]):
+                    errors.append(f'Invalid stage override: {profile["id"]}: {stage_id}: {field}')
+            if any(dep not in stids for dep in override.get('dependencies', [])):
+                errors.append(f'Unknown override dependency: {profile["id"]}: {stage_id}')
     for s in stages:
         if not s.get('expected_outputs'):errors.append(f'Stage has no expected outputs: {s["id"]}')
         for dep in s['dependencies']:
