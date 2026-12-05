@@ -63,8 +63,6 @@ jobs:
           echo "RELEASE_REF=${release_ref}" >> "$GITHUB_ENV"
 
       - name: Confirm README and feature-inventory counts match validator
-        env:
-          PYTHONPATH: src
         run: python tools/check_release_docs.py
 
       - name: Install package
