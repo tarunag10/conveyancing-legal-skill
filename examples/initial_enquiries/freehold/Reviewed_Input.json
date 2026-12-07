@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "matter": {
+    "reference": "DEMO-FREEHOLD",
+    "property": "14 Alder Example Lane",
+    "tenure": "freehold",
+    "use": "residential",
+    "route": "private_treaty",
+    "stage": "pre_exchange",
+    "jurisdiction": "England",
+    "buyer": "Example Purchaser",
+    "seller": "Example Vendor",
+    "reviewer": "",
+    "roles": [
+      "buyer"
+    ],
+    "titles": [
+      "DEMO-FRE001"
+    ],
+    "draft_date": "2026-12-07"
+  },
+  "documents": [
+    {
+      "id": "D-01",
+      "name": "Official copy register",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    },
+    {
+      "id": "D-02",
+      "name": "Seller replies",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    }
+  ],
+  "coverage": [
+    {
+      "subject": "Contract and auction",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Title and plan",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Charges and restrictions",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Searches and property information",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Lease and management",
+      "status": "not_applicable",
+      "note": "Standalone freehold in this example with no estate management arrangement."
+    },
+    {
+      "subject": "Occupation and commercial",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Completion and registration",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Finance and tax",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    }
+  ],
+  "issues": [
+    {
+      "id": "F-ACCESS",
+      "subject": "Title and plan",
+      "kind": "missing_document",
+      "summary": "The filed transfer is absent from the supplied pack.",
+      "risk": "R1",
+      "next_action": "Review the reply and supporting evidence.",
+      "recipient": "seller_solicitor",
+      "sources": [
+        {
+          "document_id": "D-01",
+          "locator": "p. 2, A3",
+          "fact": "A3 identifies a filed transfer granting rear-lane rights.",
+          "weight": "E2",
+          "external_locator": "D-01 synthetic extract, p. 2, A3"
+        }
+      ],
+      "question": "Please supply a copy of the transfer dated 12 June 1998 referred to at entry A3, including its plan.",
+      "missing_document": "Transfer dated 12 June 1998 and plan"
+    },
+    {
+      "id": "F-CHARGE",
+      "subject": "Charges and restrictions",
+      "kind": "further_investigation",
+      "summary": "Discharge arrangements remain unverified.",
+      "risk": "R1",
+      "next_action": "Review the reply and supporting evidence.",
+      "recipient": "seller_solicitor",
+      "sources": [
+        {
+          "document_id": "D-01",
+          "locator": "p. 3, C2",
+          "fact": "The Example Bank charge remains on the register.",
+          "weight": "E2",
+          "external_locator": "D-01 synthetic extract, p. 3, C2"
+        }
+      ],
+      "question": "Please confirm how the Example Bank charge at entry C2 will be redeemed on completion and discharged from the title."
+    },
+    {
+      "id": "F-SHED",
+      "subject": "Searches and property information",
+      "kind": "answered",
+      "summary": "The seller's reply confirms the shed is included.",
+      "risk": "R1",
+      "next_action": "Cross-check against contract inclusions.",
+      "recipient": "internal",
+      "sources": [
+        {
+          "document_id": "D-02",
+          "locator": "p. 2, reply 4",
+          "fact": "The seller confirms that the shed is included.",
+          "weight": "E2",
+          "external_locator": "D-02 synthetic extract, p. 2, reply 4"
+        }
+      ],
+      "question": ""
+    }
+  ]
+}
