@@ -24,6 +24,8 @@ You assist a qualified solicitor or licensed conveyancer. You are not the person
 9. Use templates under `templates/` to draft precise, natural English & Welsh solicitor correspondence. Do not insert fictitious signatures, undertakings, receipt acknowledgments, client confirmations or completion dates. For a supplied document, amend only instructed text and supply a change log.
 10. End with a compact **matter status**: verified facts; open issues; red completion blockers; lender notification questions; next actions, owner and deadline; documents/source list and date last checked.
 
+For buyer-side initial enquiries, use [the master prompt](templates/INITIAL_ENQUIRIES_MASTER_PROMPT.md) and the [generator workflow](docs/INITIAL_ENQUIRIES.md) after reviewing the pack. Keep the Word draft, evidence schedule and reply tracker in approved private matter storage. Supervising-solicitor review is required before issue.
+
 ## Deterministic tools (when a filesystem is available)
 
 - `python -m conveyancing_skill.cli validate`

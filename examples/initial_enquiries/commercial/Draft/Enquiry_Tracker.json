@@ -1,0 +1,143 @@
+{
+  "tracker_version": 1,
+  "matter": {
+    "reference": "DEMO-COMMERCIAL",
+    "property": "Unit 3, Example Trading Yard",
+    "tenure": "freehold",
+    "use": "commercial",
+    "route": "private_treaty",
+    "stage": "pre_exchange",
+    "jurisdiction": "Wales",
+    "buyer": "Example Purchaser",
+    "seller": "Example Vendor",
+    "reviewer": "",
+    "roles": [
+      "buyer"
+    ],
+    "titles": [
+      "DEMO-COM001"
+    ],
+    "draft_date": "2026-12-07"
+  },
+  "review_status": "pending",
+  "documents": [
+    {
+      "id": "D-01",
+      "name": "Occupational lease",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    },
+    {
+      "id": "D-02",
+      "name": "Seller's inspection report",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    }
+  ],
+  "coverage": [
+    {
+      "subject": "Contract and auction",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Title and plan",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Charges and restrictions",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Searches and property information",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Lease and management",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Occupation and commercial",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Completion and registration",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Finance and tax",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    }
+  ],
+  "items": [
+    {
+      "id": "C-DEPOSIT",
+      "subject": "Occupation and commercial",
+      "kind": "missing_document",
+      "summary": "Occupational rent deposit deed is absent.",
+      "risk": "R1",
+      "next_action": "Review the reply and supporting evidence.",
+      "recipient": "seller_solicitor",
+      "sources": [
+        {
+          "document_id": "D-01",
+          "locator": "p. 11, clause 8",
+          "fact": "Occupational lease identifies a separate rent deposit deed.",
+          "weight": "E2",
+          "external_locator": "D-01 synthetic extract, p. 11, clause 8"
+        }
+      ],
+      "question": "Please supply the rent deposit deed referred to in clause 8 and confirm how the deposit will be dealt with on completion.",
+      "missing_document": "Occupational rent deposit deed",
+      "enquiry_number": 2,
+      "sent_on": null,
+      "status": "outstanding",
+      "replies": [],
+      "assessment": null,
+      "referrals": [],
+      "reviewer_decisions": []
+    },
+    {
+      "id": "C-GATE",
+      "subject": "Title and plan",
+      "kind": "substantive_defect",
+      "summary": "The recorded physical obstruction affects the only identified vehicular access.",
+      "risk": "R2",
+      "next_action": "Review the reply and supporting evidence.",
+      "recipient": "seller_solicitor",
+      "sources": [
+        {
+          "document_id": "D-01",
+          "locator": "p. 15, clause 13",
+          "fact": "Vehicular access uses the loading yard.",
+          "weight": "E2",
+          "external_locator": "D-01 synthetic extract, p. 15, clause 13"
+        },
+        {
+          "document_id": "D-02",
+          "locator": "p. 2, item 3",
+          "fact": "The sole loading gate is recorded as welded shut.",
+          "weight": "E2",
+          "external_locator": "D-02 synthetic extract, p. 2, item 3"
+        }
+      ],
+      "question": "Please explain why the loading gate has been welded shut and confirm what arrangements are proposed to restore vehicular access.",
+      "enquiry_number": 1,
+      "sent_on": null,
+      "status": "outstanding",
+      "replies": [],
+      "assessment": null,
+      "referrals": [],
+      "reviewer_decisions": []
+    }
+  ]
+}
