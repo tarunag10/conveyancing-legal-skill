@@ -12,6 +12,8 @@ Use official original form; do not rebuild an imitation and submit it as prescri
 
 For AP1 preparation and changes to registered titles, use [the AP1 panel and register amendment guide](AP1_REGISTER_AMENDMENTS.md) and [evidence and validation workflow](../../docs/AP1_PREPARATION.md). The AP1 entry records its independently checked November 2026 revision. Existing stage, evidence and supervising-solicitor approval controls apply.
 
+Use the [common forms workflow](../forms/COMMON_HMLR_FORMS.md) for the verified TR1, TP1, CH1, DS1, OS1, OS2, FR1 and AS1 references, panel evidence and worked examples.
+
 ## Common workflows
 
 - Transfer of whole registered estate: TR1, signed as deed where applicable, date on completion, tax compliance proof where needed and AP1. TR1 panel 7 must not be changed, including in templates. For panel 6, validate each transferee separately: maximum three service addresses, at least one postal (UK or overseas); a care-of address is permitted as a postal address; additional addresses can be postal, UK DX (subject to HMLR's provider arrangements) or email. See `knowledge/forms/TR1_PANEL6_VALIDATION.json` and the TR1 checklist.
