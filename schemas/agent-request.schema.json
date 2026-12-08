@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent request (structural)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "matter_id",
+    "scope",
+    "jurisdiction",
+    "as_of",
+    "synthetic",
+    "task",
+    "documents"
+  ],
+  "properties": {
+    "matter_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "scope": {
+      "enum": [
+        "full",
+        "completion",
+        "ingestion",
+        "title",
+        "research",
+        "enquiries",
+        "lending",
+        "registration",
+        "tax"
+      ]
+    },
+    "jurisdiction": {
+      "enum": [
+        "england",
+        "wales"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_id",
+          "state",
+          "text"
+        ],
+        "properties": {
+          "document_id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "available",
+              "partial",
+              "unreadable"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
