@@ -71,8 +71,13 @@ jobs:
               "knowledge/forms/catalogue.json",
               "core/OPERATING_STANDARD.md",
               "templates/DOCUMENT_REGISTER.md",
+              "knowledge/agents/registry.json",
+              "knowledge/agents/evals/cases.json",
+              "knowledge/agents/prompts/independent-qa.md",
+              "schemas/agent-handoff.schema.json",
           ):
               path = data / relative
               assert path.is_file(), f"wheel is missing {relative}"
           print("wheel reference bundle OK", conveyancing_skill.__version__)
           PY
+      - run: wheelcheck/bin/python -m conveyancing_skill.agent_team validate

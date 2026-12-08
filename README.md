@@ -158,3 +158,8 @@ Use [the eligibility workflow](docs/SDLT_JOINT_PURCHASERS.md) and [client questi
 ## InterBay funding and completion (0.6.4)
 
 Use the [InterBay specialist skill](skills/interbay-funding/SKILL.md), [16-control checklist](skills/interbay-funding/references/common-delays-and-release.md) and [funding tracker](templates/INTERBAY_FUNDING_TRACKER.md) for supervised case-instruction review, delay prevention, original security, tenancy evidence, purchase documents and drawdown. This original public practitioner aid is not verified lender policy; private correspondence and payment details are excluded. Public directory status remains lookup-only. Existing Together, SDLT, electronic-signing and lender-review workflows are retained. See [release notes](docs/INTERBAY_FUNDING_RELEASE_0.6.4.md). No automatic legal sign-off is implied.
+
+
+## Supervised multi-agent architecture
+
+The current source includes a ten-role conveyancing agent team, shared evidence/permission rules, portable and native project subagent definitions, deterministic orchestration and a public synthetic eval dataset. See [agent team architecture](docs/AGENT_TEAM.md) and [evaluation programme](docs/AGENT_EVALS.md). Use `python -m conveyancing_skill.agent_team validate`, `plan full` or `eval-list`. A trusted approved host must supply isolated model calls; the package does not include a live provider, automatic legal sign-off or external actions. Offline grader tests do not establish live-model or solicitor-reviewed legal performance.

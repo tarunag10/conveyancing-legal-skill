@@ -67,3 +67,8 @@ For **InterBay Funding Ltd / InterBay Commercial** purchase, refinance, lender r
 ## Seller-side freehold sales
 
 For sale instructions, seller pack, replies, exchange, redemption or completion, load `knowledge/practice/SELLER_FREEHOLD_SALE.md` and `templates/SELLER_FREEHOLD_SALE.md`. Use the registered-freehold-sale profile for conventional whole-title sales. For commercial, tenanted and auction matters also apply the relevant existing specialist routes. Use learning mode for explanations and the same evidence and supervising-solicitor approval gates for all modes.
+
+
+## Supervised multi-agent route
+
+For an explicit team review or a complex cross-domain matter, see [agent team architecture](docs/AGENT_TEAM.md) and [evaluation programme](docs/AGENT_EVALS.md). Use the deterministic plan in `python -m conveyancing_skill.agent_team plan full` (or a relevant explicit scope); dispatch the required roles in separate contexts only in an approved capable host. Load `knowledge/agents/PROTOCOL.md` and each role prompt/reference, preserve original evidence and conflicting findings, validate handoffs, and finish with separate independent QA and supervising-lawyer review. If no approved runtime or subagent support exists, state that clearly and mark a manual review as not independently executed. Never store live matter evidence or outputs in this public repository. The structural gate is not legal certification, approval or external action authority. The existing legal-pack assurance and live-source gates are unchanged.

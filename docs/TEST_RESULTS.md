@@ -1,3 +1,7 @@
+# Main-branch verification before agent-team addition
+
+8 December 2026, commit `1d5fd47c10ebb18ad669e790fac8fecd13782b68`: GitHub Actions [Offline skill verification](https://github.com/tarunag10/conveyancing-legal-skill/actions/runs/48134322094) succeeded; Python 3.12 reported 320 tests (318 passed, two skipped), with Python 3.10 and 3.11 jobs, quality, dependency audit and wheel build successful. This is a historical baseline, not the result for later changes. New agent-team eval-grader tests are offline; no live-model evaluation or expert legal review has been executed by this record.
+
 # Current release validation: 0.6.4
 
 5 December 2026, after merging the v0.6.4 registered freehold seller workflow: `python -m unittest discover -s tests` ran **299 tests: OK (skipped=2)**, and `tools/check_release_docs.py`, ruff, mypy, the registry validator and a `--ref HEAD` package build all passed locally at version 0.6.4. The GitHub `Offline skill verification` run passed all six jobs (tests on 3.10/3.11/3.12, quality, audit, wheel) and the CodeQL `Analyze Python` job passed for commit `a57a78e`. These checks cover software behaviour and packaging only; none of them is legal approval.
