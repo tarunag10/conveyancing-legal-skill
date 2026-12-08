@@ -1,14 +1,12 @@
 """Create a supervised field-level evidence log for common HMLR forms."""
 import argparse
-from collections import Counter
-import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import re
 
-from .ap1_word import _convert, _positions
 from .engine import load
+from .hmlr_word import populate_word, tr1_word as tr1_word
 
 # These panels contain prescribed wording, operative dates, or human declarations.
 RESERVED = {
@@ -62,69 +60,13 @@ def prepare(record):
     }
 
 
-# Stable blank paragraphs in the hash-verified TR1, after LibreOffice import.
-TR1_WORD_TARGETS = {
-    "1.title_number": (0, 2, "Title number(s) of the property:"),
-    "2.property": (0, 3, "Property:"),
-    "4.transferor": (0, 5, "Transferor:"),
-    "5.transferee": (1, 0, "Transferee for entry in the register:"),
-}
-
-
-def tr1_word(source, result, folder):
-    """Build the safely mapped subset of a TR1 on the genuine Word original."""
-    try:
-        from docx import Document
-    except ImportError as exc:
-        raise ValueError("Install the documents extra for the Word review copy") from exc
-    if result["form"] != "TR1":
-        raise ValueError("Automated Word preparation is currently mapped for TR1 only")
-    data = source.read_bytes()
-    expected = load("knowledge/forms/COMMON_HMLR_SOURCES.json")["TR1"]["word"]["sha256"]
-    if hashlib.sha256(data).hexdigest() != expected:
-        raise ValueError("TR1 Word binary differs from the verified source")
-    profile = folder / "profile"
-    original = folder / "official.doc"
-    original.write_bytes(data)
-    blank = _convert(original, folder, profile, "docx")
-    before = _positions(_convert(blank, folder, profile, "pdf"))
-    document = Document(blank)
-    inserted = []
-    for field, (table, row, label) in TR1_WORD_TARGETS.items():
-        entry = result["fields"].get(field, {})
-        if entry.get("status") != "draft_value":
-            continue
-        value = entry["value"]
-        if any(ord(ch) < 32 for ch in value):
-            raise ValueError(f"{field}: use one line of plain text")
-        paragraphs = document.tables[table].rows[row].cells[2].paragraphs
-        if paragraphs[0].text.strip() != label or paragraphs[1].text.strip():
-            raise ValueError(f"{field}: unexpected form structure")
-        paragraphs[1].add_run(value)
-        inserted.append(field)
-    draft = folder / "draft.docx"
-    document.save(draft)
-    after = _positions(_convert(draft, folder, profile, "pdf"))
-    if len(before) != 4 or len(after) != len(before) or any(a - b for a, b in zip(before, after)):
-        raise ValueError("TR1 layout check failed. Use the evidence log and complete the form manually")
-    rendered = Counter()
-    for a, b in zip(before, after):
-        for (word, _, _), count in (b - a).items():
-            rendered[word] += count
-    requested = Counter(word for field in inserted for word in result["fields"][field]["value"].split())
-    if requested - rendered:
-        raise ValueError("Some TR1 text did not render in full")
-    for field in inserted:
-        result["fields"][field]["status"] = "populated"
-    result["word_review"] = "Review copy generated from the verified TR1 .doc. Human visual comparison required."
-    return draft.read_bytes()
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path, help="New review log path")
-    parser.add_argument("--official-tr1", type=Path, help="Optional hash-verified TR1 Word original")
+    templates = parser.add_mutually_exclusive_group()
+    templates.add_argument("--official-word", type=Path, help="Optional hash-verified official Word original")
+    templates.add_argument("--official-tr1", type=Path, help="Legacy spelling for a TR1 Word original")
     args = parser.parse_args()
     try:
         record = json.loads(args.input.read_text(encoding="utf-8"))
@@ -134,11 +76,14 @@ def main():
             raise ValueError("Use approved private matter storage outside the Git checkout")
         review = output.with_name(f"{output.stem}-review.docx")
         document = None
-        if args.official_tr1:
+        source = args.official_word or args.official_tr1
+        if args.official_tr1 and result["form"] != "TR1":
+            raise ValueError("--official-tr1 requires a TR1 evidence record")
+        if source:
             if output.exists() or review.exists():
                 raise ValueError("Choose a new log and Word review path")
-            with TemporaryDirectory(prefix=".tr1-", dir=output.parent) as scratch:
-                document = tr1_word(args.official_tr1, result, Path(scratch))
+            with TemporaryDirectory(prefix=".hmlr-form-", dir=output.parent) as scratch:
+                document = populate_word(source, result, Path(scratch))
         with output.open("x", encoding="utf-8") as file:
             try:
                 json.dump(result, file, indent=2, ensure_ascii=False)
@@ -153,7 +98,7 @@ def main():
             except (OSError, ValueError):
                 output.unlink()
                 raise
-    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
         parser.exit(2, f"Form review log failed: {exc}\n")
 
 

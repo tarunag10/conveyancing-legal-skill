@@ -1,0 +1,67 @@
+{
+  "form": "CH1",
+  "synthetic": true,
+  "evidence": {
+    "E1": {
+      "status": "reviewed",
+      "document": "Synthetic CH1 worked-case evidence",
+      "locator": "Charge over a registered freehold, agreed particulars table"
+    }
+  },
+  "fields": {
+    "1.title_number": {
+      "value": "ZZ900004",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "2.property": {
+      "value": "4 Example Lane, EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "4.borrower": {
+      "value": "Sage Example",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.lender": {
+      "value": "Example Bank Ltd",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.company_number": {
+      "value": "00009992",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.service_address": {
+      "value": "1 Bank St, EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "7.title_guarantee": {
+      "value": "full",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.date": {
+      "value": "RESERVED SENTINEL",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "4.company_number": {
+      "value": "UNSUPPORTED SENTINEL",
+      "evidence": [
+        "MISSING"
+      ]
+    }
+  }
+}

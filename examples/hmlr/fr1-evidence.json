@@ -1,0 +1,85 @@
+{
+  "form": "FR1",
+  "synthetic": true,
+  "evidence": {
+    "E1": {
+      "status": "reviewed",
+      "document": "Synthetic FR1 worked-case evidence",
+      "locator": "First registration of an unregistered freehold, agreed particulars table"
+    }
+  },
+  "fields": {
+    "1.local_authority": {
+      "value": "Example Borough",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "2.property": {
+      "value": "6 Example Lane, EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.plan": {
+      "value": "attached",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.attached_plan_extent": {
+      "value": "edged red",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "4.title_class": {
+      "value": "absolute_freehold",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.applicant": {
+      "value": "Robin Example",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "7.sender_name": {
+      "value": "Example Legal",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "7.sender_address": {
+      "value": "1 Example Square, EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "8.service_address_option": {
+      "value": "other",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "8.service_address": {
+      "value": "2 Example Square, EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "12.certificate": {
+      "value": "RESERVED SENTINEL",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "10.chargee": {
+      "value": "UNSUPPORTED SENTINEL",
+      "evidence": [
+        "MISSING"
+      ]
+    }
+  }
+}

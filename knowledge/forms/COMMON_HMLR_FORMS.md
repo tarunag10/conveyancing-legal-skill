@@ -116,6 +116,35 @@ Copy the [JSON evidence template](../../templates/HMLR_FORM_EVIDENCE.json) or st
 python -m conveyancing_skill.hmlr_forms examples/hmlr/tr1-evidence.json /approved/private/tr1-review.json
 ```
 
-Optional Word preparation is mapped for TR1 title numbers, property, transferor and transferee using the genuine November 2026 Word binary. With LibreOffice, Poppler and the Python documents extra installed, add `--official-tr1 /approved/private/TR1.doc` to the command. Inspect the unsigned `-review.docx` against the current official form. The converter checks the rendered prescribed text positions against the converted blank. If conversion or layout checks fail, generate the evidence log alone and complete the genuine form manually. Complete other panels and forms in the permitted original Word or digital entry route from the field log.
+### Generate a Word review copy
+
+Download the matching original `.doc` from the current HMLR form page using the [verified source register](COMMON_HMLR_SOURCES.json). With LibreOffice (`soffice`), Poppler (`pdftotext`) and the Python `documents` extra installed, run:
+
+```bash
+python -m conveyancing_skill.hmlr_forms examples/hmlr/tp1-evidence.json /approved/private/tp1-review.json \
+  --official-word /approved/private/TP1.doc
+```
+
+The command produces an evidence log and an unsigned `-review.docx` in the same directory. The older `--official-tr1` option still accepts a TR1 original. Unknown or conflicting evidence remains blank. Text fields accept one line each. Other evidenced entries stay in the log under `word_manual_fields` for manual completion. Signatures, operative dates and reserved declarations stay blank. Only explicit evidenced selections set mapped checkboxes.
+
+| Form | Mapped fields and sample inputs |
+| --- | --- |
+| [TR1](../../examples/hmlr/tr1-evidence.json) | Title, property, transferor and transferee |
+| [TP1](../../examples/hmlr/tp1-evidence.json) | Parent and related titles, property and plan identification, transferor and transferee names and UK company numbers, service address and express title guarantee |
+| [CH1](../../examples/hmlr/ch1-evidence.json) | Title and property, borrower and lender names and UK company numbers, lender service address and express title guarantee |
+| [DS1](../../examples/hmlr/ds1-evidence.json) | Title, property, existing charge date and entry, lender and UK company number and facility-letter date |
+| [OS1](../../examples/hmlr/os1-evidence.json) | Authority, title, property, proprietor names, sender, applicant, search basis and search-from date and purpose |
+| [OS2](../../examples/hmlr/os2-evidence.json) | Authority, title, proprietor names, sender, applicant, search basis and search-from date and purpose, and one of the options for identifying the part |
+| [FR1](../../examples/hmlr/fr1-evidence.json) | Authority, property, selected extent route and description, class of title, applicant and UK company number, sender, service address option and new chargee particulars |
+| [AS1](../../examples/hmlr/as1-evidence.json) | Title, property, deceased proprietor, personal representative and transferee names and UK company numbers, service address and express title guarantee |
+
+The command checks the original binary hash. It edits the publisher's converted template, leaving its tables, styles and prescribed text in place. It checks that the page count and positions of existing printed text match the converted blank and that added text appears in full. Conversion of legacy Word documents can change line wrapping or placement compared with the publisher's own PDF. Compare the unsigned output with the current publisher form before relying on it. If verification fails, generate the log alone and fill the official form or permitted digital service manually.
+
+To rerun the synthetic render tests, place the hash-verified originals in a local folder using names such as `TP1.doc` and set `HMLR_WORD_SOURCE_DIR`:
+
+```bash
+HMLR_WORD_SOURCE_DIR=/approved/private/official-forms \
+  PYTHONPATH=src python -m unittest discover -s tests -p test_hmlr_forms.py -v
+```
 
 For fees, assess registered transfers for money under Scale 1 and gifts, assents and registered charges under Scale 2 where applicable. The applicable fee can depend on the size and extent of the application, continuing or new charges, whether a transfer accompanies the charge, and the channel. A postal-rate fee may apply for a transfer of part submitted digitally. Discharge of a registered charge is fee-exempt. For first registration, check consideration or current market value as applicable, compulsory versus voluntary status and any reduction. Where one deed affects registered and unregistered land, assess separate AP1 and FR1 applications and fees. [HMLR registration services fees](https://www.gov.uk/guidance/hm-land-registry-registration-services-fees)
