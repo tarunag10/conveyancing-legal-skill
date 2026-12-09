@@ -1,0 +1,9 @@
+{
+  "name": "ew-conveyancing-legal",
+  "displayName": "EW Conveyancing Legal",
+  "version": "0.6.8",
+  "description": "Supervised England and Wales conveyancing evidence review and drafting skills.",
+  "author": {"name": "Conveyancing Skill Maintainers"},
+  "repository": "https://github.com/tarunag10/conveyancing-legal-skill",
+  "skills": "./skills/"
+}
