@@ -10,7 +10,7 @@ Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source roo
 
 A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
-For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.md). Release steps and post-publish checks are in the [tag and publish runbook](docs/RELEASE_RUNBOOK_0.6.3.md); private-plugin distribution is covered by the [sync checklist](docs/PRIVATE_PLUGIN_SYNC_CHECKLIST.md). For a step-by-step use sequence, recorded update dates and the 2030-and-later position, see [the app use and update timeline](docs/APP_TIMELINE.md). There is no general 2030 expiry, but stored legal research is not guaranteed current through 2030; check current sources before relying on it.
+For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.md). Release steps and post-publish checks are in the [tag and publish runbook](docs/RELEASE_RUNBOOK_0.6.4.md); private-plugin distribution is covered by the [sync checklist](docs/PRIVATE_PLUGIN_SYNC_CHECKLIST.md). For a step-by-step use sequence, recorded update dates and the 2030-and-later position, see [the app use and update timeline](docs/APP_TIMELINE.md). There is no general 2030 expiry, but stored legal research is not guaranteed current through 2030; check current sources before relying on it.
 
 ## What is included
 
@@ -158,3 +158,8 @@ Use [the eligibility workflow](docs/SDLT_JOINT_PURCHASERS.md) and [client questi
 ## InterBay funding and completion (0.6.4)
 
 Use the [InterBay specialist skill](skills/interbay-funding/SKILL.md), [16-control checklist](skills/interbay-funding/references/common-delays-and-release.md) and [funding tracker](templates/INTERBAY_FUNDING_TRACKER.md) for supervised case-instruction review, delay prevention, original security, tenancy evidence, purchase documents and drawdown. This original public practitioner aid is not verified lender policy; private correspondence and payment details are excluded. Public directory status remains lookup-only. Existing Together, SDLT, electronic-signing and lender-review workflows are retained. See [release notes](docs/INTERBAY_FUNDING_RELEASE_0.6.4.md). No automatic legal sign-off is implied.
+
+
+## Supervised multi-agent architecture
+
+The current source includes a ten-role conveyancing agent team, shared evidence/permission rules, portable and native project subagent definitions, deterministic orchestration and a public synthetic eval dataset. See [agent team architecture](docs/AGENT_TEAM.md) and [evaluation programme](docs/AGENT_EVALS.md). Use `python -m conveyancing_skill.agent_team validate`, `plan full` or `eval-list`. A trusted approved host must supply isolated model calls; the package does not include a live provider, automatic legal sign-off or external actions. Offline grader tests do not establish live-model or solicitor-reviewed legal performance.

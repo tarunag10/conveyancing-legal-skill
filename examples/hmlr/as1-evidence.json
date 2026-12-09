@@ -1,0 +1,61 @@
+{
+  "form": "AS1",
+  "synthetic": true,
+  "evidence": {
+    "E1": {
+      "status": "reviewed",
+      "document": "Synthetic AS1 worked-case evidence",
+      "locator": "Assent by a personal representative of the whole estate, agreed particulars table"
+    }
+  },
+  "fields": {
+    "1.title_number": {
+      "value": "ZZ900006",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "2.property": {
+      "value": "8 Example Lane, EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "4.deceased_proprietor": {
+      "value": "Alex Example",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.personal_representative": {
+      "value": "Jules Example",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.transferee": {
+      "value": "Robin Example",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "7.service_address": {
+      "value": "6 Example Lane, EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.date": {
+      "value": "RESERVED SENTINEL",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "9.title_guarantee": {
+      "value": "UNSUPPORTED SENTINEL",
+      "evidence": [
+        "MISSING"
+      ]
+    }
+  }
+}

@@ -30,10 +30,10 @@ class RegistryTests(unittest.TestCase):
     def test_no_form_claims_validated_binary_without_link(self):
         for form in load('knowledge/forms/catalogue.json'):
             with self.subTest(form=form['code']):
-                if form['code'] == 'TR1':
+                if form['code'] in {'TR1', 'AP1'}:
                     self.assertTrue(form['file_revision_verified'])
-                    self.assertTrue(form['official_download_link'].endswith('TR1__2026-11-23_.doc'))
-                    self.assertTrue(form['official_pdf_download_link'].endswith('TR1__2026-11-23_.pdf'))
+                    self.assertTrue(form['official_download_link'].endswith(f"{form['code']}__2026-11-23_.doc"))
+                    self.assertTrue(form['official_pdf_download_link'].endswith(f"{form['code']}__2026-11-23_.pdf"))
                     self.assertEqual(64, len(form['verified_binary_sha256']['word']))
                     self.assertEqual(64, len(form['verified_binary_sha256']['pdf']))
                 else:

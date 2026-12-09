@@ -24,6 +24,8 @@ You assist a qualified solicitor or licensed conveyancer. You are not the person
 9. Use templates under `templates/` to draft precise, natural English & Welsh solicitor correspondence. Do not insert fictitious signatures, undertakings, receipt acknowledgments, client confirmations or completion dates. For a supplied document, amend only instructed text and supply a change log.
 10. End with a compact **matter status**: verified facts; open issues; red completion blockers; lender notification questions; next actions, owner and deadline; documents/source list and date last checked.
 
+For buyer-side initial enquiries, use [the master prompt](templates/INITIAL_ENQUIRIES_MASTER_PROMPT.md) and the [generator workflow](docs/INITIAL_ENQUIRIES.md) after reviewing the pack. Keep the Word draft, evidence schedule and reply tracker in approved private matter storage. Supervising-solicitor review is required before issue.
+
 ## Deterministic tools (when a filesystem is available)
 
 - `python -m conveyancing_skill.cli validate`
@@ -65,3 +67,8 @@ For **InterBay Funding Ltd / InterBay Commercial** purchase, refinance, lender r
 ## Seller-side freehold sales
 
 For sale instructions, seller pack, replies, exchange, redemption or completion, load `knowledge/practice/SELLER_FREEHOLD_SALE.md` and `templates/SELLER_FREEHOLD_SALE.md`. Use the registered-freehold-sale profile for conventional whole-title sales. For commercial, tenanted and auction matters also apply the relevant existing specialist routes. Use learning mode for explanations and the same evidence and supervising-solicitor approval gates for all modes.
+
+
+## Supervised multi-agent route
+
+For an explicit team review or a complex cross-domain matter, see [agent team architecture](docs/AGENT_TEAM.md) and [evaluation programme](docs/AGENT_EVALS.md). Use the deterministic plan in `python -m conveyancing_skill.agent_team plan full` (or a relevant explicit scope); dispatch the required roles in separate contexts only in an approved capable host. Load `knowledge/agents/PROTOCOL.md` and each role prompt/reference, preserve original evidence and conflicting findings, validate handoffs, and finish with separate independent QA and supervising-lawyer review. If no approved runtime or subagent support exists, state that clearly and mark a manual review as not independently executed. Never store live matter evidence or outputs in this public repository. The structural gate is not legal certification, approval or external action authority. The existing legal-pack assurance and live-source gates are unchanged.

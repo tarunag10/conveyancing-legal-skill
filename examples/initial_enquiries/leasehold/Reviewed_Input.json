@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "matter": {
+    "reference": "DEMO-LEASEHOLD",
+    "property": "Flat 4, Example Wharf",
+    "tenure": "leasehold",
+    "use": "residential",
+    "route": "private_treaty",
+    "stage": "pre_exchange",
+    "jurisdiction": "England",
+    "buyer": "Example Purchaser",
+    "seller": "Example Vendor",
+    "reviewer": "",
+    "roles": [
+      "buyer"
+    ],
+    "titles": [
+      "DEMO-LEA001"
+    ],
+    "draft_date": "2026-12-07"
+  },
+  "documents": [
+    {
+      "id": "D-01",
+      "name": "Lease and plan",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    },
+    {
+      "id": "D-02",
+      "name": "Management reply",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    },
+    {
+      "id": "D-03",
+      "name": "Illustrative lender condition",
+      "version": "Synthetic v1",
+      "visibility": "internal",
+      "status": "reviewed"
+    }
+  ],
+  "coverage": [
+    {
+      "subject": "Contract and auction",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Title and plan",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Charges and restrictions",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Searches and property information",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Lease and management",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Occupation and commercial",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Completion and registration",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Finance and tax",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    }
+  ],
+  "issues": [
+    {
+      "id": "L-PARK",
+      "subject": "Lease and management",
+      "kind": "discrepancy",
+      "summary": "The lease plan and management reply name different bays.",
+      "risk": "R2",
+      "next_action": "Review the reply and supporting evidence.",
+      "recipient": "seller_solicitor",
+      "sources": [
+        {
+          "document_id": "D-01",
+          "locator": "p. 9, schedule 2",
+          "fact": "Lease plan shows bay 14.",
+          "weight": "E2",
+          "external_locator": "D-01 synthetic extract, p. 9, schedule 2"
+        },
+        {
+          "document_id": "D-02",
+          "locator": "p. 3, reply 6",
+          "fact": "Management allocates bay 41.",
+          "weight": "E2",
+          "external_locator": "D-02 synthetic extract, p. 3, reply 6"
+        }
+      ],
+      "question": "Please explain the discrepancy between bays 14 and 41 and supply the instrument or plan on which the allocation of bay 41 is based."
+    },
+    {
+      "id": "L-WORKS",
+      "subject": "Lease and management",
+      "kind": "missing_document",
+      "summary": "The works budget is absent.",
+      "risk": "R1",
+      "next_action": "Review the reply and supporting evidence.",
+      "recipient": "seller_solicitor",
+      "sources": [
+        {
+          "document_id": "D-02",
+          "locator": "p. 5, reply 12",
+          "fact": "External works are planned.",
+          "weight": "E2",
+          "external_locator": "D-02 synthetic extract, p. 5, reply 12"
+        }
+      ],
+      "question": "Please supply the current budget for the external works and confirm the estimated contribution for Flat 4.",
+      "missing_document": "External works budget"
+    },
+    {
+      "id": "L-FUND",
+      "subject": "Finance and tax",
+      "kind": "further_investigation",
+      "summary": "Check the parking discrepancy against the lender condition.",
+      "risk": "R3",
+      "next_action": "Refer to the supervisor for a lender reporting decision.",
+      "recipient": "internal",
+      "sources": [
+        {
+          "document_id": "D-03",
+          "locator": "p. 2, condition 7",
+          "fact": "Confirm the parking bay included in security.",
+          "weight": "E2",
+          "external_locator": ""
+        }
+      ],
+      "question": ""
+    }
+  ]
+}

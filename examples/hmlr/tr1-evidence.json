@@ -1,0 +1,14 @@
+{
+  "form": "TR1",
+  "synthetic": true,
+  "evidence": {
+    "R1": {"document": "Synthetic official copy ZZ900001", "locator": "Title header and A1", "status": "reviewed"},
+    "I1": {"document": "Synthetic client instructions", "locator": "Paragraph 2", "status": "reviewed"}
+  },
+  "fields": {
+    "1.title_number": {"value": "ZZ900001", "evidence": ["R1"]},
+    "2.property": {"value": "1 Example Street, Exampletown", "evidence": ["R1"]},
+    "5.transferee": {"value": "Example Buyer", "evidence": ["I1"]},
+    "8.consideration": {"value": null, "evidence": []}
+  }
+}

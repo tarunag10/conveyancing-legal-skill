@@ -1,0 +1,209 @@
+{
+  "synthetic": false,
+  "channel": null,
+  "evidence": {},
+  "titles": [
+    {
+      "number": {
+        "value": null,
+        "evidence": []
+      },
+      "current_entry": {
+        "value": null,
+        "evidence": []
+      },
+      "requested_entry": {
+        "value": null,
+        "evidence": []
+      },
+      "scope": {
+        "value": null,
+        "evidence": []
+      }
+    }
+  ],
+  "applications": [
+    {
+      "kind": null,
+      "titles": [],
+      "wording": {
+        "value": null,
+        "evidence": []
+      },
+      "value": {
+        "value": null,
+        "evidence": []
+      },
+      "fee": {
+        "value": null,
+        "evidence": []
+      },
+      "fee_basis": null
+    }
+  ],
+  "documents": [],
+  "fields": {
+    "1.authority": {
+      "value": null,
+      "evidence": []
+    },
+    "1.postcode": {
+      "value": null,
+      "evidence": []
+    },
+    "3.scope": {
+      "value": null,
+      "evidence": []
+    },
+    "3.part_description": {
+      "value": null,
+      "evidence": []
+    },
+    "4.payment": {
+      "value": null,
+      "evidence": []
+    },
+    "6.applicants": {
+      "value": null,
+      "evidence": []
+    },
+    "6.uk_number": {
+      "value": null,
+      "evidence": []
+    },
+    "6.overseas_territory": {
+      "value": null,
+      "evidence": []
+    },
+    "6.overseas_entity_id": {
+      "value": null,
+      "evidence": []
+    },
+    "6.overseas_uk_number": {
+      "value": null,
+      "evidence": []
+    },
+    "7.key": {
+      "value": null,
+      "evidence": []
+    },
+    "7.name": {
+      "value": null,
+      "evidence": []
+    },
+    "7.address": {
+      "value": null,
+      "evidence": []
+    },
+    "7.email": {
+      "value": null,
+      "evidence": []
+    },
+    "7.reference": {
+      "value": null,
+      "evidence": []
+    },
+    "7.phone": {
+      "value": null,
+      "evidence": []
+    },
+    "7.fax": {
+      "value": null,
+      "evidence": []
+    },
+    "9.option": {
+      "value": null,
+      "evidence": []
+    },
+    "9.addresses": {
+      "value": null,
+      "evidence": []
+    },
+    "10.chargee": {
+      "value": null,
+      "evidence": []
+    },
+    "10.addresses": {
+      "value": null,
+      "evidence": []
+    },
+    "10.uk_number": {
+      "value": null,
+      "evidence": []
+    },
+    "10.overseas_territory": {
+      "value": null,
+      "evidence": []
+    },
+    "10.overseas_uk_number": {
+      "value": null,
+      "evidence": []
+    },
+    "11.disclosure": {
+      "value": null,
+      "evidence": []
+    },
+    "12.identity_route": {
+      "value": null,
+      "evidence": []
+    },
+    "13.representation": {
+      "value": null,
+      "evidence": []
+    },
+    "13.identity_review": {
+      "value": null,
+      "evidence": []
+    },
+    "14.representation": {
+      "value": null,
+      "evidence": []
+    },
+    "14.identity_review": {
+      "value": null,
+      "evidence": []
+    }
+  },
+  "checks": {
+    "current_sources": {
+      "value": null,
+      "evidence": []
+    },
+    "priority_and_dependencies": {
+      "value": null,
+      "evidence": []
+    },
+    "execution_and_certification": {
+      "value": null,
+      "evidence": []
+    },
+    "tax": {
+      "value": null,
+      "evidence": []
+    },
+    "restrictions_and_notices": {
+      "value": null,
+      "evidence": []
+    },
+    "identity": {
+      "value": null,
+      "evidence": []
+    },
+    "service_addresses": {
+      "value": null,
+      "evidence": []
+    },
+    "overriding_interests": {
+      "value": null,
+      "evidence": []
+    },
+    "third_party_and_lender": {
+      "value": null,
+      "evidence": []
+    },
+    "fee_and_channel": {
+      "value": null,
+      "evidence": []
+    }
+  }
+}

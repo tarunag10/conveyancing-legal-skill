@@ -1,0 +1,154 @@
+{
+  "synthetic": true,
+  "channel": "drs",
+  "evidence": {
+    "R1": {
+      "document": "Synthetic official copy ZZ100001",
+      "locator": "Cover and B1",
+      "status": "reviewed"
+    },
+    "R2": {
+      "document": "Synthetic official copy ZZ100002",
+      "locator": "Cover and B1",
+      "status": "reviewed"
+    },
+    "CH": {
+      "document": "Synthetic company name-change certificate",
+      "locator": "Page 1, same company number",
+      "status": "reviewed"
+    },
+    "I": {
+      "document": "Synthetic firm instruction note",
+      "locator": "Paragraphs 1–3, both titles and sender details",
+      "status": "reviewed"
+    },
+    "F": {
+      "document": "HMLR registration services fees",
+      "locator": "Applications with a fixed fee, item 13",
+      "status": "reviewed"
+    },
+    "T": {
+      "document": "Synthetic filed transfer",
+      "locator": "Page 4, clause 12.2 and plan",
+      "status": "reviewed"
+    },
+    "R3": {
+      "document": "Synthetic official copy ZZ100003",
+      "locator": "Page 2, C2, entry cross-refers to clause 12.3",
+      "status": "reviewed"
+    }
+  },
+  "titles": [
+    {
+      "number": {
+        "value": "ZZ100003",
+        "evidence": [
+          "R3"
+        ]
+      },
+      "current_entry": {
+        "value": "C2 cites clause 12.3",
+        "evidence": [
+          "R3"
+        ]
+      },
+      "requested_entry": {
+        "value": "C2 to cite clause 12.2 as the source of the existing burden",
+        "evidence": [
+          "T",
+          "R3"
+        ]
+      },
+      "scope": {
+        "value": "whole",
+        "evidence": [
+          "R3",
+          "I"
+        ]
+      }
+    }
+  ],
+  "applications": [
+    {
+      "kind": "correction",
+      "titles": [
+        "ZZ100003"
+      ],
+      "wording": {
+        "value": "Correction or alteration of register",
+        "evidence": [
+          "T",
+          "R3"
+        ]
+      },
+      "fee": {
+        "value": "20",
+        "evidence": [
+          "F"
+        ]
+      },
+      "fee_basis": "Fixed alteration fee via DRS; confirm whether initial fee is waived"
+    }
+  ],
+  "fields": {
+    "1.authority": {
+      "value": "Example Borough Council",
+      "evidence": [
+        "I"
+      ]
+    },
+    "3.scope": {
+      "value": "whole",
+      "evidence": [
+        "R1",
+        "R2",
+        "I"
+      ]
+    },
+    "6.applicants": {
+      "value": "Example Orchard Ltd",
+      "evidence": [
+        "I"
+      ]
+    },
+    "7.name": {
+      "value": "Example Firm",
+      "evidence": [
+        "I"
+      ]
+    },
+    "7.address": {
+      "value": "1 Example Street, Exampletown",
+      "evidence": [
+        "I"
+      ]
+    },
+    "7.email": {
+      "value": "property@example.invalid",
+      "evidence": [
+        "I"
+      ]
+    },
+    "7.reference": {
+      "value": "SYN-AP1-02",
+      "evidence": [
+        "I"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "value": "Filed transfer extract",
+      "evidence": [
+        "T"
+      ]
+    },
+    {
+      "value": "Register entry C2",
+      "evidence": [
+        "R3"
+      ]
+    }
+  ],
+  "checks": {}
+}

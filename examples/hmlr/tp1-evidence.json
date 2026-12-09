@@ -1,0 +1,85 @@
+{
+  "form": "TP1",
+  "synthetic": true,
+  "evidence": {
+    "E1": {
+      "status": "reviewed",
+      "document": "Synthetic TP1 worked-case evidence",
+      "locator": "Transfer of a strip beside a registered plot, agreed particulars table"
+    }
+  },
+  "fields": {
+    "1.parent_title": {
+      "value": "ZZ900002",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "2.other_titles": {
+      "value": "ZZ900003",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.property": {
+      "value": "Land beside 2 Example Lane",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.plan": {
+      "value": "attached",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.attached_plan_extent": {
+      "value": "edged red",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.transferor": {
+      "value": "Example Vendor Ltd",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.company_number": {
+      "value": "00009991",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.transferee": {
+      "value": "Rowan Example",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "7.service_address": {
+      "value": "2 Example Lane, Exampletown EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "10.title_guarantee": {
+      "value": "full",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "4.date": {
+      "value": "RESERVED SENTINEL",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.company_number": {
+      "value": "UNSUPPORTED SENTINEL",
+      "evidence": [
+        "MISSING"
+      ]
+    }
+  }
+}

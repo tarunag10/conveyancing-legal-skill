@@ -1,0 +1,85 @@
+{
+  "form": "OS2",
+  "synthetic": true,
+  "evidence": {
+    "E1": {
+      "status": "reviewed",
+      "document": "Synthetic OS2 worked-case evidence",
+      "locator": "Purchase of part of a registered title, agreed particulars table"
+    }
+  },
+  "fields": {
+    "1.local_authority": {
+      "value": "Example Borough",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "2.title_number": {
+      "value": "ZZ900002",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.proprietor_surname_or_company": {
+      "value": "Example Vendor Ltd",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.sender_name": {
+      "value": "Example Legal",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.property": {
+      "value": "Land beside 2 Example Lane",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.attached_plan_extent": {
+      "value": "edged red",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "7.applicant": {
+      "value": "Rowan Example",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "8.search_mode": {
+      "value": "registered_title",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "8.search_from_date": {
+      "value": "1 December 2026",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "9.reason": {
+      "value": "purchase",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "10.signature": {
+      "value": "RESERVED SENTINEL",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "6.estate_plan_approval_date": {
+      "value": "UNSUPPORTED SENTINEL",
+      "evidence": [
+        "MISSING"
+      ]
+    }
+  }
+}
