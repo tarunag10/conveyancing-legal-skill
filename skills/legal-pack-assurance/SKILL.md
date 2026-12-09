@@ -1,6 +1,6 @@
 ---
 name: legal-pack-assurance
-description: Use when a solicitor or conveyancer asks for a comprehensive legal pack assessment, auction/purchase due diligence, bulk uploaded document review, detailed title/planning/search analysis, or a supervisor/client email summarising a legal pack. Requires coverage audit and full contractual extraction before drafting.
+description: Use when a solicitor or conveyancer asks for a comprehensive legal pack assessment, auction/purchase due diligence, bulk uploaded document review, detailed title/planning/search analysis, a purchaser risk review with initial seller enquiries, or a supervisor/client email summarising a legal pack. Requires coverage audit and full contractual extraction before drafting.
 ---
 
 # Evidence-led legal pack completeness and supervisor-report assurance
@@ -10,6 +10,8 @@ This is an additional quality-control workflow for the existing England and Wale
 ## When to apply
 
 Apply to all substantial legal-pack reviews, whether an auction purchase, regular purchase, development acquisition, leasehold or commercial portfolio, or when asked to prepare an internal supervising-solicitor email based on an uploaded pack. When the user uploads in batches and explicitly asks to wait for `START`, inventory batches if helpful but **do not begin substantive review until START**. Treat later addenda as new versions and repeat relevant checks. If the user asks only a discrete question, answer that question without requiring a lengthy report unless material omissions would mislead.
+
+For a purchase risk review and initial or revised seller enquiries, including edits in a supplied Word template, follow [Purchaser’s risk review and seller’s enquiries](references/PURCHASER_REPORT_AND_ENQUIRIES.md) alongside these gates.
 
 ## Gate 1. Inventory and page coverage
 

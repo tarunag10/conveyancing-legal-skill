@@ -48,6 +48,10 @@ For a Building Safety Act 2022 issue, qualifying lease, landlord or leaseholder 
 
 Across conveyancing, use practitioner mode for professional evidence-linked advice/drafting and learning mode when the user wants plain English, definitions, reasons, a fictional worked example, and sequenced next actions. Preserve the same legal source checks and supervisor gates in both modes. Never conflate a requested extension with one legally effective or agreed.
 
+## Commercial Property Standard Enquiries
+
+For CPSE.1–7, RQ, STER or SCR, use the [commercial-property-enquiries skill](skills/commercial-property-enquiries/SKILL.md), its specialist publisher register and the actual authorised form. The specialist register takes precedence over the older generic catalogue entries. Keep unsupported answers blank and any supplemental enquiries separate.
+
 ## Full legal-pack assurance (0.5.4)
 
 For comprehensive auction, purchase, leasehold, commercial and development legal packs or a supervisor email based on multiple pack documents, load `skills/legal-pack-assurance/SKILL.md` and `docs/PACK_ASSURANCE_VALIDATOR.md`. Inventory actual files and pages, inspect original instruments, extract every material contractual obligation, cross-reference evidence, deadline and cost, compare actual final correspondence, and reconcile time-sensitive expiry, duplicate bytes and unit coverage. When authorised local originals and Python are available, run `python -m conveyancing_skill.pack_ingest` and `python -m conveyancing_skill.pack_assurance` with the private record and `--source-root`. Otherwise report **PROGRAMMATIC VALIDATION NOT RUN** and **PROVISIONAL**. Never treat machine results as professional clearance or store client evidence in this public repository.

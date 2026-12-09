@@ -68,3 +68,7 @@ The quality-gate batch was merged into `main` as commit `a57a78e` (after merging
 ## 9 December 2026 release-preparation record: 0.6.4
 
 `main` is at package version 0.6.4, after the merged supervised agent team, common HMLR form preparation and HMLR Word review copies. The release documents now match that tree: `docs/RELEASE_RUNBOOK_0.6.4.md` replaces the 0.6.3 runbook and records the recounted archive. A package build from `HEAD` produces **452 file entries**, **89 directory entries** and **541 `unzip -Z1` entries**; the test suite reports 348 tests, OK (skipped=6). The release-document check passes at 0.6.4 with 83 sources, 63 rules, 100 forms, 15 stages and 39 profiles. No v0.6.4 tag or GitHub release exists at the time of this record; tagging and publishing remain separate human decisions and are not legal approval.
+
+## 9 December 2026 source reconciliation: 0.6.7
+
+Compared the private 0.6.6 package file by file against public main. Brought the standalone CPSE and purchaser-enquiry workflows, including the neutral worksheet, optional helper and fictional tests, into the public source without reverting newer public changes. The private Together evidence and privately supplied InterBay observations are not in the public source. A separate private overlay preserves those materials and adds the newer eligible GitHub workflow files. Source reconciliation is not a public release or a live ChatGPT runtime test.
