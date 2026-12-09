@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "matter": {
+    "reference": "DEMO-AUCTION",
+    "property": "8 Example Mill Court",
+    "tenure": "leasehold",
+    "use": "residential",
+    "route": "auction",
+    "stage": "exchanged",
+    "jurisdiction": "England",
+    "buyer": "Example Purchaser",
+    "seller": "Example Vendor",
+    "reviewer": "",
+    "roles": [
+      "buyer"
+    ],
+    "titles": [
+      "DEMO-AUC001"
+    ],
+    "draft_date": "2026-12-07"
+  },
+  "documents": [
+    {
+      "id": "D-01",
+      "name": "Executed lot memorandum",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    },
+    {
+      "id": "D-02",
+      "name": "Special conditions and addendum 1",
+      "version": "Synthetic v1",
+      "visibility": "seller_shared",
+      "status": "reviewed"
+    }
+  ],
+  "coverage": [
+    {
+      "subject": "Contract and auction",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Title and plan",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Charges and restrictions",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Searches and property information",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Lease and management",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Occupation and commercial",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    },
+    {
+      "subject": "Completion and registration",
+      "status": "reviewed",
+      "note": "See the issue records for the extent and result of review."
+    },
+    {
+      "subject": "Finance and tax",
+      "status": "outstanding",
+      "note": "No supporting extract supplied for this synthetic topic."
+    }
+  ],
+  "issues": [
+    {
+      "id": "A-STATEMENT",
+      "subject": "Completion and registration",
+      "kind": "missing_document",
+      "summary": "The contract calls for an itemised statement which is absent.",
+      "risk": "R1",
+      "next_action": "Review the reply and supporting evidence.",
+      "recipient": "seller_solicitor",
+      "sources": [
+        {
+          "document_id": "D-02",
+          "locator": "p. 3, SC 9",
+          "fact": "SC 9 requires itemised lot costs and service charge apportionment.",
+          "weight": "E2",
+          "external_locator": "D-02 synthetic extract, p. 3, SC 9"
+        }
+      ],
+      "question": "Please supply the completion statement required by special condition 9, showing the buyer\u2019s lot costs and the service charge apportionment.",
+      "missing_document": "Itemised completion statement",
+      "constraint_check": "SC 5 preserves the statement requirement in SC 9. This request implements SC 9. The recorded date is the completion date in addendum 1, not a response deadline."
+    },
+    {
+      "id": "A-DATE",
+      "subject": "Contract and auction",
+      "kind": "answered",
+      "summary": "Addendum fixes contractual completion on 18 December 2026.",
+      "risk": "R1",
+      "next_action": "Diarise contractual completion and separately verify funding, notice and default provisions.",
+      "recipient": "internal",
+      "sources": [
+        {
+          "document_id": "D-01",
+          "locator": "p. 1, panel 4",
+          "fact": "Addendum 1 is incorporated.",
+          "weight": "E2",
+          "external_locator": "D-01 synthetic extract, p. 1, panel 4"
+        },
+        {
+          "document_id": "D-02",
+          "locator": "p. 4, addendum 1",
+          "fact": "Contractual completion date is stated.",
+          "weight": "E2",
+          "external_locator": "D-02 synthetic extract, p. 4, addendum 1"
+        }
+      ],
+      "question": ""
+    },
+    {
+      "id": "A-SCOPE",
+      "subject": "Title and plan",
+      "kind": "further_investigation",
+      "summary": "Post-auction title objections are restricted under SC 5.",
+      "risk": "R2",
+      "next_action": "Refer any later title issue to the supervisor to consider scope and contractual remedies before contacting the seller.",
+      "recipient": "internal",
+      "sources": [
+        {
+          "document_id": "D-02",
+          "locator": "p. 2, SC 5",
+          "fact": "No title objections after the auction.",
+          "weight": "E2",
+          "external_locator": "D-02 synthetic extract, p. 2, SC 5"
+        }
+      ],
+      "question": ""
+    }
+  ]
+}

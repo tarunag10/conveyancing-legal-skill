@@ -2,6 +2,8 @@
 
 **Never substitute this guide for the current HMLR form and instructions.** Publisher date and last-checked date are stored in `catalogue.json`; binary attachments and exact blank Word layout must be checked when preparing individual forms. These are paraphrased workflow prompts, not a reproduction of prescribed language.
 
+Use the [common HMLR forms workflow](COMMON_HMLR_FORMS.md) for verified revisions, panel evidence and worked cases for TR1, TP1, CH1, DS1, OS1, OS2, FR1 and AS1.
+
 ## TR1 whole transfer: official HMLR guidance updated 23 November 2026
 
 | Panel | Populate only from | Validation |

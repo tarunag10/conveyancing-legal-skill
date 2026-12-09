@@ -1,0 +1,55 @@
+{
+  "form": "DS1",
+  "synthetic": true,
+  "evidence": {
+    "E1": {
+      "status": "reviewed",
+      "document": "Synthetic DS1 worked-case evidence",
+      "locator": "Discharge of a charge over the whole title, agreed particulars table"
+    }
+  },
+  "fields": {
+    "1.title_number": {
+      "value": "ZZ900004",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "2.property": {
+      "value": "4 Example Lane, Exampletown EX1 1EX",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "4.charge_date_and_entry": {
+      "value": "10 April 2022 (C3)",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.lender": {
+      "value": "Example Bank Ltd",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "5.company_number": {
+      "value": "00009992",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "3.date": {
+      "value": "RESERVED SENTINEL",
+      "evidence": [
+        "E1"
+      ]
+    },
+    "7.facility_letter_date": {
+      "value": "UNSUPPORTED SENTINEL",
+      "evidence": [
+        "MISSING"
+      ]
+    }
+  }
+}
