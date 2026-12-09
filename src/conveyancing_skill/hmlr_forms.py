@@ -8,6 +8,7 @@ import re
 from .engine import load
 from .form_outputs import publish, safe_output
 from .hmlr_word import CHECK_TARGETS, TEXT_TARGETS, _INLINE_TARGETS, populate_word, tr1_word as tr1_word
+from .priority_search_dates import search_from_date_issue
 
 # These panels contain prescribed wording, operative dates, or human declarations.
 RESERVED = {
@@ -38,6 +39,7 @@ def prepare(record):
         refs = entry.get("evidence", [])
         if not isinstance(refs, list) or not all(isinstance(ref, str) for ref in refs):
             raise ValueError(f"{key}: expected a list of evidence IDs")
+        issue = None
         if panel in RESERVED[code] or (code == "CH1" and panel == 7 and key != "7.title_guarantee"):
             status = "reserved"
         elif not value or not value.strip():
@@ -51,8 +53,17 @@ def prepare(record):
             status = "draft_value"
         else:
             status = "unsupported"
+        # OS1 panel 7 / OS2 panel 8 must be exactly the documented subsisting-entries date,
+        # not a day before or a date inferred from title edition/download.
+        # Missing or inconsistent evidence stays blank for human review.
+        if code in {"OS1", "OS2"} and key == ("7.search_from_date" if code == "OS1" else "8.search_from_date") and value and value.strip():
+            issue = search_from_date_issue(record, entry)
+            if issue:
+                status = "manual_review"
         fields[key] = {"status": status, "value": value if status == "draft_value" else None,
                        "evidence": refs}
+        if issue:
+            fields[key]["issue"] = issue
     for panel in range(1, source["panels"] + 1):
         if not any(key.startswith(f"{panel}.") for key in fields):
             fields[f"{panel}.review"] = {"status": "reserved" if panel in RESERVED[code] else "blank",
