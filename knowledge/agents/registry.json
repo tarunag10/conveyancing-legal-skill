@@ -92,6 +92,7 @@
       "description": "Review actual lender instructions, title security, borrowing capacity, lender reporting, insurance and funds-release requirements.",
       "references": [
         "knowledge/practice/LENDERS_AND_ILA.md",
+        "knowledge/practice/TITLE_REGISTERED.md",
         "knowledge/lenders/README.md",
         "skills/together-bridging/references/operational-funding-checklist.md",
         "knowledge/practice/INTERBAY_FUNDING.md",

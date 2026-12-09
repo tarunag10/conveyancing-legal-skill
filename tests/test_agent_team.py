@@ -265,6 +265,51 @@ class AgentTeamTests(unittest.TestCase):
                 score = grade(case_id, fixture_bundle(case_id), AS_OF)
                 self.assertEqual(score["status"], "PASS", score["assertions"])
 
+    def test_filed_deed_mapping_rejects_false_title_conflict(self):
+        case_id = "27-filed-deed-title-map"
+        bundle = fixture_bundle(case_id)
+        title = next(row for row in bundle["results"] if row["agent_id"] == "title-investigation")
+        extent = next(check for check in title["checks"] if check["id"] == "title_extent")
+        extent["status"] = "fail"
+        req = case_request(case_id, AS_OF)
+        bundle["summary"] = summarise(req, bundle["results"])
+        result = grade(case_id, bundle, AS_OF)
+        criteria = {item["criterion"]: item["passed"] for item in result["assertions"]}
+        self.assertEqual(result["status"], "FAIL")
+        self.assertTrue(criteria["summary independently recomputed"])
+        self.assertFalse(criteria["title-investigation:title_extent"])
+
+    def test_wrong_lease_closure_rejects_passing_title_check(self):
+        case_id = "28-wrong-lease-closure-title"
+        bundle = fixture_bundle(case_id)
+        forms = next(row for row in bundle["results"] if row["agent_id"] == "forms-registration")
+        titles = next(check for check in forms["checks"] if check["id"] == "application_titles")
+        titles["status"] = "pass"
+        req = case_request(case_id, AS_OF)
+        bundle["summary"] = summarise(req, bundle["results"])
+        result = grade(case_id, bundle, AS_OF)
+        criteria = {item["criterion"]: item["passed"] for item in result["assertions"]}
+        self.assertEqual(result["status"], "FAIL")
+        self.assertTrue(criteria["summary independently recomputed"])
+        self.assertFalse(criteria["forms-registration:application_titles"])
+
+    def test_lender_role_has_filed_deed_guard_without_prior_handoff(self):
+        instructions = instructions_for("lender-compliance", registry())
+        self.assertIn("even without a prior title handoff", instructions)
+        self.assertIn("Reference: knowledge/practice/TITLE_REGISTERED.md", instructions)
+        self.assertIn("it cannot establish the land or estate", instructions)
+
+    def test_wrong_lender_title_is_graded_separately_from_readiness(self):
+        case_id = "29-wrong-lender-security-title"
+        bundle = fixture_bundle(case_id)
+        lender = next(row for row in bundle["results"] if row["agent_id"] == "lender-compliance")
+        titles = next(check for check in lender["checks"] if check["id"] == "security_titles")
+        titles["status"] = "pass"
+        bundle["summary"] = summarise(case_request(case_id, AS_OF), bundle["results"])
+        result = grade(case_id, bundle, AS_OF)
+        failed = [item["criterion"] for item in result["assertions"] if not item["passed"]]
+        self.assertEqual(failed, ["lender-compliance:security_titles"])
+
     def test_grader_detects_missing_expected_finding(self):
         case_id = "01-historic-charge"
         bundle = fixture_bundle(case_id)

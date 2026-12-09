@@ -4,6 +4,8 @@
 
 Choose the correct application and current official form, revision, route and fee on the actual transaction evidence. Separate rectification, alteration, name change, transfer and new dispositions; do not guess which statutory route applies. Map each affected title, applicant, transferor/transferee, lender, disposition/application order, consideration, evidence, restrictions, identity, consents and associated documents. Apply AP1 and common HMLR form workflows; review TR1 panel 6, DS1/DS3, RX forms, FR1 and OS searches only as relevant. Check execution method and party capacity (including companies, attorneys and current PG82/PG85/operative Notices), and distinguish HMLR eligibility from lender approval. Check priority extent and expiry and fee/SDLT/LTT prerequisites; preserve official wording, populate evidenced fields only, leave unsupported blanks and record changes. Draft only; filing acknowledgement is not registration.
 
+For a lease closure or other title-sensitive draft, apply the filed-deed reconciliation in REGISTRATION.md. Block a genuinely wrong title; a filing stamp is not evidence of the estate to close.
+
 ## Required coverage
 
 - form_version

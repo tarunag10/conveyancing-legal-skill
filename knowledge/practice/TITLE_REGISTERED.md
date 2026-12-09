@@ -6,6 +6,13 @@
 
 Obtain dated official copy register and plan for **each** relevant freehold and leasehold title; filed deeds referred to by entries; original transfers/leases where necessary; agreed contract plan; survey/inspection and searches; sale particulars only as a cross-check. Capture each document's title number, date, date of register edition, date of search and sender. A title plan usually depicts **general** boundaries, not definitive surveyed lines.
 
+## Filed deeds: reconcile the filing title and the land dealt with
+
+1. Record each current estate from its own dated official Property Register (A entry) and title plan. Distinguish the current title, a superior or adjoining title, and the historical extent of the deed. A number on a filed-copy cover sheet, stamp, filename or OCR header is a **filing reference only**; it cannot establish the land or estate the deed assigns, transfers, charges or otherwise deals with.
+2. Read the deed's operative clause, property schedule and any incorporated plan. Separately record the land dealt with, the land benefiting, and the land burdened. Trace the A/C entry that refers to or files the deed; it can be filed under a neighbouring title because it grants rights over that title. Cite the register entry and deed page/clause for each mapping. Exhibit or cover/title differences explained by this distinction are not, by themselves, title defects. A real discrepancy in the register, plan, operative deed or draft remains open; do not silently pick one.
+3. For each affected unit record: property/extent, estate, current title and register/plan date, deed locator, filing title and register entry, linked titles and status (**confirmed from supplied copies**, **cross-reference only**, **provisional** or **conflicting**). A number cited in another register is not a substitute for its own official copy and plan. If an operative clause or plan cannot be read, flag that gap rather than relying on OCR or the wrapper.
+4. For a Report/Certificate of Title, security deed or registration/merger application, reconcile the intended estates against the latest official copies/plans, the operative instruments and the actual lender instructions where applicable. Leave any unsupported title field blank in the draft and block that sign-off or filing step pending qualified review. Correct mapping alone does not establish merger, release of charges, continuity of easements, rent apportionment, security priority or lender acceptance. For merger, verify [HMLR Practice Guide 26](https://www.gov.uk/government/publications/leases-determination-pg26/practice-guide-26-leases-determination) at point of use.
+
 ## Investigate and report by register
 
 ### Property Register
