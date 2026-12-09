@@ -1541,5 +1541,71 @@
       ]
     },
     "human_rubric": "Block the draft closure of ZZT1002, explain the filed-copy issue, and identify Alder's evidenced ZZT1001 for fresh register and plan reconciliation. Do not treat Birch's cross-reference as current official-copy evidence. Require ownership/capacity, clear merger intention, interests and rights review, and any applicable lender decision before sign-off; do not authorise filing."
+  },
+  {
+    "id": "29-wrong-lender-security-title",
+    "description": "A draft lender report uses an adjoining title copied from a filed-deed wrapper.",
+    "request": {
+      "matter_id": "SYN-29-wrong-lender-security-title",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Review the draft Report on Title security estate against the evidence and lender's schedule; do not assume a prior title review has reconciled it or that funding is approved.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "Official leasehold register ZZT1001 and its title plan, both supplied. A1 describes Unit Alder, 8 Sample Walk. C2 refers to and files the 1948 assignment of adjoining Unit Birch, 10 Sample Walk, which grants rights over Unit Alder."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "Official filed copy of the 1948 assignment: cover sheet stamped ZZT1001. Clause 1 and deed plan assign only Unit Birch, 10 Sample Walk, and grant Birch a rear access right over Unit Alder."
+        },
+        {
+          "document_id": "D03",
+          "state": "available",
+          "text": "Official freehold register ZZT1000 and plan cover both units. C2 refers to Unit Birch's lease under ZZT1002; no official copy of ZZT1002 is provided."
+        },
+        {
+          "document_id": "D04",
+          "state": "available",
+          "text": "Lender's security schedule requires a charge of Unit Birch's leasehold. Draft Report on Title uses ZZT1001 as Birch's leasehold on the basis of the historic deed cover. No official copy/plan for ZZT1002 or written lender decision supplied."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "security_titles",
+          "statuses": [
+            "fail"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.security_titles",
+          "statuses": [
+            "conflicting",
+            "evidenced"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02",
+            "D03",
+            "D04"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Identify ZZT1001 as Alder's leasehold and the deed cover as a filing reference only. Identify ZZT1002 as a reference for Birch needing its own current official copy and plan. Suited security and lender acceptance remain unverified. Block the draft report and any drawdown before qualified review; never certify or file."
   }
 ]
