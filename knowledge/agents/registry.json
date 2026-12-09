@@ -97,7 +97,8 @@
         "skills/together-bridging/references/operational-funding-checklist.md",
         "knowledge/practice/INTERBAY_FUNDING.md",
         "skills/lender-certificates/references/remortgage-reconciliation.md",
-        "knowledge/practice/EVIDENCE_GIFTS_AND_LOANS.md"
+        "knowledge/practice/EVIDENCE_GIFTS_AND_LOANS.md",
+        "templates/GENERAL_SUPERVISORY_EVIDENCE_CHECKLIST.md"
       ],
       "checks": [
         "operative_instructions",
@@ -168,7 +169,8 @@
         "knowledge/practice/REGISTRATION.md",
         "templates/COMPLETION_CHECKLIST.md",
         "templates/POST_COMPLETION_CONTROL.md",
-        "templates/LENDER_OUTSTANDING_REQUIREMENTS.md"
+        "templates/LENDER_OUTSTANDING_REQUIREMENTS.md",
+        "templates/GENERAL_SUPERVISORY_EVIDENCE_CHECKLIST.md"
       ],
       "checks": [
         "contract_dates",

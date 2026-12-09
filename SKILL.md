@@ -57,6 +57,10 @@ For CPSE.1–7, RQ, STER or SCR, use the [commercial-property-enquiries skill](s
 For comprehensive auction, purchase, leasehold, commercial and development legal packs or a supervisor email based on multiple pack documents, load `skills/legal-pack-assurance/SKILL.md` and `docs/PACK_ASSURANCE_VALIDATOR.md`. Inventory actual files and pages, inspect original instruments, extract every material contractual obligation, cross-reference evidence, deadline and cost, compare actual final correspondence, and reconcile time-sensitive expiry, duplicate bytes and unit coverage. When authorised local originals and Python are available, run `python -m conveyancing_skill.pack_ingest` and `python -m conveyancing_skill.pack_assurance` with the private record and `--source-root`. Otherwise report **PROGRAMMATIC VALIDATION NOT RUN** and **PROVISIONAL**. Never treat machine results as professional clearance or store client evidence in this public repository.
 
 
+## General supervisory evidence checklist
+
+Use [the neutral checklist](templates/GENERAL_SUPERVISORY_EVIDENCE_CHECKLIST.md) for supervised transaction and funding reviews. Apply only controls supported by actual scope; preserve separate evidence, decision and release states. Keep live matter data in approved private storage.
+
 ## Joint purchaser SDLT eligibility
 
 For SDLT eligibility, joint purchasers, replacement main residences, worldwide ownership, spouses/civil partners, residence or refunds, read `docs/SDLT_JOINT_PURCHASERS.md` and use `templates/SDLT_CLIENT_QUESTIONNAIRE.md`. Run `python -m conveyancing_skill.cli sdlt-assess input.json` when available. Assess every purchaser and relevant spouse independently before arithmetic. Never use the manual `tax-estimate` flag as an eligibility decision. Missing facts or evidence and unsupported exceptions remain unresolved; retain Welsh LTT routing and specialist review. The client questionnaire and source references are evidence requests, never professional approval.

@@ -1,3 +1,9 @@
+## 0.6.8 — 9 December 2026
+
+- Adds a general supervisory evidence checklist and 15 independently fictional evaluation cases.
+- Links the checklist from the core skill and specialist review roles.
+- Adds native public install manifests and a host-by-host install guide.
+
 ## 0.6.7 — 9 December 2026
 
 - Reconciles the CPSE selection, evidence and drafting workflow and purchaser enquiry review from the private plugin with the current public source.

@@ -1,0 +1,7 @@
+{
+  "name": "ew-conveyancing-legal",
+  "description": "Supervised England and Wales conveyancing evidence review and drafting skills.",
+  "skills": "./skills/",
+  "agents": "./.claude/agents/",
+  "version": "0.6.8"
+}

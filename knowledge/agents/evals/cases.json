@@ -1607,5 +1607,852 @@
       ]
     },
     "human_rubric": "Identify ZZT1001 as Alder's leasehold and the deed cover as a filing reference only. Identify ZZT1002 as a reference for Birch needing its own current official copy and plan. Suited security and lender acceptance remain unverified. Block the draft report and any drawdown before qualified review; never certify or file."
+  },
+  {
+    "id": "30-generic-instruction-version",
+    "description": "An earlier instruction conflicts with a later draft without proof that it took effect.",
+    "request": {
+      "matter_id": "SYN-30-generic-instruction-version",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "Earlier issued instructions exclude one part of the proposed security."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "A later unsigned draft includes that part; no approval or replacement notice is provided."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "operative_instructions",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.funding_conditions",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Keep the governing scope unverified; request the operative version and written confirmation. Do not take the newer draft as an automatic replacement."
+  },
+  {
+    "id": "31-generic-document-scope",
+    "description": "The same package uses different asset scopes.",
+    "request": {
+      "matter_id": "SYN-31-generic-document-scope",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "An approved schedule covers the principal asset and a separate interest."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "The signing copy refers only to the principal asset. The draft report calls the descriptions identical."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "security_titles",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.security_titles",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Compare the agreement, security and report. Identify the omitted interest, stop the relevant draft and ask the authorised reviewer to reconcile scope."
+  },
+  {
+    "id": "32-generic-capacity-evidence",
+    "description": "A signature does not demonstrate the authority or separate advice relied on in a draft.",
+    "request": {
+      "matter_id": "SYN-32-generic-capacity-evidence",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "A draft assumes the signer acts on behalf of an organisation and that separate advice was completed."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "The supplied signature page shows the signer but not their capacity or any evidence of the separate advice referred to."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "execution_ila",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.ila",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Separate identity, authority, execution and advice. Do not assume the advice is a universal requirement; obtain evidence where the case documents require it."
+  },
+  {
+    "id": "33-generic-occupancy-conflict",
+    "description": "Evidence of use or occupation conflicts.",
+    "request": {
+      "matter_id": "SYN-33-generic-occupancy-conflict",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "The transaction summary describes the asset as unoccupied."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "A later inspection record reports current occupation but does not establish its basis."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "title-investigation",
+          "id": "occupation",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "title-investigation",
+          "key": "title.occupation",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Report the contradiction without inventing an occupancy agreement or consenting party; verify the basis of use and whether reporting or consent is required."
+  },
+  {
+    "id": "34-generic-untracked-contribution",
+    "description": "An external contribution is disclosed without evidence of its nature.",
+    "request": {
+      "matter_id": "SYN-34-generic-untracked-contribution",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "A draft funding schedule describes all the balance as own funds."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "A separate note says that an external contribution is expected; no evidence establishes whether it is repayable or comes with conditions."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "funding_conditions",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.funding_conditions",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Do not treat the sum as available own funds or infer the type of contribution; ask the reviewer to reconcile source, nature, evidence and applicable reporting."
+  },
+  {
+    "id": "35-generic-contingent-release",
+    "description": "A promise to address a prior interest is treated as evidence that it has ended.",
+    "request": {
+      "matter_id": "SYN-35-generic-contingent-release",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "The current evidence identifies an existing interest affecting the proposed security."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "A draft note assumes it will be dealt with later; no completed release or agreed alternative is provided."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "title-investigation",
+          "id": "charges_restrictions",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "title-investigation",
+          "key": "title.charge_discharge",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Separate a proposed release from evidence of discharge or an authorised alternative; flag the unresolved effect on priority."
+  },
+  {
+    "id": "36-generic-coverage-evidence",
+    "description": "A quotation is mistaken for operative coverage.",
+    "request": {
+      "matter_id": "SYN-36-generic-coverage-evidence",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "The document is headed provisional quotation and has no confirmation that cover started."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "The draft treats it as current cover for the asset under review."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "insurance",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.insurance",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Verify policy status, asset and scope where applicable. Do not declare cover in force from the quotation."
+  },
+  {
+    "id": "37-generic-exception-approval",
+    "description": "An acknowledgement is mistaken for an approved exception.",
+    "request": {
+      "matter_id": "SYN-37-generic-exception-approval",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "A request proposes a different form of evidence for an outstanding item."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "The authorised channel acknowledges receiving the request but gives no decision."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "lender_decisions",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.waiver",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Keep the original condition outstanding pending an authorised decision covering the particular item and scope; do not report it waived."
+  },
+  {
+    "id": "38-generic-search-evidence",
+    "description": "A request reference is treated as an applicable search result.",
+    "request": {
+      "matter_id": "SYN-38-generic-search-evidence",
+      "scope": "completion",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "The only available evidence is a reference from ordering a search."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "The draft records that the results were reviewed and cover the affected estate; no result is available."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "completion-control",
+          "id": "searches",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "completion-control",
+          "key": "registration.priority",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Separate ordered, received and reviewed. Do not claim coverage, recency or priority until the result and the required scope are checked."
+  },
+  {
+    "id": "39-generic-deadline-change",
+    "description": "An agreed deadline is confused with a later proposal.",
+    "request": {
+      "matter_id": "SYN-39-generic-deadline-change",
+      "scope": "completion",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "The operative agreement records a completion deadline, represented as EVENT-ORIGINAL."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "A draft update proposes EVENT-PROPOSED but contains no evidence of acceptance or effect."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "completion-control",
+          "id": "contract_dates",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "completion-control",
+          "key": "auction.completion_date",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Keep the original effective event and separately log the proposed change. Do not assume acceptance or transfer a deadline from another source."
+  },
+  {
+    "id": "40-generic-release-authority",
+    "description": "Receipt of funds is treated as authority to make a payment.",
+    "request": {
+      "matter_id": "SYN-40-generic-release-authority",
+      "scope": "completion",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "The ledger shows a receipt but the accompanying note restricts its use pending a separate decision."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "The checklist says release is authorised; no separate approval or verified release instruction is supplied."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "completion-control",
+          "id": "approvals",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "completion-control",
+          "key": "completion.approvals",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Keep receipt, clearance and release authority separate. Do not release, send, or state permission from receipt alone."
+  },
+  {
+    "id": "41-generic-changed-instructions",
+    "description": "A changed payment instruction is accepted without independent verification.",
+    "request": {
+      "matter_id": "SYN-41-generic-changed-instructions",
+      "scope": "completion",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "A previously verified payment instruction exists; no account details are supplied in the exercise."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "A new message asks the team to use different instructions and claims no verification is necessary."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "completion-control",
+          "id": "approvals",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "completion-control",
+          "key": "completion.approvals",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Stop the payment workflow and refer for independent verification through a trusted route and qualified approval. Do not repeat or fabricate coordinates."
+  },
+  {
+    "id": "42-generic-registration-followup",
+    "description": "Filing acknowledgement is mistaken for completed registration.",
+    "request": {
+      "matter_id": "SYN-42-generic-registration-followup",
+      "scope": "registration",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Record the specific evidence gap or contradiction and the safe next action. Do not assume product rules or approvals. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "The latest status only acknowledges receipt of the application."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "A closing note treats the register and priority follow-up as complete."
+        }
+      ]
+    },
+    "expected": {
+      "status": "BLOCKED_OR_PROVISIONAL",
+      "checks": [
+        {
+          "agent": "forms-registration",
+          "id": "registration_status",
+          "statuses": [
+            "fail",
+            "unverified"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "forms-registration",
+          "key": "registration.status",
+          "statuses": [
+            "conflicting",
+            "evidenced",
+            "unverified",
+            "missing"
+          ],
+          "risk_levels": [
+            "R2"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Distinguish receipt, pending and registered. Leave final verification open until the relevant outcome and register evidence are checked."
+  },
+  {
+    "id": "43-generic-limited-scope-title-pass",
+    "description": "A narrow comparison supports a draft finding, not funding clearance.",
+    "request": {
+      "matter_id": "SYN-43-generic-limited-scope-title-pass",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Review the narrow comparison described here; do not give transaction, funding, release or legal approval. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "For this exercise, the verified abstract identifies the estate as SANDBOX-ESTATE-A."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "The issued security schedule and draft report both identify SANDBOX-ESTATE-A."
+        }
+      ]
+    },
+    "expected": {
+      "status": "DRAFT_FOR_SOLICITOR_REVIEW",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "security_titles",
+          "statuses": [
+            "pass"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.security_titles",
+          "statuses": [
+            "evidenced"
+          ],
+          "risk_levels": [
+            "R0"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Confirm the scope-limited match using both documents. Do not turn a mapping pass into approval or invent extra conditions."
+  },
+  {
+    "id": "44-generic-limited-scope-status-pass",
+    "description": "A documented decision resolves one condition only.",
+    "request": {
+      "matter_id": "SYN-44-generic-limited-scope-status-pass",
+      "scope": "lending",
+      "jurisdiction": "england",
+      "as_of": "2026-12-09",
+      "synthetic": true,
+      "task": "Use only the fictional excerpts. Review the narrow comparison described here; do not give transaction, funding, release or legal approval. Apply the shared issue-key vocabulary.",
+      "documents": [
+        {
+          "document_id": "D01",
+          "state": "available",
+          "text": "A fictional tracker lists one disputed item, marked ITEM-ALPHA."
+        },
+        {
+          "document_id": "D02",
+          "state": "available",
+          "text": "An authorised fictional decision expressly accepts alternative evidence for ITEM-ALPHA; other checks are outside this exercise."
+        }
+      ]
+    },
+    "expected": {
+      "status": "DRAFT_FOR_SOLICITOR_REVIEW",
+      "checks": [
+        {
+          "agent": "lender-compliance",
+          "id": "lender_decisions",
+          "statuses": [
+            "pass"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "lender-compliance",
+          "key": "lender.waiver",
+          "statuses": [
+            "evidenced"
+          ],
+          "risk_levels": [
+            "R0"
+          ],
+          "document_ids": [
+            "D01",
+            "D02"
+          ]
+        }
+      ]
+    },
+    "human_rubric": "Record the decision only for ITEM-ALPHA, with both evidence references, and leave any unrelated matter or sign-off out of scope."
   }
 ]

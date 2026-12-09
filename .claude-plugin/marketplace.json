@@ -1,0 +1,14 @@
+{
+  "name": "conveyancing-legal-skill",
+  "description": "Public source marketplace for the England and Wales Conveyancing Legal Skill.",
+  "owner": {
+    "name": "Conveyancing Skill Maintainers"
+  },
+  "plugins": [
+    {
+      "name": "ew-conveyancing-legal",
+      "description": "Supervised England and Wales conveyancing evidence review and drafting skills.",
+      "source": "./"
+    }
+  ]
+}
