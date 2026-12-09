@@ -2,6 +2,8 @@
 
 This is original practice guidance, not the publisher questionnaire. Topics below are investigation prompts, NOT a reproduction or numbering map. Always map the actual authorised form's question IDs and version before drafting/review. Legal requirements must be independently verified for the relevant date/jurisdiction; publisher guidance is nonbinding. GN/CPSE 3.3 conditions permit use free subject to conditions, require retention of original full text when incorporated (with applicable attribution and logo), and prohibit inserting additional enquiries into the form; consult the actual conditions for any intended use. Use separate replies and supplemental enquiries. Do not redistribute the publisher forms in the plugin or GitHub.
 
+Before using this guide on an actual transaction, load the canonical and relevant instructions named in the CPSE skill. If those are inaccessible, stop substantive work; only a blank neutral worksheet may be provided.
+
 ## Applicability and pack intake
 
 | Evidence | Route |
@@ -44,7 +46,7 @@ python -m conveyancing_skill.cpse_fill inspect /private/original.docx
 python -m conveyancing_skill.cpse_fill fill /private/original.docx /private/answers.json /private/draft.docx
 ```
 
-Answer JSON: `{"source_sha256":"<hash from inspect>","edits":[{"paragraph_index":12,"question_ref":"<actual source form question or particulars label>","answer":"<evidenced reply>","evidence":"D-01 p.2 / client confirmation date","confirmed_reply_target":true}]}`. Index is zero-based. The helper never writes to the original, never issues the form, and does not certify law, factual truth, licence compliance, font/layout, completeness or whether a blank belongs to an answer field. Review `inspect` output locally because it may contain private content. If no Python or file access, use worksheet and explain. No automatic submission to opposing solicitors or lender.
+Answer JSON: `{"source_sha256":"<hash from inspect>","edits":[{"paragraph_index":12,"question_ref":"<actual source form question or particulars label>","answer":"<evidenced reply>","evidence":"D-01 p.2 / client confirmation date","confirmed_reply_target":true}]}`. Index is zero-based. The helper never writes to the original, never issues the form, and does not certify law, factual truth, licence compliance, font/layout, completeness or whether a blank belongs to an answer field. Review `inspect` output locally because it may contain private content. The helper bounds input package and decompressed member sizes and works from the same byte snapshot it hashes. It publishes only a complete, validated new draft, outside Git, in an existing user-owned private directory on a POSIX filesystem that supports atomic hard links. Use the firm’s approved private matter directory, not a working tree or shared folder. The safe publication route is not implemented on Windows: use supervised Word editing there. If required canonical instructions are unavailable, provide only a blank worksheet; if no Python or file access, explain the fallback. No automatic submission to opposing solicitors or lender.
 
 ## Buyer and lender workflow
 

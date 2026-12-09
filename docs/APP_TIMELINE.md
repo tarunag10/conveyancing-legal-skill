@@ -1,9 +1,9 @@
 # App use and update timeline
 
-**Repository/package update:** 4 December 2026 (source v0.6.3)
+**Repository/package version:** see [source metadata](../pyproject.toml) at this revision.
 **Latest published release:** see the GitHub Releases page
 
-**Private ChatGPT plugin:** last source-aligned at 0.6.0 (separate distribution); later sync unverified
+**Private ChatGPT plugin:** separately distributed; verify the version from the installed plugin or its release record. A GitHub merge does not change it.
 
 **General legal research baseline:** 27 October 2026
 

@@ -105,6 +105,25 @@ Example requirements/financial data:
 
 **Status facts:** lender `verified` should have source evidence, actual human reviewer/date. `waived_by_lender` needs a written lender decision reference and its date. The software flags missing proof but cannot validate the authenticity of such claims. Use a firm-controlled lawyer approval process, not an AI-produced approval.
 
+
+### Concurrent edits and interrupted saves
+
+Use an approved private local filesystem. Saves use an operating-system lock and require the digest of the revision originally read. If another operator saves first, the later save is refused: reload and review latest changes and rebuild the patch; do not blindly retry it. Initialisation never overwrites an existing record. Programmatic callers pass `expected_revision=digest(read_matter(path))` from the unmodified snapshot when updating. Keep the lock file, audit and any pending journal alongside the matter; do not edit or delete them manually. A later read, write or audit validates the pending event and resolves a recoverable interrupted update under the lock. If files disagree, retain all of them and escalate. This is not multi-user case management, a backup, filesystem access control, or a claim of crash protection on arbitrary network or removable filesystems.
+
+### Lender checklist status mapping
+
+A tracker label is not documentary proof. Workbench maps the following labels (spaces and underscores accepted) but requires the actual case source (`source_document_id`, `source_locator`) in each record:
+
+| Checklist label | Workbench status | Evidence gate |
+|---|---|---|
+| Verified evidence | `verified` | Documentary `evidence_refs` and the qualified reviewer and review date. This does not record a lender decision. |
+| Written acceptance / Accepted in writing | `accepted_by_lender` | Written decision reference, date, condition-specific scope and qualified review. Record any unresolved provisos as still open; do not treat partial acceptance as completion. |
+| Expressly waived in writing | `waived_by_lender` | Actual written waiver reference and date for the identified condition; acceptance is not a waiver. |
+| Not applicable with reason | `not_applicable` | Documented applicability rationale. |
+| Outstanding, Received, Submitted, Exception pending, or other unresolved status | Remains open | Neither a sent report nor an acknowledgement satisfies an open condition. |
+
+A completed item does not clear funding, payment, filing or any other condition.
+
 ## Draft types
 
 `lender-report`, `seller-enquiries`, `client-update`, `auction-extension`, `completion-chaser`, `lender-cot-query`, `registration-requisition`, `security-consent`, `postcompletion-chaser`, `redemption-statement`, `funds-request`, `execution-clarification`.

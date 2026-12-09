@@ -1,10 +1,13 @@
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from conveyancing_skill.engine import review_matter, workflow
-from conveyancing_skill.handoff import export_actions
+from conveyancing_skill.cli import main
+from conveyancing_skill.engine import LegalReviewRequired, load, review_matter, workflow
+from conveyancing_skill.handoff import export_actions, write_new_text
 
 
 class SellerWorkflowTests(unittest.TestCase):
@@ -27,6 +30,40 @@ class SellerWorkflowTests(unittest.TestCase):
         registration = stages['registration']['mandatory_tasks']
         self.assertTrue(any('buyer registration application' in task for task in registration))
         self.assertEqual(stages['registration']['dependencies'], ['completion'])
+
+    def test_seller_aml_does_not_inherit_buyer_evidence(self):
+        aml = next(s for s in workflow("registered-freehold-sale")["stages"] if s["id"] == "aml")
+        self.assertNotIn("bank-issued statement evidence", aml["documents_required"])
+        self.assertTrue(any("only where" in item for item in aml["documents_required"]))
+
+    def test_unknown_stage_override_rejected_without_validate(self):
+        profiles = load("knowledge/workflows/profiles.json")
+        candidate = next(p for p in profiles if p["id"] == "registered-freehold-sale")
+        candidate["stage_overrides"]["typo"] = {}
+        stages = load("knowledge/workflows/stages.json")
+        with patch("conveyancing_skill.engine.load", side_effect=[stages, profiles]):
+            with self.assertRaisesRegex(LegalReviewRequired, "unknown stage override"):
+                workflow("registered-freehold-sale")
+
+    def test_workflow_output_never_clobbers_review_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "workflow.json"
+            args = ["workflow", "registered-freehold-sale", "--output", str(path)]
+            self.assertEqual(main(args), 0)
+            self.assertEqual(json.loads(path.read_text())["profile"]["id"], "registered-freehold-sale")
+            path.write_text("existing reviewed record")
+            self.assertNotEqual(main(args), 0)
+            self.assertEqual(path.read_text(), "existing reviewed record")
+
+    def test_failed_writer_leaves_no_partial_final_or_hidden_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = Path(tmp) / "actions.csv"
+            def fail(stream):
+                stream.write("incomplete data")
+                raise OSError("simulated write failure")
+            with self.assertRaisesRegex(LegalReviewRequired, "complete new file"):
+                write_new_text(result, fail)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_manual_export_contains_seller_actions(self):
         with tempfile.TemporaryDirectory() as directory:

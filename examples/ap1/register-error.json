@@ -1,6 +1,11 @@
 {
   "synthetic": true,
-  "channel": "drs",
+  "channel": {
+    "value": "drs",
+    "evidence": [
+      "I"
+    ]
+  },
   "evidence": {
     "R1": {
       "document": "Synthetic official copy ZZ100001",
@@ -70,10 +75,20 @@
   ],
   "applications": [
     {
-      "kind": "correction",
-      "titles": [
-        "ZZ100003"
-      ],
+      "kind": {
+        "value": "correction",
+        "evidence": [
+          "T",
+          "R3"
+        ]
+      },
+      "titles": {
+        "value": "ZZ100003",
+        "evidence": [
+          "T",
+          "R3"
+        ]
+      },
       "wording": {
         "value": "Correction or alteration of register",
         "evidence": [
@@ -87,7 +102,12 @@
           "F"
         ]
       },
-      "fee_basis": "Fixed alteration fee via DRS; confirm whether initial fee is waived"
+      "fee_basis": {
+        "value": "Fixed alteration fee via DRS; confirm whether initial fee is waived",
+        "evidence": [
+          "F"
+        ]
+      }
     }
   ],
   "fields": {
@@ -134,6 +154,10 @@
       "evidence": [
         "I"
       ]
+    },
+    "3.plan_reference": {
+      "value": null,
+      "evidence": []
     }
   },
   "documents": [
@@ -150,5 +174,17 @@
       ]
     }
   ],
-  "checks": {}
+  "checks": {},
+  "applicant_type": {
+    "value": null,
+    "evidence": []
+  },
+  "chargee_type": {
+    "value": null,
+    "evidence": []
+  },
+  "representation": {
+    "value": null,
+    "evidence": []
+  }
 }

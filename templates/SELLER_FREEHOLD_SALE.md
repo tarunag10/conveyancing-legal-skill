@@ -83,7 +83,7 @@ Keep one row per evidence item when a row covers multiple documents. Set each ve
 For manual task handoff, the existing CLI can render the sale workflow and export action rows to CSV. Use the checklist for evidence and approval fields. Confirm your firm's LEAP import process before any import. The CSV is a manual handoff to an authorised user.
 
 ```sh
-PYTHONPATH=src python -m conveyancing_skill.cli workflow registered-freehold-sale > /approved/private/seller-workflow.json
+PYTHONPATH=src python -m conveyancing_skill.cli workflow registered-freehold-sale --output /approved/private/seller-workflow.json
 PYTHONPATH=src python -m conveyancing_skill.cli export-actions /approved/private/seller-workflow.json /approved/private/seller-actions.csv
 ```
 

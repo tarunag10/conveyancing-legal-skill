@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from copy import deepcopy
-from datetime import date
+from datetime import datetime, timezone
 
 from .agent_team import (
     PREFIX, array, fields, plan, reference_text, require, summarise, validate_request,
@@ -22,7 +22,7 @@ def case_request(case_id, as_of=None):
     data = cases()
     require(case_id in data, "Unknown eval case")
     request = deepcopy(data[case_id]["request"])
-    request["as_of"] = as_of or date.today().isoformat()
+    request["as_of"] = as_of or datetime.now(timezone.utc).date().isoformat()
     validate_request(request)
     require(request["synthetic"] is True, "Only synthetic evals permitted")
     return request
@@ -43,7 +43,13 @@ def grade(case_id, bundle, as_of=None):
     observed_order = []
     trace_accepted = []
     for item in bundle["trace"]:
-        fields(item, ("agent_id", "status"), "Trace event")
+        if isinstance(item, dict) and "failure_code" in item:
+            fields(item, ("agent_id", "status", "failure_code"), "Trace event")
+            require(item["status"] == "failed" and item["failure_code"] in (
+                "input_budget", "output_budget", "adapter_error", "invalid_handoff"),
+                "Invalid trace failure code")
+        else:
+            fields(item, ("agent_id", "status"), "Trace event")
         require(isinstance(item["agent_id"], str), "Invalid trace role")
         require(item["status"] in ("accepted", "failed"), "Invalid trace event")
         observed_order.append(item["agent_id"])

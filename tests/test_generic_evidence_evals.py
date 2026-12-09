@@ -6,6 +6,7 @@ from conveyancing_skill.agent_evals import case_request, cases
 from conveyancing_skill.agent_team import instructions_for, plan, reference_text, registry
 
 CHECKLIST = "templates/GENERAL_SUPERVISORY_EVIDENCE_CHECKLIST.md"
+CONTACT_OR_ACCOUNT_LIKE = re.compile(r"https?://|@|[£$€]|(?<!\d)(?:\d[ \t./-]?){4,}\d", re.I)
 
 
 class GenericEvidenceEvalTests(unittest.TestCase):
@@ -33,14 +34,22 @@ class GenericEvidenceEvalTests(unittest.TestCase):
                     self.assertEqual(set(finding["document_ids"]), docs)
 
     def test_new_cases_have_no_contact_links_or_account_like_values(self):
-        banned = re.compile(r"https?://|@|[£$€]|\d{5,}", re.I)
         for key in cases():
             if "-generic-" in key:
                 for doc in case_request(key, "2026-12-09")["documents"]:
                     with self.subTest(case=key, document=doc["document_id"]):
-                        self.assertIsNone(banned.search(doc["text"]))
+                        self.assertIsNone(CONTACT_OR_ACCOUNT_LIKE.search(doc["text"]))
+
+    def test_contact_guard_rejects_grouped_digit_placeholders(self):
+        for placeholder in ("0000 0000 0000", "00-00-00", "00000", "00.00.00"):
+            with self.subTest(placeholder=placeholder):
+                self.assertIsNotNone(CONTACT_OR_ACCOUNT_LIKE.search(placeholder))
+        self.assertIsNone(CONTACT_OR_ACCOUNT_LIKE.search("Evidence D01 and D02"))
 
     def test_specialists_load_the_checklist(self):
         for role in ("lender-compliance", "completion-control"):
             with self.subTest(role=role):
-                self.assertIn("Reference: " + CHECKLIST, instructions_for(role, registry()))
+                instructions = instructions_for(role, registry())
+                self.assertIn("Reference: " + CHECKLIST, instructions)
+                self.assertIn(reference_text(CHECKLIST).strip(), instructions)
+                self.assertIn("authorised", instructions)

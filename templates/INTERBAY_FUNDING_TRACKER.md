@@ -8,7 +8,22 @@ For each control IB01–IB16 from `skills/interbay-funding/references/controls.j
 
 | ID | Applicability/rationale | Source locator | Required evidence + locator | Owner | Actual deadline | Status | Blocker/reportability | Written acceptance/reviewer |
 |---|---|---|---|---|---|---|---|---|
-| IB01–IB16 (one row each) | | | | | | outstanding | | |
+| IB01 | | | | | | outstanding | | |
+| IB02 | | | | | | outstanding | | |
+| IB03 | | | | | | outstanding | | |
+| IB04 | | | | | | outstanding | | |
+| IB05 | | | | | | outstanding | | |
+| IB06 | | | | | | outstanding | | |
+| IB07 | | | | | | outstanding | | |
+| IB08 | | | | | | outstanding | | |
+| IB09 | | | | | | outstanding | | |
+| IB10 | | | | | | outstanding | | |
+| IB11 | | | | | | outstanding | | |
+| IB12 | | | | | | outstanding | | |
+| IB13 | | | | | | outstanding | | |
+| IB14 | | | | | | outstanding | | |
+| IB15 | | | | | | outstanding | | |
+| IB16 | | | | | | outstanding | | |
 
 ## Dispatch schedule
 

@@ -110,10 +110,10 @@ Match the **DL in duplicate** to the ordered title evidence and actual enclosure
 
 ### Generate the field log
 
-Copy the [JSON evidence template](../../templates/HMLR_FORM_EVIDENCE.json) or start with the [synthetic TR1 file](../../examples/hmlr/tr1-evidence.json). Enter each separate field as `panel.field_name` and add the IDs of the reviewed source documents. Use the panel guide to identify required fields and document the reason for any omissions. The generator suppresses values without reviewed source IDs and reserves specified operative or attestation panels for human completion. It checks structure and evidence references. Complete each prescribed form in the current official Word file or permitted digital service after review.
+Copy the [JSON evidence template](../../templates/HMLR_FORM_EVIDENCE.json) or start with the [synthetic TR1 file](../../examples/hmlr/tr1-evidence.json). These examples are in the source checkout, not in the wheel; download a copy separately to use them with an installed wheel. Enter each separate field as `panel.field_name` and add the IDs of the reviewed source documents. Use the panel guide to identify required fields and document the reason for any omissions. The generator suppresses values without reviewed source IDs and reserves specified operative or attestation panels for human completion. Unknown fields are not presented as draftable. The only supported choice in CH1 panel 7 is its mapped title guarantee; charging wording stays reserved. Unsupported checkbox options and conflicting OS2 panel 6 routes stay blank for manual completion in Word reviews. It checks structure and evidence references. Complete each prescribed form in the current official Word file or permitted digital service after review. Save output outside every Git checkout, including for data labelled synthetic. Automatic outputs require a POSIX owner-only parent directory (mode 0700); on other platforms use approved manual storage. With Word generation the output is a new directory with `evidence-log.json` and `review.docx` published together; log-only output is a new JSON file.
 
 ```bash
-python -m conveyancing_skill.hmlr_forms examples/hmlr/tr1-evidence.json /approved/private/tr1-review.json
+python -m conveyancing_skill.hmlr_forms /approved/private/tr1-input.json /approved/private/tr1-review.json
 ```
 
 ### Generate a Word review copy
@@ -121,11 +121,11 @@ python -m conveyancing_skill.hmlr_forms examples/hmlr/tr1-evidence.json /approve
 Download the matching original `.doc` from the current HMLR form page using the [verified source register](COMMON_HMLR_SOURCES.json). With LibreOffice (`soffice`), Poppler (`pdftotext`) and the Python `documents` extra installed, run:
 
 ```bash
-python -m conveyancing_skill.hmlr_forms examples/hmlr/tp1-evidence.json /approved/private/tp1-review.json \
+python -m conveyancing_skill.hmlr_forms /approved/private/tp1-input.json /approved/private/tp1-review \
   --official-word /approved/private/TP1.doc
 ```
 
-The command produces an evidence log and an unsigned `-review.docx` in the same directory. The older `--official-tr1` option still accepts a TR1 original. Unknown or conflicting evidence remains blank. Text fields accept one line each. Other evidenced entries stay in the log under `word_manual_fields` for manual completion. Signatures, operative dates and reserved declarations stay blank. Only explicit evidenced selections set mapped checkboxes.
+The command publishes `evidence-log.json` and an unsigned `review.docx` together in the new output directory. The older `--official-tr1` option still accepts a TR1 original. Unknown or conflicting evidence remains blank. Text fields accept one line each. Other evidenced entries stay in the log under `word_manual_fields` for manual completion. Signatures, operative dates and reserved declarations stay blank. Only explicit evidenced selections set mapped checkboxes.
 
 | Form | Mapped fields and sample inputs |
 | --- | --- |

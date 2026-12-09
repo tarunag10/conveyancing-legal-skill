@@ -5,6 +5,8 @@ import re
 from decimal import Decimal
 from pathlib import Path
 
+from .form_outputs import publish, safe_output
+
 WORD_URL = "https://assets.publishing.service.gov.uk/media/6afc4dc3bbb9d6dfe1745bd7/AP1__2026-11-23_.doc"
 WORD_SHA256 = "2ddd3de16dd70b5192767d89cf55a2dede0c149e9271cd0545ffbe3f58219521"
 REVISION = "11/26"
@@ -41,7 +43,9 @@ CHECK_FIELDS = {
     "4.payment": {"cheque_or_postal_order": "Check3", "direct_debit": "Check4"},
     "9.option": {"property": "Check7", "instrument": "Check8", "current": "Check9", "specified": "Check10"},
 }
+CONTEXT_FIELDS = {"applicant_type", "chargee_type", "representation"}
 MANUAL_FIELDS = {
+    "3.plan_reference",
     "11.disclosure", "12.identity_route", "13.representation", "13.identity_review",
     "14.representation", "14.identity_review",
 }
@@ -71,6 +75,9 @@ def prepare(record):
         raise ValueError("Input contains unknown, derived or reserved fields")
 
     def read(field, entry, *, manual=False):
+        if entry is not None and not isinstance(entry, dict):
+            issues.append(f"{field}: supply an evidence-linked value")
+            entry = None
         entry = entry or {}
         value = entry.get("value")
         refs = entry.get("evidence", [])
@@ -80,12 +87,13 @@ def prepare(record):
             not isinstance(value, str) or any(ord(ch) < 32 for ch in value)
         ):
             raise ValueError(f"{field}: use plain single-line text")
-        if not value or not value.strip():
+        value = value.strip() if value else None
+        if not value:
             status = "blank"
         elif not refs or any(
             ref not in evidence
-            or not evidence[ref].get("document")
-            or not evidence[ref].get("locator")
+            or not all(isinstance(evidence[ref].get(key), str) and evidence[ref][key].strip()
+                       for key in ("document", "locator"))
             or evidence[ref].get("status") != "reviewed"
             for ref in refs
         ):
@@ -93,13 +101,17 @@ def prepare(record):
             issues.append(f"{field}: evidence missing, unresolved or unreviewed")
         else:
             status = "manual_review" if manual else "draft_value"
-        log[field] = {"status": status, "value": value if status != "unsupported" else None,
+        log[field] = {"status": status, "value": value if status in {"draft_value", "manual_review"} else None,
                       "evidence": refs}
         return value if status in {"draft_value", "manual_review"} else None
 
-    route = record.get("channel")
+    route = read("review.channel", record.get("channel"), manual=True)
     if route not in {"post", "drs", "business_gateway"}:
-        issues.append("Confirm permitted application channel")
+        issues.append("Confirm permitted application channel from reviewed evidence")
+        route = None
+        log["review.channel"].update(status="manual_review", value=None)
+    for item in sorted(CONTEXT_FIELDS):
+        read(f"review.{item}", record.get(item), manual=True)
     for field in sorted(inputs - DERIVED):
         value = read(field, fields.get(field), manual=field in MANUAL_FIELDS)
         if value and field in CHECK_FIELDS and value not in CHECK_FIELDS[field]:
@@ -127,6 +139,8 @@ def prepare(record):
         if not number or not re.fullmatch(r"[A-Z]{1,5}[0-9]+", number) or not change or scope not in {"whole", "part"}:
             issues.append(f"{field}: confirm title, requested entry and whole/part scope")
             incomplete_title = True
+        elif not current:
+            incomplete_title = True
         elif number in affected:
             issues.append(f"{field}: duplicate title")
             incomplete_title = True
@@ -140,60 +154,84 @@ def prepare(record):
         log["2.titles"] = {"status": "draft_value", "value": ", ".join(affected),
                            "evidence": list(dict.fromkeys(ref for refs, _ in affected.values() for ref in refs))}
 
-    if value("3.scope") == "part" and not value("3.part_description"):
+    if value("3.scope") == "part" and not (value("3.part_description") and value("3.plan_reference")):
         issues.append("Panel 3: provide an evidenced part description and plan reference")
         log["3.scope"].update(status="manual_review", value=None)
+        if value("3.part_description"):
+            log["3.part_description"]["status"] = "manual_review"
+
+    if value("3.scope") != "part" and value("3.part_description"):
+        log["3.part_description"]["status"] = "manual_review"
 
     transactions = record.get("applications", [])
     covered = set()
     total = Decimal(0)
-    fees_valid = bool(transactions)
+    fees_valid = bool(transactions) and not incomplete_title and bool(route)
     for index, application in enumerate(transactions, 1):
         prefix = f"4.application.{index}"
-        kind = application.get("kind")
+        kind = read(f"{prefix}.kind", application.get("kind"), manual=True)
         wording = read(f"{prefix}.wording", application.get("wording"), manual=index > 4)
         price = read(f"{prefix}.value", application.get("value"), manual=index > 4)
         fee = read(f"{prefix}.fee", application.get("fee"), manual=index > 4)
-        numbers = set(application.get("titles", []))
-        if not wording or kind not in ROUTES or not numbers or numbers - affected.keys():
+        mapping = read(f"{prefix}.titles", application.get("titles"), manual=True)
+        split_titles = [item.strip() for item in mapping.split(",")] if mapping else []
+        numbers = set(split_titles)
+        basis = read(f"{prefix}.fee_basis", application.get("fee_basis"), manual=True)
+        valid_mapping = bool(wording and kind in ROUTES and numbers and not numbers - affected.keys()
+                             and len(split_titles) == len(numbers) and not incomplete_title)
+        if not valid_mapping:
+            fees_valid = False
             issues.append(f"{prefix}: confirm classification, wording and affected titles")
             log[f"{prefix}.wording"].update(status="manual_review", value=None)
-        covered.update(numbers)
+        if valid_mapping:
+            covered.update(numbers)
+        elif price is not None:
+            log[f"{prefix}.value"].update(status="manual_review", value=None)
         if price is not None and not re.fullmatch(r"(0|[1-9][0-9]{0,12})(\.[0-9]{1,2})?", price):
             raise ValueError(f"{prefix}: enter the price/value as a non-negative GBP amount")
         if kind == "transfer" and price is None:
+            fees_valid = False
             issues.append(f"{prefix}: confirm consideration or value for the transfer")
-        if fee is None or not re.fullmatch(r"(0|[1-9][0-9]{0,8})(\.[0-9]{1,2})?", fee) or not application.get("fee_basis"):
+        if fee is None or not re.fullmatch(r"(0|[1-9][0-9]{0,8})(\.[0-9]{1,2})?", fee) or not basis or not valid_mapping or not route:
             fees_valid = False
             log[f"{prefix}.fee"].update(status="manual_review", value=None)
             issues.append(f"{prefix}: confirm GBP fee and legal basis including any exemption")
         else:
             total += Decimal(fee)
-        log[f"{prefix}.fee"]["basis"] = application.get("fee_basis")
-        log[f"{prefix}.wording"]["titles"] = sorted(numbers)
+        log[f"{prefix}.fee"]["basis"] = basis
+        log[f"{prefix}.wording"]["titles"] = sorted(numbers) if valid_mapping else []
         log[f"{prefix}.wording"]["classification"] = kind
     if not transactions or covered != affected.keys():
+        fees_valid = False
         issues.append("Panel 4: map the ordered applications to every affected title")
+    if not fees_valid:
+        for index in range(1, len(transactions) + 1):
+            log[f"4.application.{index}.fee"].update(status="manual_review", value=None)
     if fees_valid:
         fee_refs = [ref for index in range(1, len(transactions) + 1)
-                    for ref in log[f"4.application.{index}.fee"]["evidence"]]
+                    for key in ("fee", "fee_basis", "kind", "titles", "wording")
+                    for ref in log[f"4.application.{index}.{key}"]["evidence"]]
+        fee_refs.extend(log["review.channel"]["evidence"])
         log["4.total_fee"] = {"status": "manual_review" if len(transactions) > 4 else "draft_value",
                               "value": f"{total:f}", "evidence": list(dict.fromkeys(fee_refs))}
         if total and route == "post" and not value("4.payment"):
             issues.append("Panel 4: confirm paper payment method")
     if len(transactions) > 4 or len(record.get("documents", [])) > 9:
         issues.append("Confirm overflow and prepare a manual continuation sheet")
+    if value("4.payment") and (route != "post" or not fees_valid or total == 0):
+        issues.append("Panel 4: do not select paper payment without a confirmed fee-bearing paper application")
+        log["4.payment"].update(status="manual_review", value=None)
     if value("4.payment") == "direct_debit" and not value("7.key"):
         issues.append("Panels 4/7: confirm the authorised direct debit key")
         log["4.payment"].update(status="manual_review", value=None)
     for index, document in enumerate(record.get("documents", []), 1):
         read(f"5.document.{index}", document, manual=index > 9)
 
-    kinds = {application.get("kind") for application in transactions}
-    if kinds & {"transfer", "assent", "lease", "charge", "discharge", "release", "court_order", "deed_amendment"}:
+    kinds = {value(f"4.application.{i}.kind") for i in range(1, len(transactions) + 1)}
+    if kinds & {"transfer", "assent", "lease", "charge", "discharge", "release", "court_order", "deed_amendment", "name_change"}:
         if not any(field.startswith("5.document.") and item["value"] for field, item in log.items()):
             issues.append("Panel 5: identify the evidenced instruments or order actually accompanying the application")
-    if "address_change" in kinds and not value("9.option"):
+    if kinds & {"address_change", "transfer", "assent", "lease"} and not value("9.option"):
         issues.append("Panel 9: confirm the resulting service addresses")
     if value("9.addresses") and value("9.option") != "specified":
         issues.append("Panel 9: reconcile the selected option with the supplied addresses")
@@ -201,9 +239,27 @@ def prepare(record):
     if value("9.option") == "specified" and not value("9.addresses"):
         issues.append("Panel 9: supply evidenced specified addresses by proprietor")
         log["9.option"].update(status="manual_review", value=None)
-    if "charge" in kinds and not value("10.chargee"):
-        issues.append("Panel 10: verify the new charge proprietor")
-    if kinds & {"transfer", "lease", "charge", "discharge", "release"} and not value("12.identity_route"):
+    party_types = {"individual", "uk_company", "uk_llp", "overseas_entity", "other"}
+    applicant = value("review.applicant_type")
+    if value("6.applicants") and applicant not in party_types:
+        issues.append("Panel 6: confirm applicant type and applicable registration particulars")
+    if applicant in {"uk_company", "uk_llp"} and not value("6.uk_number"):
+        issues.append("Panel 6: obtain the applicant's evidenced UK registration number")
+    if applicant == "overseas_entity" and not value("6.overseas_territory"):
+        issues.append("Panel 6: verify overseas territory and applicable registration details")
+    if "charge" in kinds:
+        if not value("10.chargee") or not value("10.addresses"):
+            issues.append("Panel 10: verify the new charge proprietor and evidenced service addresses")
+        chargee = value("review.chargee_type")
+        if chargee not in party_types:
+            issues.append("Panel 10: confirm charge proprietor type and applicable registration particulars")
+        if chargee in {"uk_company", "uk_llp"} and not value("10.uk_number"):
+            issues.append("Panel 10: obtain the charge proprietor's evidenced UK registration number")
+        if chargee == "overseas_entity" and not value("10.overseas_territory"):
+            issues.append("Panel 10: verify overseas territory and any applicable UK registration details")
+    identity_needed = bool(kinds & {"transfer", "assent", "lease", "charge", "discharge", "release"})
+    identity_needed |= "name_change" in kinds and value("review.representation") != "represented"
+    if identity_needed and not value("12.identity_route"):
         issues.append("Panels 12–14: record the applicable identity route or evidenced exception")
 
     for field in ("1.authority", "2.titles", "3.scope", "6.applicants", "7.name", "7.address"):
@@ -233,22 +289,18 @@ def prepare(record):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", type=Path)
-    parser.add_argument("output", type=Path, help="New evidence log JSON in approved private storage")
+    parser.add_argument("output", type=Path, help="New JSON log path, or new bundle directory with --official-word")
     parser.add_argument("--official-word", type=Path, help="Optional genuine HMLR AP1 .doc")
     args = parser.parse_args()
     try:
         record = json.loads(args.record.read_text(encoding="utf-8"))
         result = prepare(record)
-        args.output = args.output.resolve()
-        if not result["synthetic"] and any((directory / ".git").exists() for directory in args.output.parents):
-            raise ValueError("Use approved private matter storage outside the Git checkout")
+        args.output = safe_output(args.output)
         if args.official_word:
             from .ap1_word import populate_word
             populate_word(args.official_word, args.output, result)
         else:
-            with args.output.open("x", encoding="utf-8") as handle:
-                json.dump(result, handle, ensure_ascii=False, indent=2)
-                handle.write("\n")
+            publish(args.output, result)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as exc:
         parser.exit(2, f"AP1 preparation failed: {exc}\n")
 

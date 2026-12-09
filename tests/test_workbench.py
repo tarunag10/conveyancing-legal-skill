@@ -3,9 +3,12 @@ from __future__ import annotations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 import json
 
-from conveyancing_skill.matter_store import (MatterError,new_matter,read_matter,write_matter,validate_matter,verify_audit)
+from conveyancing_skill.matter_store import (MatterError,new_matter,read_matter,write_matter,validate_matter,verify_audit,digest)
 from conveyancing_skill.matter_intelligence import (read_pages,detect_candidates,ingest_into,contradictions,compare_text_files)
 from conveyancing_skill.matter_rules import (deadlines,lender_lookup,evaluate_requirements,security_preflight,registration_preflight,execution_preflight,
                                               accounting,specialist_preflight,review)
@@ -25,18 +28,79 @@ class MatterTests(TestCase):
  def test_audit_init(self):
     x=write_matter(self.file,self.m,'created');self.assertTrue(x['integrity']);self.assertEqual(verify_audit(self.file)['events'],1)
  def test_audit_revision(self):
-    write_matter(self.file,self.m,'created');self.m['roles'].append('buyer');write_matter(self.file,self.m,'role_recorded');self.assertEqual(verify_audit(self.file)['events'],2)
+    write_matter(self.file,self.m,'created');revision=digest(self.m);self.m['roles'].append('buyer');write_matter(self.file,self.m,'role_recorded',expected_revision=revision);self.assertEqual(verify_audit(self.file)['events'],2)
  def test_tamper_detected(self):
     write_matter(self.file,self.m,'created');data=read_matter(self.file);data['roles']=['seller'];self.file.write_text(json.dumps(data))
     self.assertFalse(verify_audit(self.file)['valid'])
     with self.assertRaises(MatterError):write_matter(self.file,data)
+ def test_recovers_interruption_after_matter_replacement(self):
+    write_matter(self.file,self.m,'created')
+    revision=digest(self.m)
+    self.m['roles']=['buyer']
+    with patch('conveyancing_skill.matter_store._write_audit',side_effect=OSError('synthetic interrupted save')):
+        with self.assertRaises(OSError):
+            write_matter(self.file,self.m,'role_recorded',expected_revision=revision)
+    self.assertEqual(read_matter(self.file)['roles'],['buyer'])
+    self.assertEqual(verify_audit(self.file)['events'],2)
+    self.assertFalse(self.file.with_name(self.file.name+'.pending.json').exists())
+
+ def test_recovers_interruption_before_matter_replacement(self):
+    from conveyancing_skill.matter_store import _atomic_text
+    write_matter(self.file,self.m,'created')
+    revision=digest(self.m)
+    self.m['roles']=['buyer']
+    def interrupt_matter(path,data):
+        if path == self.file:
+            raise OSError('synthetic interrupted save')
+        return _atomic_text(path,data)
+    with patch('conveyancing_skill.matter_store._atomic_text',side_effect=interrupt_matter):
+        with self.assertRaises(OSError):
+            write_matter(self.file,self.m,'role_recorded',expected_revision=revision)
+    self.assertEqual(read_matter(self.file)['roles'],[])
+    self.assertEqual(verify_audit(self.file)['events'],1)
+    self.assertTrue(write_matter(self.file,self.m,'retry',expected_revision=revision)['integrity'])
+
+ def test_recovery_does_not_duplicate_audited_event(self):
+    from conveyancing_skill.matter_store import _write_audit
+    write_matter(self.file,self.m,'created')
+    revision=digest(self.m)
+    self.m['roles']=['buyer']
+    def interrupt_after_publish(path,events):
+        _write_audit(path,events)
+        raise OSError('synthetic interrupted save')
+    with patch('conveyancing_skill.matter_store._write_audit',side_effect=interrupt_after_publish):
+        with self.assertRaises(OSError):
+            write_matter(self.file,self.m,'role_recorded',expected_revision=revision)
+    self.assertEqual(verify_audit(self.file)['events'],2)
+    self.assertEqual(verify_audit(self.file)['events'],2)
+    self.assertEqual(read_matter(self.file)['roles'],['buyer'])
+
+ def test_concurrent_stale_changes_are_refused(self):
+    write_matter(self.file,self.m,'created')
+    gate=Barrier(2,timeout=5)
+    def update(role):
+        snapshot=read_matter(self.file)
+        revision=digest(snapshot)
+        gate.wait()
+        snapshot['roles']=[role]
+        try:
+            return write_matter(self.file,snapshot,'synthetic_revision',expected_revision=revision)['integrity']
+        except MatterError as exc:
+            self.assertIn('reload and review',str(exc))
+            return False
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        self.assertEqual(sorted(pool.map(update,['buyer','seller'])),[False,True])
+    self.assertIn(read_matter(self.file)['roles'],[['buyer'],['seller']])
+    self.assertEqual(verify_audit(self.file)['events'],2)
+
  def test_reject_duplicate_doc_id(self):
     self.m['documents']=[{'document_id':'D1'},{'document_id':'D1'}]
     self.assertIn('Duplicate document IDs',validate_matter(self.m))
  def test_do_not_overwrite_reviewed(self):
     self.m['review']={'decision':'approved','reviewer':'A','reviewed_at':'2026-11-20'}
     write_matter(self.file,self.m,'created')
-    with self.assertRaises(MatterError):write_matter(self.file,self.m,'edit')
+    with self.assertRaisesRegex(MatterError,'lawyer-approved'):
+        write_matter(self.file,self.m,'edit',expected_revision=digest(self.m))
  def test_invalid_manual_patch(self):
     with self.assertRaises(MatterError):merge_manual(self.m,{'review':{'decision':'approved'}})
  def test_observation_requires_document(self):
@@ -101,6 +165,31 @@ class DocumentTests(TestCase):
 
 class RulesTests(TestCase):
  def setUp(self):self.m=new_matter('ANON-123','England','auction_purchase')
+ def test_lender_tracker_aliases_remain_evidence_gated(self):
+    self.m['requirements']=[{'id':'R1','status':'written_acceptance','source_document_id':'D1','source_locator':'clause 1'}]
+    issues,summary=evaluate_requirements(self.m)
+    self.assertEqual(summary['open'],1)
+    self.assertIn('LENDER-ACCEPTANCE-R1',[issue['id'] for issue in issues])
+    self.m['requirements'][0].update(lender_written_approval_ref='D2',lender_decision_date='2026-12-01',
+        lender_decision_scope='R1 only',reviewed_by='Reviewer',reviewed_at='2026-12-02')
+    issues,summary=evaluate_requirements(self.m)
+    self.assertEqual(summary['open'],0)
+    self.assertEqual(summary['status_counts'],{'accepted_by_lender':1})
+    self.assertFalse(issues)
+    self.m['requirements'][0]['status']='submitted'
+    self.assertEqual(evaluate_requirements(self.m)[1]['open'],1)
+
+ def test_verified_evidence_and_not_applicable_require_base_evidence(self):
+    basereq={'id':'R1','status':'verified evidence','source_document_id':'D1','source_locator':'clause 1'}
+    self.m['requirements']=[basereq]
+    self.assertEqual(evaluate_requirements(self.m)[1]['open'],1)
+    basereq.update(evidence_refs=['D2'],reviewed_by='Reviewer',reviewed_at='2026-12-02')
+    self.assertEqual(evaluate_requirements(self.m)[1]['open'],0)
+    basereq['status']='not_applicable_with_reason'
+    self.assertEqual(evaluate_requirements(self.m)[1]['open'],1)
+    basereq['applicability_rationale']='Verified decision: scope does not include this estate.'
+    self.assertEqual(evaluate_requirements(self.m)[1]['open'],0)
+
  def test_sdlt(self):
     self.m['dates']={'tax_effective_date':'2026-11-20'}
     self.assertEqual(deadlines(self.m)['deadlines'][0]['due_date'],'2026-12-04')

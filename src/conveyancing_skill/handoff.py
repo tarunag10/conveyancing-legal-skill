@@ -1,7 +1,30 @@
 """Export workflow actions for a human-controlled case-system import."""
 import csv
+import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from .engine import LegalReviewRequired
+
+
+def write_new_text(path, write, *, encoding='utf-8'):
+    """Publish one fully written file, without replacing an existing destination."""
+    path = Path(path)
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode='w', prefix='.draft-', dir=path.parent, encoding=encoding,
+                                newline='', delete=False) as stream:
+            temporary = Path(stream.name)
+            write(stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(temporary, path)
+    except FileExistsError as exc:
+        raise LegalReviewRequired('Destination already exists; choose a new file') from exc
+    except OSError as exc:
+        raise LegalReviewRequired('Unable to publish a complete new file in the selected folder') from exc
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def export_actions(workflow, destination):
@@ -21,10 +44,9 @@ def export_actions(workflow, destination):
         text='' if value is None else str(value)
         return "'"+text if text.lstrip().startswith(('=','+','-','@')) or text.startswith(('\t','\r','\n')) else text
     path=Path(destination)
-    try:
-        with path.open('x',encoding='utf-8-sig',newline='') as f:
-            writer=csv.writer(f);writer.writerow(['stage_id','action_number','stage_title','action','status','owner','due_date'])
-            writer.writerows([[safe(x) for x in row] for row in rows])
-    except FileExistsError as exc:
-        raise LegalReviewRequired('Export destination already exists; choose a new file') from exc
+    def write(stream):
+        writer=csv.writer(stream)
+        writer.writerow(['stage_id','action_number','stage_title','action','status','owner','due_date'])
+        writer.writerows([[safe(x) for x in row] for row in rows])
+    write_new_text(path, write, encoding='utf-8-sig')
     return {'output':str(path),'rows':len(rows),'status':'EXPORTED_FOR_HUMAN_REVIEW','note':'Local CSV only; no case system has been updated. Confirm field mapping and use approved matter storage.'}

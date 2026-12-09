@@ -1,3 +1,9 @@
+## 0.6.9 — 9 December 2026
+
+- Addresses outstanding code review findings across evidence handling, document preparation, specialist handoffs, execution, workbench updates and packaging.
+- Prevents unreviewed evidence from feeding seller drafts and applies conservative file-publication gates.
+- Keeps unsupported fields or permissions unresolved rather than creating a ready-to-use draft.
+
 ## 0.6.8 — 9 December 2026
 
 - Adds a general supervisory evidence checklist and 15 independently fictional evaluation cases.

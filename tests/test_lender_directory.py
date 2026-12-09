@@ -1,6 +1,7 @@
 """Offline data-only checks; cannot prove live lender instructions are current."""
 import json
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -24,7 +25,8 @@ class LenderDirectoryTests(unittest.TestCase):
             self.assertTrue(e['submission']['instructions'])
             for source in e['sources']:
                 self.assertTrue(source['url'].startswith('https://'),e['lender'])
-                self.assertEqual(source['checked_on'],'2026-11-20')
+                self.assertGreaterEqual(date.fromisoformat(source['checked_on']),
+                                        date.fromisoformat(self.db['research_as_of']))
             if e['research_status'] in ('verified_submission','verified_conditional','verified_document_only'):
                 self.assertTrue(e['sources'],e['lender'])
 

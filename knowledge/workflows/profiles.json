@@ -72,7 +72,13 @@
         "expected_outputs": [
           "Seller AML decision reference and shortfall funding record if relevant"
         ],
-        "conditional_tasks": [],
+        "conditional_tasks": [
+          "If the seller must contribute a shortfall or other funds, document the contribution and proportionate evidence."
+        ],
+        "documents_required": [
+          "Firm AML decision and escalation record",
+          "Contribution evidence only where funds are contributed or risk requires it"
+        ],
         "responsible_parties": [
           "Seller conveyancer"
         ]

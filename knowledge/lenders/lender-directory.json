@@ -1300,7 +1300,7 @@
     },
     {
       "lender": "InterBay Commercial",
-      "aliases": [],
+      "aliases": ["InterBay Funding Ltd", "InterBay Funding, Ltd.", "InterBay Funding Limited"],
       "jurisdiction": "England and Wales",
       "product_and_representation_scope": "England and Wales; exact product/role to be checked",
       "research_status": "lookup_only",
@@ -1317,12 +1317,16 @@
         {
           "url": "https://www.ukfinance.org.uk/reachout",
           "checked_on": "2026-11-20"
+        },
+        {
+          "url": "https://www.interbay.co.uk/media/2kldcum2/292-ib-essential-submission-requirements-checklist-commercial-and-semi-commercial.pdf",
+          "checked_on": "2026-12-09"
         }
       ],
       "notice": null,
       "contacts": [],
       "warnings": [],
-      "evidence_note": "Lender name appears in a source directory; no individual CoT route confirmed.",
+      "evidence_note": "The provider’s public commercial checklist identifies InterBay as a trading name of Interbay Funding, Ltd.; aliases support lookup only. Confirm the exact case entity and product from the operative offer. No individual CoT route confirmed.",
       "slug": "interbay-commercial"
     },
     {

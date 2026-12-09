@@ -3,6 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
+from conveyancing_skill.matter_rules import lender_lookup
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "interbay-funding"
 
@@ -12,6 +14,7 @@ class InterbayFundingReferenceTests(unittest.TestCase):
         ids = [item["id"] for item in data["controls"]]
         self.assertEqual(ids, [f"IB{i:02d}" for i in range(1, 17)])
         self.assertTrue(all(item["default_status"] == "outstanding" for item in data["controls"]))
+        self.assertEqual(next(c for c in data["controls"] if c["id"] == "IB12")["applicability"], "all")
         self.assertEqual(data["notice"]["clear_working_days"], 2)
         self.assertIs(data["notice"]["exclude_endpoints"], True)
         self.assertIs(data["notice"]["funding_time_guaranteed"], False)
@@ -28,7 +31,11 @@ class InterbayFundingReferenceTests(unittest.TestCase):
         directory = json.loads((ROOT / "knowledge/lenders/lender-directory.json").read_text(encoding="utf-8"))
         record = next(item for item in directory["lenders"] if item["slug"] == "interbay-commercial")
         self.assertEqual(record["research_status"], "lookup_only")
-        self.assertTrue((ROOT / "templates/INTERBAY_FUNDING_TRACKER.md").is_file())
+        lookup=lender_lookup("InterBay Funding Ltd", directory)
+        self.assertEqual([x["slug"] for x in lookup["matches"]],["interbay-commercial"])
+        tracker=(ROOT / "templates/INTERBAY_FUNDING_TRACKER.md").read_text(encoding="utf-8")
+        for n in range(1,17):
+            self.assertEqual(tracker.count(f"| IB{n:02d} |"),1)
 
 if __name__ == "__main__":
     unittest.main()

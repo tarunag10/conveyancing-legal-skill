@@ -175,8 +175,8 @@ def _fetch_source(url, opener):
         return url, 'publisher-content-v1', canonical, status, modified, True
 
 
-def watch(*, allow_network=False, baseline=None, limit=12):
-    if type(limit) is not int or limit < 1:
+def watch(*, allow_network=False, baseline=None, limit=None):
+    if limit is not None and (type(limit) is not int or limit < 1):
         raise LegalReviewRequired('Source limit must be a positive integer')
     sources = [s for s in load('knowledge/legislation/source-index.json') if s.get('monitor')]
     previous = baseline if isinstance(baseline, dict) else {}
