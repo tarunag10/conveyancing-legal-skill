@@ -45,5 +45,10 @@ class PublicInstallManifestTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
         for host in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"):
             self.assertEqual(manifest(host)["skills"], "./skills/")
-        self.assertEqual(manifest(".claude-plugin/plugin.json")["agents"], "./.claude/agents/")
+        agents = manifest(".claude-plugin/plugin.json")["agents"]
+        self.assertEqual(sorted(agents), [
+            "./" + candidate.relative_to(ROOT).as_posix()
+            for candidate in sorted((ROOT / ".claude/agents").glob("*.md"))
+        ])
+        self.assertTrue(agents)
         self.assertEqual(manifest("gemini-extension.json")["contextFileName"], "GEMINI.md")

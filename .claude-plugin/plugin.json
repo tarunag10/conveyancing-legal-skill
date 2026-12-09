@@ -2,6 +2,17 @@
   "name": "ew-conveyancing-legal",
   "description": "Supervised England and Wales conveyancing evidence review and drafting skills.",
   "skills": "./skills/",
-  "agents": "./.claude/agents/",
+  "agents": [
+    "./.claude/agents/conveyancing-completion-control.md",
+    "./.claude/agents/conveyancing-document-ingestion.md",
+    "./.claude/agents/conveyancing-enquiry-drafting.md",
+    "./.claude/agents/conveyancing-forms-registration.md",
+    "./.claude/agents/conveyancing-independent-qa.md",
+    "./.claude/agents/conveyancing-legal-research.md",
+    "./.claude/agents/conveyancing-lender-compliance.md",
+    "./.claude/agents/conveyancing-orchestrator.md",
+    "./.claude/agents/conveyancing-tax-accounting.md",
+    "./.claude/agents/conveyancing-title-investigation.md"
+  ],
   "version": "0.6.8"
 }
