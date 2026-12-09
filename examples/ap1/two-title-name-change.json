@@ -1,6 +1,11 @@
 {
   "synthetic": true,
-  "channel": "drs",
+  "channel": {
+    "value": "drs",
+    "evidence": [
+      "I"
+    ]
+  },
   "evidence": {
     "R1": {
       "document": "Synthetic official copy ZZ100001",
@@ -88,11 +93,20 @@
   ],
   "applications": [
     {
-      "kind": "name_change",
-      "titles": [
-        "ZZ100001",
-        "ZZ100002"
-      ],
+      "kind": {
+        "value": "name_change",
+        "evidence": [
+          "CH",
+          "I"
+        ]
+      },
+      "titles": {
+        "value": "ZZ100001, ZZ100002",
+        "evidence": [
+          "CH",
+          "I"
+        ]
+      },
       "wording": {
         "value": "Change of name",
         "evidence": [
@@ -106,7 +120,12 @@
           "F"
         ]
       },
-      "fee_basis": "Fee Order 2024, Schedule 4 paragraph 1"
+      "fee_basis": {
+        "value": "Fee Order 2024, Schedule 4 paragraph 1",
+        "evidence": [
+          "F"
+        ]
+      }
     }
   ],
   "fields": {
@@ -159,6 +178,10 @@
       "evidence": [
         "I"
       ]
+    },
+    "3.plan_reference": {
+      "value": null,
+      "evidence": []
     }
   },
   "documents": [
@@ -177,5 +200,21 @@
         "I"
       ]
     }
+  },
+  "applicant_type": {
+    "value": "uk_company",
+    "evidence": [
+      "CH"
+    ]
+  },
+  "chargee_type": {
+    "value": null,
+    "evidence": []
+  },
+  "representation": {
+    "value": "represented",
+    "evidence": [
+      "I"
+    ]
   }
 }

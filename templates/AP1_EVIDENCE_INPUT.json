@@ -1,6 +1,9 @@
 {
   "synthetic": false,
-  "channel": null,
+  "channel": {
+    "value": null,
+    "evidence": []
+  },
   "evidence": {},
   "titles": [
     {
@@ -24,8 +27,14 @@
   ],
   "applications": [
     {
-      "kind": null,
-      "titles": [],
+      "kind": {
+        "value": null,
+        "evidence": []
+      },
+      "titles": {
+        "value": null,
+        "evidence": []
+      },
       "wording": {
         "value": null,
         "evidence": []
@@ -38,7 +47,10 @@
         "value": null,
         "evidence": []
       },
-      "fee_basis": null
+      "fee_basis": {
+        "value": null,
+        "evidence": []
+      }
     }
   ],
   "documents": [],
@@ -162,6 +174,10 @@
     "14.identity_review": {
       "value": null,
       "evidence": []
+    },
+    "3.plan_reference": {
+      "value": null,
+      "evidence": []
     }
   },
   "checks": {
@@ -205,5 +221,17 @@
       "value": null,
       "evidence": []
     }
+  },
+  "applicant_type": {
+    "value": null,
+    "evidence": []
+  },
+  "chargee_type": {
+    "value": null,
+    "evidence": []
+  },
+  "representation": {
+    "value": null,
+    "evidence": []
   }
 }

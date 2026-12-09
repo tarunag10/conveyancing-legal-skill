@@ -9,7 +9,7 @@ import argparse
 import json
 import re
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -42,6 +42,23 @@ FINDING_STATES = {"evidenced", "asserted", "missing", "unverified", "conflicting
 CHECK_STATES = {"pass", "fail", "unverified", "not-applicable"}
 KEY = re.compile(r"[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)*\Z")
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z")
+
+MAX_REQUEST_CHARS = 1_000_000
+MAX_DOCUMENTS = 256
+MAX_CONTEXT_CHARS = 200_000
+MAX_HANDOFF_CHARS = 32_000
+PROCESS_ONLY = {
+    "orchestrator": {"scope", "handoffs", "contradictions", "blockers", "supervision"},
+    "independent-qa": {"coverage", "contradictions", "unsafe_claims", "human_gate"},
+}
+AUTHORITY_ONLY = {"legal-research": {"authority", "currency"},
+                  "independent-qa": {"authority_currency"}}
+
+
+def json_size(value):
+    # ASCII encoding is intentionally conservative for non-ASCII input. This is
+    # a character budget; the host must independently enforce model token limits.
+    return len(json.dumps(value, ensure_ascii=True, allow_nan=False, separators=(",", ":")))
 
 
 def require(condition, message):
@@ -113,11 +130,13 @@ def validate_request(request):
                      "task", "documents"), "Request")
     identifier(request["matter_id"], ID, "Matter ID")
     allowed(request["jurisdiction"], {"england", "wales"}, "Jurisdiction")
-    iso_day(request["as_of"], "As of")
+    require(iso_day(request["as_of"], "As of") <= datetime.now(timezone.utc).date(),
+            "Future as-of date cannot establish current authority")
     plan(request["scope"])
     require(type(request["synthetic"]) is bool, "Synthetic flag must be boolean")
     nonblank(request["task"], "Task")
     array(request["documents"], "Documents")
+    require(len(request["documents"]) <= MAX_DOCUMENTS, "Document count exceeds the safe limit")
     seen = set()
     for doc in request["documents"]:
         fields(doc, ("document_id", "state", "text"), "Document")
@@ -128,18 +147,32 @@ def validate_request(request):
         require(isinstance(doc["text"], str), "Document text must be a string")
         if doc["state"] == "available":
             nonblank(doc["text"], "Available document")
+    require(sum(len(doc["text"]) for doc in request["documents"]) + len(request["task"])
+            <= MAX_REQUEST_CHARS and json_size(request) <= MAX_REQUEST_CHARS,
+            "Request exceeds the safe size limit")
     return request
 
 
 def validate_evidence(evidence, request):
     array(evidence, "Evidence")
     docs = {doc["document_id"]: doc for doc in request["documents"]}
+    supported = []
     for item in evidence:
         fields(item, ("document_id", "locator"), "Evidence reference")
         identifier(item["document_id"], ID, "Evidence document ID")
         require(item["document_id"] in docs, "Evidence references an unknown document")
         nonblank(item["locator"], "Evidence locator")
-    return bool(evidence) and all(docs[item["document_id"]]["state"] == "available" for item in evidence)
+        doc = docs[item["document_id"]]
+        locator = item["locator"]
+        if locator == "document":
+            supported.append(False)  # Presence/gap only; never claim support for a fact.
+        else:
+            require(locator.startswith("quote:"), "Use an exact quote or the gap-only document locator")
+            quote = locator.removeprefix("quote:")
+            require(bool(quote.strip()) and len(quote) <= 500 and quote in doc["text"],
+                    "Evidence quote not present in the supplied document")
+            supported.append(doc["state"] == "available")
+    return bool(supported) and all(supported)
 
 
 def validate_authorities(authorities, request):
@@ -193,13 +226,14 @@ def validate_handoff(result, role, request, definitions=None):
         allowed(item["status"], FINDING_STATES, "Finding status")
         nonblank(item["value"], "Finding value")
         array(item["risk_levels"], "Risk levels")
+        require(bool(item["risk_levels"]), "Finding requires a risk classification")
         for risk in item["risk_levels"]:
             allowed(risk, RISKS, "Risk")
         require(len(set(item["risk_levels"])) == len(item["risk_levels"]), "Duplicate risk")
         primary = validate_evidence(item["evidence"], request)
         current = validate_authorities(item["authorities"], request)
         if item["status"] == "evidenced":
-            pure_research = (request["scope"] == "research" and not request["documents"]
+            pure_research = (role == "legal-research" and not request["documents"]
                              and item["kind"] == "legal" and current)
             require(primary or pure_research, "Evidenced finding requires available document evidence")
             if item["kind"] == "legal":
@@ -217,10 +251,12 @@ def validate_handoff(result, role, request, definitions=None):
         primary = validate_evidence(item["evidence"], request)
         current = validate_authorities(item["authorities"], request)
         if item["status"] == "pass":
-            process_check = (role == "orchestrator" or (role == "independent-qa" and
-                             item["id"] in {"coverage", "contradictions", "unsafe_claims", "human_gate"}))
-            require(primary or current or process_check,
-                    "Passing substantive check requires evidence or current authority")
+            process_check = item["id"] in PROCESS_ONLY.get(role, set())
+            authority_check = (item["id"] in AUTHORITY_ONLY.get(role, set())
+                               or (role == "legal-research" and not request["documents"]
+                                   and item["id"] in {"jurisdiction", "applicability"}))
+            require(primary or (current and authority_check) or process_check,
+                    "Passing check needs available matter evidence or the applicable authority")
         mandatory = {"orchestrator": set(definitions["orchestrator"]["checks"]),
                      "independent-qa": {"coverage", "contradictions", "unsafe_claims", "human_gate"}}
         require(item["status"] != "not-applicable" or item["id"] not in mandatory.get(role, set()),
@@ -244,7 +280,7 @@ def validate_handoff(result, role, request, definitions=None):
     return result
 
 
-def summarise(request, results):
+def summarise(request, results, *, _scoped=None):
     """Recompute mechanical gates; do not trust model-reported readiness."""
     validate_request(request)
     definitions = registry()
@@ -257,19 +293,18 @@ def summarise(request, results):
         allowed(role, order, "Planned agent")
         require(role not in seen, "Duplicate agent handoff")
         require(not seen or order.index(role) > order.index(seen[-1]), "Out-of-order handoff")
-        validate_handoff(result, role, request, definitions)
+        validate_handoff(result, role, (_scoped or {}).get(role, request), definitions)
         seen.append(role)
         if result["state"] != "draft":
             blockers.append(f"{role}: {result['state']} handoff")
         for check in result["checks"]:
-            if check["status"] in {"fail", "unverified"}:
+            if check["status"] in {"fail", "unverified", "not-applicable"}:
                 blockers.append(f"{role}: {check['id']} {check['status']}")
         for item in result["findings"]:
             if "R4" in item["risk_levels"] or item["status"] == "conflicting":
                 blockers.append(f"{role}: {item['key']} unresolved")
-            if item["status"] in {"missing", "unverified", "asserted"} and (
-                set(item["risk_levels"]) & {"R2", "R3", "R4"} or item["kind"] == "legal"
-            ):
+            # A role cannot clear an unresolved issue by lowering its risk label.
+            if item["status"] in {"missing", "unverified", "asserted"}:
                 blockers.append(f"{role}: {item['key']} not established")
             if item["kind"] == "fact" and item["status"] == "evidenced":
                 norm = " ".join(item["value"].split()).casefold()
@@ -289,39 +324,90 @@ def summarise(request, results):
 
 def instructions_for(role, definitions):
     definition = definitions[role]
-    paths = ["core/OPERATING_STANDARD.md", "core/EVIDENCE_AND_RISK.md",
+    paths = ["SKILL.md", "core/OPERATING_STANDARD.md", "core/EVIDENCE_AND_RISK.md",
              "core/SOURCE_POLICY.md", PREFIX + "PROTOCOL.md", PREFIX + "ISSUE_KEYS.md", definition["prompt"]]
     paths.extend(ref for ref in definition["references"] if ref not in paths)
     return "\n\n".join(f"Reference: {path}\n{reference_text(path)}" for path in paths)
 
 
-def run_team(request, runner, *, approved_private_runtime=False):
-    """Call a trusted host adapter as runner(role_id, instructions, payload).
+def private_plan(request, roles, scopes):
+    """Validate host-approved minimized tasks, evidence and handoff access."""
+    fields(scopes, roles, "Private role scopes")
+    docs = {doc["document_id"]: doc for doc in request["documents"]}
+    scoped, handoffs = {}, {}
+    for i, role in enumerate(roles):
+        spec = scopes[role]
+        fields(spec, ("task", "document_ids", "prior_handoff_ids"), "Private role scope")
+        for item in ("document_ids", "prior_handoff_ids"):
+            array(spec[item], "Private scope IDs")
+            require(all(isinstance(x, str) for x in spec[item])
+                    and len(set(spec[item])) == len(spec[item]), "Invalid private scope IDs")
+        require(set(spec["document_ids"]) <= docs.keys(), "Unknown private scope document")
+        require(set(spec["prior_handoff_ids"]) <= set(roles[:i]), "Unknown or later private handoff")
+        if role == "legal-research":
+            require(not spec["document_ids"] and not spec["prior_handoff_ids"],
+                    "Private legal research cannot receive matter documents or handoffs")
+        for source in spec["prior_handoff_ids"]:
+            source_ids = {doc["document_id"] for doc in scoped[source]["documents"]}
+            require(source_ids <= set(spec["document_ids"]), "Private prior handoff exceeds document scope")
+        scoped[role] = validate_request({**request, "task": spec["task"], "documents": [
+            docs[doc_id] for doc_id in spec["document_ids"]]})
+        handoffs[role] = set(spec["prior_handoff_ids"])
+    return scoped, handoffs
 
-    The adapter must isolate each model invocation, enforce permissions and data
-    controls, and return the JSON object. No retries, recursive delegation or
-    external actions are implemented. Exceptions are redacted in the trace.
+
+def run_team(request, runner, *, approved_private_runtime=False, private_scopes=None,
+             context_budget_chars=MAX_CONTEXT_CHARS):
+    """Call a trusted host adapter with a frozen request and bounded role inputs.
+
+    Live calls require independently approved per-role scopes and an isolated
+    adapter. The adapter still owns model permissions, tool and network limits,
+    time/token limits and storage; this module cannot prove those controls.
     """
-    validate_request(request)
+    request = validate_request(deepcopy(request))
     require(callable(runner), "A trusted model runner is required")
-    require(request["synthetic"] or approved_private_runtime is True,
-            "Live matter requires an explicitly approved private runtime")
+    require(type(context_budget_chars) is int and 0 < context_budget_chars <= MAX_CONTEXT_CHARS,
+            "Invalid context budget")
     definitions = registry()
+    roles = plan(request["scope"])
+    if request["synthetic"]:
+        require(private_scopes is None, "Private scopes are for approved live execution only")
+        scoped = {role: request for role in roles}
+        prior_access = {role: set(roles[:i]) for i, role in enumerate(roles)}
+    else:
+        require(approved_private_runtime is True, "Live matter requires an explicitly approved private runtime")
+        scoped, prior_access = private_plan(request, roles, deepcopy(private_scopes))
     results, trace = [], []
-    for role in plan(request["scope"]):
-        payload = {"request": deepcopy(request), "prior_handoffs": deepcopy(results),
+
+    def failed(role, code):
+        trace.append({"agent_id": role, "status": "failed", "failure_code": code})
+
+    for role in roles:
+        access = prior_access[role]
+        payload = {"request": deepcopy(scoped[role]),
+                   "prior_handoffs": [deepcopy(row) for row in results if row["agent_id"] in access],
                    "prior_failed_agents": [item["agent_id"] for item in trace
-                                           if item["status"] == "failed"]}
+                                           if item["status"] == "failed" and item["agent_id"] in access]}
+        instructions = instructions_for(role, definitions)
+        if len(instructions) + json_size(payload) > context_budget_chars:
+            failed(role, "input_budget")
+            continue
         try:
-            result = runner(role, instructions_for(role, definitions), payload)
-            validate_handoff(result, role, request, definitions)
-            results.append(deepcopy(result))
-            trace.append({"agent_id": role, "status": "accepted"})
+            result = runner(role, instructions, payload)
         except Exception:
-            # Adapter errors may contain privileged text, credentials or file paths.
-            # Do not propagate or retain them; an absent handoff is a hard gate.
-            trace.append({"agent_id": role, "status": "failed"})
-    return {"results": results, "trace": trace, "summary": summarise(request, results)}
+            failed(role, "adapter_error")
+            continue
+        try:
+            if json_size(result) > MAX_HANDOFF_CHARS:
+                failed(role, "output_budget")
+                continue
+            validate_handoff(result, role, scoped[role], definitions)
+        except (LegalReviewRequired, ValueError, TypeError, RecursionError):
+            failed(role, "invalid_handoff")
+            continue
+        results.append(deepcopy(result))
+        trace.append({"agent_id": role, "status": "accepted"})
+    return {"results": results, "trace": trace, "summary": summarise(request, results, _scoped=scoped)}
 
 
 def main(argv=None):

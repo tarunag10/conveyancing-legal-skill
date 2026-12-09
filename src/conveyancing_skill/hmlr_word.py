@@ -205,6 +205,7 @@ def populate_word(source, result, folder):
     before = _positions(_convert(blank, baseline, profile, "pdf"))
     document = Document(blank)
     fields = result["fields"]
+    excluded = set()
     if code == "OS2":
         routes = (
             ("6.plot_number", "6.estate_plan_approval_date"),
@@ -212,7 +213,8 @@ def populate_word(source, result, folder):
             ("6.title_plan_extent", "6.plan_title_number"),
         )
         if sum(any(fields.get(key, {}).get("status") == "draft_value" for key in route) for route in routes) > 1:
-            raise ValueError("OS2 panel 6 requires one route for identifying the land")
+            excluded.update(key for route in routes for key in route)
+            excluded.add("6.property")
     inline = _INLINE_TARGETS.get(code, {})
     text_targets = TEXT_TARGETS[code] | inline
     check_targets = CHECK_TARGETS.get(code, {})
@@ -223,11 +225,13 @@ def populate_word(source, result, folder):
     for field, entry in fields.items():
         if entry["status"] != "draft_value":
             continue
+        if field in excluded:
+            manual.append(field)
+            continue
         if field in dependencies:
             related, required = dependencies[field]
             if fields.get(related, {}).get("value") != required:
                 manual.append(field)
-                entry["word_note"] = f"Requires evidenced {related} = {required}"
                 continue
         value = entry["value"]
         if field in text_targets:
@@ -236,11 +240,11 @@ def populate_word(source, result, folder):
         elif field in check_targets:
             box = check_targets[field].get(value)
             if box is None:
-                raise ValueError(f"{field}: choose a supported option for {code}")
+                manual.append(field)
+                continue
             _check_box(document, box)
         else:
             manual.append(field)
-            entry["word_note"] = "Review and complete manually"
             continue
         inserted.append(field)
 
@@ -257,6 +261,11 @@ def populate_word(source, result, folder):
         raise ValueError(f"Some {code} text did not render in full")
     for field in inserted:
         fields[field]["status"] = "populated"
+    for field in manual:
+        fields[field].update(status="manual_review", word_note=(
+            "Conflicting OS2 panel 6 routes; select one before completion" if field in excluded
+            else "Unmapped option, unmet dependency or manual field; verify and complete manually"
+        ))
     result["word_review"] = (
         f"Review copy generated from the verified {code} .doc. "
         "Rendered prescribed text positions checked against the converted blank. "

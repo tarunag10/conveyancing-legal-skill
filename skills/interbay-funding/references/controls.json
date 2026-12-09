@@ -108,9 +108,9 @@
     {
       "id": "IB12",
       "source_locator": "Confirm actual case instruction for IB12",
-      "applicability": "purchase",
-      "requirement": "Exchange and CoT sequence",
-      "evidence": "Verify applicability in current case instructions. No authority to exchange; lender solicitor CoT after all requirements; conditional release only",
+      "applicability": "all",
+      "requirement": "CoT and conditional funding sequence; exchange only where applicable",
+      "evidence": "Confirm the appointed solicitor’s certificate and actual sequence for purchase or refinance. Track condition clearance, certificate handling and conditional authorisation separately. Do not infer authority to exchange on a purchase or assume exchange applies to a refinance.",
       "default_status": "outstanding"
     },
     {

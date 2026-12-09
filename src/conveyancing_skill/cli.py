@@ -95,7 +95,7 @@ def main(argv=None):
     sub.add_parser('validate')
     p=sub.add_parser('validate-tr1-panel6');p.add_argument('file',help='JSON object with an addresses array for one transferee')
     p=sub.add_parser('forms');p.add_argument('query')
-    p=sub.add_parser('workflow');p.add_argument('profile',nargs='?');p.add_argument('--list',action='store_true')
+    p=sub.add_parser('workflow');p.add_argument('profile',nargs='?');p.add_argument('--list',action='store_true');p.add_argument('--output',help='New workflow JSON path; never overwrites an existing file')
     p=sub.add_parser('export-actions');p.add_argument('file');p.add_argument('output')
     p=sub.add_parser('review');p.add_argument('file')
     p=sub.add_parser('completion');p.add_argument('file')
@@ -105,7 +105,7 @@ def main(argv=None):
     p=sub.add_parser('extract');p.add_argument('file');p.add_argument('--output');p.add_argument('--ocr',action='store_true',help='Run optional local OCR instead of text extraction')
     p=sub.add_parser('lender-checklist');p.add_argument('file')
     p=sub.add_parser('compare-documents');p.add_argument('files',nargs='+')
-    p=sub.add_parser('source-watch');p.add_argument('--allow-network',action='store_true');p.add_argument('--limit',type=int,default=12);p.add_argument('--baseline');p.add_argument('--baseline-out');p.add_argument('--fail-on-change',action='store_true');p.add_argument('--output')
+    p=sub.add_parser('source-watch');p.add_argument('--allow-network',action='store_true');p.add_argument('--limit',type=int,help='Inspect only the first N monitored sources (default: all)');p.add_argument('--baseline');p.add_argument('--baseline-out');p.add_argument('--fail-on-change',action='store_true');p.add_argument('--output')
     p=sub.add_parser('to-docx');p.add_argument('input');p.add_argument('output')
     p=sub.add_parser('fill-docx');p.add_argument('input');p.add_argument('output');p.add_argument('--data',required=True);p.add_argument('--log',required=True)
     args=parser.parse_args(argv)
@@ -158,6 +158,10 @@ def main(argv=None):
         if args.command in ('extract','source-watch') and filename:
             Path(filename).parent.mkdir(parents=True,exist_ok=True)
             Path(filename).write_text(output+'\n',encoding='utf8')
+            print(f'Wrote {filename}')
+        elif args.command=='workflow' and filename:
+            from .handoff import write_new_text
+            write_new_text(Path(filename), lambda stream: stream.write(output+'\n'))
             print(f'Wrote {filename}')
         else:print(output)
         if args.command=='source-watch':

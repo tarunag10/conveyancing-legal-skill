@@ -63,9 +63,51 @@ def fmt(v):
     return f'£{v:,.2f}'
 
 
-def forms(query:str):
-    q=query.lower().strip()
-    return [x for x in load('knowledge/forms/catalogue.json') if q in x['code'].lower() or q in x['official_title'].lower()]
+def _cpse_lookup_records():
+    register = load('skills/commercial-property-enquiries/references/PUBLISHER_REGISTER.json')
+    for entry in register['forms']:
+        code = entry['code']
+        title = (f"Commercial Property Standard Enquiries {code.split('.')[-1]}"
+                 if code.startswith('CPSE.') else entry['purpose'])
+        yield {
+            'code': code,
+            'official_title': title,
+            'issuer': register['publisher'],
+            'category': 'Professional pre-contract enquiries',
+            'jurisdiction': register['jurisdiction'],
+            'purpose': entry['purpose'],
+            'version': entry['version'],
+            'publisher_listed_date': None,
+            'publisher_date_last_checked': register['listing_checked_date'],
+            'file_revision_verified': False,
+            'official_catalogue_url': register['catalogue_url'],
+            'official_form_page_url': entry.get('page'),
+            'official_download_link': None,
+            'official_pdf_download_link': None,
+            'publisher_word_landing_page': entry.get('word_landing_page'),
+            'publisher_pdf_landing_page': entry.get('pdf_landing_page'),
+            'copyright': 'PROPRIETARY: reference only; obtain the authorised original; no redistribution.',
+            'status': 'publisher_listing_only',
+            'verification_status': register['verification_status'],
+            'when_required': 'Check the actual transaction and operative instructions.',
+            'section_guidance': register['policy'],
+        }
+
+
+def forms(query: str):
+    q = query.casefold().strip()
+    # Replace the historical CPSE catalogue rows in lookups without changing the base
+    # reference registry used to validate versioned inventory counts.
+    from .hmlr_form_catalogue import apply_verified_hmlr_sources
+    rows = apply_verified_hmlr_sources(load('knowledge/forms/catalogue.json'),
+                                       load('knowledge/forms/COMMON_HMLR_SOURCES.json'))
+    base = (x for x in rows if not re.fullmatch(r'CPSE[ .-]?[1-7]', x['code'], re.IGNORECASE))
+    cpse = list(_cpse_lookup_records())
+    exact_cpse = re.fullmatch(r'cpse[ .-]*([1-7])', q)
+    if exact_cpse:
+        return [x for x in cpse if x['code'] == f'CPSE.{exact_cpse[1]}']
+    return [x for x in [*base, *cpse]
+            if q in x['code'].casefold() or q in x['official_title'].casefold()]
 
 
 # Stage identity and all default review statuses remain controlled by the engine.
@@ -84,10 +126,17 @@ def workflow(profile: str):
         raise LegalReviewRequired(f'Unknown profile {profile}; use workflow --list')
     selected_profile = matches[0]
     overrides = selected_profile.get('stage_overrides', {})
+    stage_ids = {stage['id'] for stage in stages}
+    if not isinstance(overrides, dict) or (set(overrides) - stage_ids):
+        raise LegalReviewRequired(f'Invalid or unknown stage override for workflow: {profile}')
     for stage in stages:
+        if not isinstance(overrides.get(stage['id'], {}), dict):
+            raise LegalReviewRequired(f"Invalid override for stage: {stage['id']}")
         for field, value in overrides.get(stage['id'], {}).items():
-            if field not in WORKFLOW_OVERRIDE_FIELDS:
-                raise LegalReviewRequired(f'Unsupported workflow override field: {field}')
+            if field not in WORKFLOW_OVERRIDE_FIELDS or field not in stage or type(value) is not type(stage[field]):
+                raise LegalReviewRequired(f'Unsupported workflow override field or value: {field}')
+            if field == 'dependencies' and any(not isinstance(dep, str) or dep not in stage_ids for dep in value):
+                raise LegalReviewRequired(f"Unknown dependency for stage: {stage['id']}")
             stage[field] = value
         stage['work_record']={
             'status':'outstanding',

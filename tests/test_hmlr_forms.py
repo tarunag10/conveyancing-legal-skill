@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
 from conveyancing_skill.engine import load
 from conveyancing_skill.hmlr_forms import prepare, RESERVED
@@ -17,7 +18,8 @@ class FormEvidenceTests(unittest.TestCase):
         manifest = load("knowledge/forms/COMMON_HMLR_SOURCES.json")
         self.assertEqual(set(manifest), set(RESERVED))
         for code, form in manifest.items():
-            self.assertEqual(len(prepare({"form": code})["fields"]), form["panels"])
+            keys = prepare({"form": code})["fields"]
+            self.assertEqual(set(keys), {f"{panel}.review" for panel in range(1, form["panels"] + 1)})
             for kind in ("word", "pdf"):
                 self.assertRegex(form[kind]["sha256"], r"^[a-f0-9]{64}$")
                 self.assertTrue(form[kind]["url"].startswith("https://assets.publishing.service.gov.uk/"))
@@ -31,6 +33,25 @@ class FormEvidenceTests(unittest.TestCase):
         self.assertEqual(log["fields"]["5.name"]["status"], "unsupported")
         self.assertEqual(log["fields"]["12.signature"]["status"], "reserved")
         self.assertIsNone(log["fields"]["12.signature"]["value"])
+
+    def test_mapped_values_only_and_prescribed_wording_reserved(self):
+        reviewed = {"E": {"status": "reviewed", "document": "Fixture", "locator": "Row"}}
+        entry = {"value": "full", "evidence": ["E"]}
+        rows = prepare({"form": "CH1", "evidence": reviewed, "fields": {
+            "2.nonexistent": entry, "7.charging_wording": entry, "7.title_guarantee": entry,
+        }})["fields"]
+        self.assertEqual(rows["2.nonexistent"]["status"], "unsupported")
+        self.assertEqual(rows["7.charging_wording"]["status"], "reserved")
+        self.assertEqual(rows["7.title_guarantee"]["status"], "draft_value")
+
+    def test_catalogue_uses_common_verified_downloads(self):
+        from conveyancing_skill.hmlr_form_catalogue import apply_verified_hmlr_sources
+        source = load("knowledge/forms/COMMON_HMLR_SOURCES.json")["CH1"]
+        old = {"code": "CH1", "file_revision_verified": False}
+        updated = apply_verified_hmlr_sources([old], {"CH1": source})[0]
+        self.assertTrue(updated["file_revision_verified"])
+        self.assertFalse(old["file_revision_verified"])
+        self.assertEqual(updated["official_word_sha256"], source["word"]["sha256"])
 
     def test_unknown_panel_rejected(self):
         with self.assertRaisesRegex(ValueError, "no panel 11"):
@@ -75,8 +96,6 @@ class WordMappingTests(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get("HMLR_WORD_SOURCE_DIR"), "Set HMLR_WORD_SOURCE_DIR for official Word render tests")
     def test_all_official_templates_render_with_synthetic_evidence(self):
-        from zipfile import ZipFile
-
         from docx import Document
         from docx.oxml.ns import qn
 
@@ -107,6 +126,28 @@ class WordMappingTests(unittest.TestCase):
                         self.assertEqual([box.get(qn("w:val")) for box in boxes], ["1"])
                     else:
                         self.assertIn(entry["value"].encode(), xml)
+
+    @unittest.skipUnless(os.environ.get("HMLR_WORD_SOURCE_DIR"), "Set HMLR_WORD_SOURCE_DIR for official Word render tests")
+    def test_unsupported_checkbox_and_conflicting_os2_route_stay_manual(self):
+        from conveyancing_skill.hmlr_word import populate_word
+
+        sources = Path(os.environ["HMLR_WORD_SOURCE_DIR"])
+        record = json.loads((EXAMPLES / "os2-evidence.json").read_text(encoding="utf-8"))
+        entry = record["fields"]["9.reason"]
+        entry["value"] = "Unsupported fictional option"
+        record["fields"]["6.attached_plan_extent"] = {**entry, "value": "FICTIONAL CONFLICT"}
+        record["fields"]["6.title_plan_extent"] = {**entry, "value": "OTHER FICTIONAL CONFLICT"}
+        result = prepare(record)
+        with TemporaryDirectory() as scratch:
+            draft = populate_word(sources / "OS2.doc", result, Path(scratch))
+        with ZipFile(BytesIO(draft)) as package:
+            word = package.read("word/document.xml")
+        self.assertNotIn(b"FICTIONAL CONFLICT", word)
+        self.assertNotIn(b"Unsupported fictional option", word)
+        for key in ("6.attached_plan_extent", "6.title_plan_extent", "9.reason"):
+            self.assertEqual(result["fields"][key]["status"], "manual_review")
+            self.assertIn(key, result["word_manual_fields"])
+        self.assertEqual(result["fields"]["2.title_number"]["status"], "populated")
 
     @unittest.skipUnless(os.environ.get("HMLR_WORD_SOURCE_DIR"), "Set HMLR_WORD_SOURCE_DIR for official Word render tests")
     def test_rejects_text_that_would_reflow_prescribed_panels(self):

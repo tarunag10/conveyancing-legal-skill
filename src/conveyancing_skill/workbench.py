@@ -9,7 +9,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from .matter_store import MatterError, new_matter, read_matter, validate_matter, write_matter, verify_audit, timestamp
+from .matter_store import MatterError, new_matter, read_matter, validate_matter, write_matter, verify_audit, timestamp, digest
 from .matter_intelligence import ingest_into, compare_text_files
 from .matter_rules import review, deadlines, lender_lookup, AUTHORITIES, accounting
 from .matter_outputs import draft, export_handoff, html_dashboard, markdown_report, DRAFTS
@@ -92,15 +92,15 @@ def main(argv=None):
         if action=='init':
             result=write_matter(args.file,new_matter(args.matter_id,args.jurisdiction,args.transaction_type),'matter_created')
         elif action=='add-document':
-            m=read_matter(args.matter);result=ingest_into(m,args.document,args.id,args.type)
-            result={'ingestion':result,'save':write_matter(args.matter,m,'source_added',{'document_id':args.id})}
+            m=read_matter(args.matter);expected=digest(m);result=ingest_into(m,args.document,args.id,args.type)
+            result={'ingestion':result,'save':write_matter(args.matter,m,'source_added',{'document_id':args.id},expected_revision=expected)}
         elif action=='add-observation':
-            m=read_matter(args.matter)
+            m=read_matter(args.matter);expected=digest(m)
             obs_add(m,args.field,args.value,args.document_id,args.locator)
-            result=write_matter(args.matter,m,'observation_added',{'field':args.field,'document_id':args.document_id})
+            result=write_matter(args.matter,m,'observation_added',{'field':args.field,'document_id':args.document_id},expected_revision=expected)
         elif action=='update-data':
-            m=read_matter(args.matter);patch=read_json(args.patch)
-            result=write_matter(args.matter,merge_manual(m,patch),'manual_data_patch',{'fields':sorted(patch)})
+            m=read_matter(args.matter);expected=digest(m);patch=read_json(args.patch)
+            result=write_matter(args.matter,merge_manual(m,patch),'manual_data_patch',{'fields':sorted(patch)},expected_revision=expected)
         elif action=='compare':result=save_output(compare_text_files([args.old_document,args.new_document]),args.output)
         elif action=='lender':result=save_output(lender_lookup(args.name,lender_data()),args.output)
         elif action=='audit':result=verify_audit(args.matter)

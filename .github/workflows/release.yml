@@ -14,23 +14,27 @@ on:
         type: string
 
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  contents: read
+
+env:
+  RELEASE_REF: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
     steps:
       - name: Check out tagged source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          ref: refs/tags/${{ env.RELEASE_REF }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -38,12 +42,16 @@ jobs:
           python-version: "3.11"
 
       - name: Confirm release tag and distribution manifests match
+        id: metadata
         run: |
+          [[ "$RELEASE_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           version="$(python - <<'PY'
           import json, re, sys, tomllib
           from pathlib import Path
           version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
           manifests = [json.loads(Path(p).read_text())["version"] for p in ("plugin.json", ".codex-plugin/plugin.json")]
+          optional = (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json")
+          manifests += [json.loads(Path(p).read_text())["version"] for p in optional if Path(p).is_file()]
           if any(item != version for item in manifests):
               raise SystemExit(f"Distribution manifest versions differ: pyproject={version}, plugins={manifests}")
           sys.path.insert(0, "src")
@@ -52,23 +60,22 @@ jobs:
               raise SystemExit(f"Runtime version {__version__} does not match package metadata {version}")
           changelog = Path("CHANGELOG.md").read_text()
           readme = Path("README.md").read_text()
-          if not re.search(rf"^# {re.escape(version)}(?:\s|—)", changelog, re.M):
+          if not re.search(rf"^#{{1,2}} {re.escape(version)}(?:\s|—)", changelog, re.M):
               raise SystemExit("CHANGELOG.md does not start with the package version")
           if version not in readme:
               raise SystemExit("README.md does not mention the package version")
           print(version)
           PY
           )"
-          release_ref="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
-          test "${release_ref}" = "v${version}"
+          test "${RELEASE_REF}" = "v${version}"
           echo "VERSION=${version}" >> "$GITHUB_ENV"
-          echo "RELEASE_REF=${release_ref}" >> "$GITHUB_ENV"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
 
       - name: Confirm README and feature-inventory counts match validator
         run: python tools/check_release_docs.py
 
       - name: Install package
-        run: python -m pip install -e ".[documents]"
+        run: python -m pip install -e ".[documents,ocr]"
 
       - name: Validate package and run tests
         env:
@@ -89,17 +96,48 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
 
+      - name: Upload verified release artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-package
+          path: |
+            dist/conveyancing-legal-skill-v${{ env.VERSION }}.zip
+            dist/conveyancing-legal-skill-v${{ env.VERSION }}.zip.sha256
+            dist/conveyancing-legal-skill-v${{ env.VERSION }}.spdx.json
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-package
+          path: dist
+
+      - name: Verify transferred archive
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="conveyancing-legal-skill-v${VERSION}.zip"
+          cd dist
+          mapfile -t manifest < "${archive}.sha256"
+          [[ "${#manifest[@]}" -eq 1 ]]
+          read -r digest filename <<<"${manifest[0]}"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ && "$filename" == "$archive" ]]
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum --check --strict
+
       - name: Attest build provenance
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
         with:
           subject-path: dist/conveyancing-legal-skill-v${{ env.VERSION }}.zip
-
-      - name: Upload SBOM artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: sbom-v${{ env.VERSION }}
-          path: dist/conveyancing-legal-skill-v${{ env.VERSION }}.spdx.json
-          if-no-files-found: error
 
       - name: Publish tagged release
         env:
@@ -109,30 +147,31 @@ jobs:
           checksum="${archive}.sha256"
           existing_dir="$(mktemp -d)"
           asset_names="$(gh release view "$RELEASE_REF" --json assets --jq '.assets[].name' 2>/dev/null || true)"
-          if grep -Fxq "$archive" <<<"$asset_names" && grep -Fxq "$checksum" <<<"$asset_names"; then
-            gh release download "$RELEASE_REF" --dir "$existing_dir" \
-              --pattern "$archive" --pattern "$checksum" --clobber
-            if cmp -s "dist/$archive" "$existing_dir/$archive" \
-              && (cd "$existing_dir" && sha256sum -c "$checksum"); then
-              echo "Existing assets match the rebuilt archive; skipping duplicate upload."
-            else
-              echo "Existing assets differ from the rebuilt archive; replacing them."
-              gh release upload "$RELEASE_REF" \
-                "dist/conveyancing-legal-skill-v${VERSION}.zip" \
-                "dist/conveyancing-legal-skill-v${VERSION}.zip.sha256" \
-                --clobber
+          sbom="conveyancing-legal-skill-v${VERSION}.spdx.json"
+          for immutable in "$archive" "$checksum"; do
+            if grep -Fxq "$immutable" <<<"$asset_names"; then
+              gh release download "$RELEASE_REF" --dir "$existing_dir" --pattern "$immutable"
+              if ! cmp -s "dist/$immutable" "$existing_dir/$immutable"; then
+                echo "Existing release asset differs; investigate the tag and asset before replacement." >&2
+                exit 1
+              fi
             fi
+          done
+          if ! gh release view "$RELEASE_REF" >/dev/null 2>&1; then
+            gh release create "$RELEASE_REF" --verify-tag \
+              --title "Conveyancing Legal Skill v${VERSION}" \
+              --notes "Versioned source package. See the repository licence and README; software checks do not establish legal approval." \
+              || gh release view "$RELEASE_REF" >/dev/null
+          fi
+          # Reopen an interrupted release without replacing already-published assets.
+          missing=()
+          for asset in "$checksum" "$archive" "$sbom"; do
+            if ! grep -Fxq "$asset" <<<"$asset_names"; then
+              missing+=("dist/$asset")
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            gh release upload "$RELEASE_REF" "${missing[@]}"
           else
-            if [[ "$GITHUB_EVENT_NAME" == "release" ]] || gh release view "$RELEASE_REF" >/dev/null 2>&1; then
-              gh release upload "$RELEASE_REF" \
-                "dist/conveyancing-legal-skill-v${VERSION}.zip" \
-                "dist/conveyancing-legal-skill-v${VERSION}.zip.sha256" \
-                --clobber
-            else
-              gh release create "$RELEASE_REF" \
-                "dist/conveyancing-legal-skill-v${VERSION}.zip" \
-                "dist/conveyancing-legal-skill-v${VERSION}.zip.sha256" \
-                --title "Conveyancing Legal Skill v${VERSION}" \
-                --notes "Versioned source package for the England and Wales Conveyancing Legal Skill. The ZIP includes the repository licence and all platform adapters. Prior written permission is required for any use; commercial use requires separate prior written permission. Installation and software validation are not legal verification or professional approval. See README.md and docs/USE_PERMISSION.md."
-            fi
+            echo "Release assets are already present."
           fi

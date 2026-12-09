@@ -5,6 +5,7 @@ A tamper-evident JSONL audit detects accidental edits, not privileged tampering.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -91,7 +92,9 @@ def validate_matter(m: dict) -> list[str]:
 
 def read_matter(path: str|Path) -> dict:
     file=Path(path)
-    m=json.loads(file.read_text(encoding='utf-8'))
+    with _matter_lock(file):
+        _recover_pending(file)
+        m=json.loads(file.read_text(encoding='utf-8'))
     issues=validate_matter(m)
     if issues: raise MatterError('; '.join(issues))
     return m
@@ -100,66 +103,161 @@ def audit_path(path: str|Path) -> Path:
     file=Path(path)
     return file.with_name(file.name + '.audit.jsonl')
 
-def append_audit(path: str|Path, action: str, old_hash: str|None, new_hash: str, detail: dict|None=None) -> dict:
-    af=audit_path(path)
-    prior=[]
-    if af.exists():
-        prior=[json.loads(s) for s in af.read_text(encoding='utf-8').splitlines() if s.strip()]
-        if not verify_audit(path, check_current=False)['valid']:
-            raise MatterError('Audit history invalid; refusing write')
-    prev=prior[-1]['event_hash'] if prior else 'GENESIS'
-    event={'seq':len(prior)+1,'at':timestamp(),'action':action,'prev_hash':prev,'old_matter_hash':old_hash,
-           'new_matter_hash':new_hash,'detail':detail or {}}
-    event['event_hash']=digest(event)
-    with af.open('a',encoding='utf-8') as f:
-        f.write(json.dumps(event,ensure_ascii=False,sort_keys=True)+'\n')
-        f.flush();os.fsync(f.fileno())
-    try: os.chmod(af, 0o600)
-    except OSError: pass
-    return event
+def _journal_path(file: Path) -> Path:
+    return file.with_name(file.name + '.pending.json')
 
-def verify_audit(path: str|Path, check_current: bool=True) -> dict:
-    af=audit_path(path)
-    if not af.exists(): return {'valid':False,'error':'Audit log missing','events':0}
-    prev='GENESIS'; prior=None; count=0
+@contextmanager
+def _matter_lock(file: Path):
+    # Keep the lock file in place; unlinking it would let later writers lock a
+    # different inode while existing writers still hold the original lock.
+    target=file.with_name(file.name + '.lock')
+    flags=os.O_RDWR | os.O_CREAT | getattr(os, 'O_NOFOLLOW', 0)
+    if target.is_symlink():
+        raise MatterError('Refusing to follow a matter lock symlink')
+    fd=os.open(target, flags, 0o600)
     try:
-        for s in af.read_text(encoding='utf-8').splitlines():
-            if not s.strip():continue
-            event=json.loads(s); count+=1
-            expected=event.get('event_hash'); stripped=dict(event); stripped.pop('event_hash',None)
-            if digest(stripped)!=expected or event.get('prev_hash')!=prev or event.get('seq')!=count:
-                return {'valid':False,'error':f'Hash-chain mismatch at event {count}','events':count}
-            if prior is not None and event.get('old_matter_hash')!=prior:
-                return {'valid':False,'error':f'Matter revision mismatch at event {count}','events':count}
-            prev=expected;prior=event.get('new_matter_hash')
-        if check_current:
-            m=json.loads(Path(path).read_text(encoding='utf-8'))
-            if digest(m)!=prior: return {'valid':False,'error':'On-disk matter differs from last audited revision','events':count}
-        return {'valid':count>0,'events':count,'last_matter_hash':prior,'warning':'Detects alteration, not authenticity or legal approval.'}
-    except (ValueError, KeyError, OSError) as e:
-        return {'valid':False,'error':str(e),'events':count}
+        if os.name == 'nt':
+            import msvcrt
+            # Windows permits locking a byte range beyond the end of the file.
+            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
 
-def write_matter(path: str|Path,m:dict, action:str='revision',detail:dict|None=None) -> dict:
-    issues=validate_matter(m)
-    if issues:raise MatterError('; '.join(issues))
-    file=Path(path)
-    file.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
-    old_hash=None
-    if file.exists():
-        old=json.loads(file.read_text(encoding='utf-8'))
-        old_hash=digest(old)
-        if not verify_audit(file).get('valid'):
-            raise MatterError('Matter audit failed: refusing overwrite')
-        # A previously reviewed record must be amended through a solicitor-controlled process.
-        if old.get('review',{}).get('decision') in ('approved','lawyer-approved'):
-            raise MatterError('Cannot automatically overwrite a lawyer-approved matter')
-    data=json.dumps(m,ensure_ascii=False,indent=2,sort_keys=True)+'\n'
-    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',prefix='.matter-',suffix='.json',dir=file.parent,delete=False) as f:
-        temp=Path(f.name); f.write(data); f.flush(); os.fsync(f.fileno())
+def _sync_directory(path: Path):
+    if os.name == 'nt':
+        # Python does not expose a portable Windows directory fsync.
+        return
+    fd=os.open(path, os.O_RDONLY | getattr(os, 'O_DIRECTORY', 0))
     try:
-        os.chmod(temp,0o600)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+def _atomic_text(file: Path, data: str) -> None:
+    fd,name=tempfile.mkstemp(prefix='.matter-', suffix='.tmp', dir=file.parent)
+    temp=Path(name)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='') as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
         os.replace(temp,file)
-        event=append_audit(file,action,old_hash,digest(m),detail)
-        return {'path':str(file),'matter_id':m['matter_id'],'audit_event':event['seq'],'integrity':verify_audit(file)['valid']}
+        _sync_directory(file.parent)
     finally:
         temp.unlink(missing_ok=True)
+
+def _matter_hash(file: Path) -> str|None:
+    return digest(json.loads(file.read_text(encoding='utf-8'))) if file.exists() else None
+
+def _audit_events(audit: Path) -> list[dict]:
+    if not audit.exists():
+        return []
+    events=[]
+    prev='GENESIS'
+    last_hash=None
+    for line in audit.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        event=json.loads(line)
+        _check_event(event, len(events)+1, prev, last_hash)
+        events.append(event)
+        prev=event['event_hash']
+        last_hash=event['new_matter_hash']
+    return events
+
+def _check_event(event, seq, prev, old_hash):
+    if not isinstance(event, dict):
+        raise MatterError('Invalid audit event')
+    stripped=dict(event)
+    expected=stripped.pop('event_hash', None)
+    if digest(stripped)!=expected or event.get('prev_hash')!=prev or event.get('seq')!=seq:
+        raise MatterError(f'Hash-chain mismatch at event {seq}')
+    if event.get('old_matter_hash')!=old_hash or not isinstance(event.get('new_matter_hash'),str):
+        raise MatterError(f'Matter revision mismatch at event {seq}')
+
+def _write_audit(path: Path, events: list[dict]) -> None:
+    _atomic_text(audit_path(path), ''.join(json.dumps(e,ensure_ascii=False,sort_keys=True)+'\n' for e in events))
+
+def _recover_pending(file: Path) -> None:
+    journal=_journal_path(file)
+    if not journal.exists():
+        return
+    event=json.loads(journal.read_text(encoding='utf-8'))
+    history=_audit_events(audit_path(file))
+    current=_matter_hash(file)
+    if history and history[-1]==event:
+        if current!=event['new_matter_hash']:
+            raise MatterError('Interrupted update does not match the audited record; retain all files for review')
+    else:
+        prior=history[-1] if history else None
+        _check_event(event, len(history)+1, prior['event_hash'] if prior else 'GENESIS',
+                     prior['new_matter_hash'] if prior else None)
+        if current==event['new_matter_hash']:
+            _write_audit(file, [*history,event])
+        elif current!=event['old_matter_hash']:
+            raise MatterError('Interrupted update does not match either audited revision; retain all files for review')
+    journal.unlink()
+    _sync_directory(file.parent)
+
+def verify_audit(path: str|Path, check_current: bool=True) -> dict:
+    file=Path(path)
+    count=0
+    if not file.parent.exists():
+        return {'valid':False,'error':'Audit log missing','events':0}
+    try:
+        with _matter_lock(file):
+            _recover_pending(file)
+            events=_audit_events(audit_path(file))
+            count=len(events)
+            last=events[-1]['new_matter_hash'] if events else None
+            if not events:
+                return {'valid':False,'error':'Audit log missing or empty','events':0}
+            if check_current and _matter_hash(file)!=last:
+                return {'valid':False,'error':'On-disk matter differs from last audited revision','events':count}
+        return {'valid':True,'events':count,'last_matter_hash':last,'warning':'Detects alteration, not authenticity or legal approval.'}
+    except (ValueError,KeyError,OSError) as e:
+        return {'valid':False,'error':str(e),'events':count}
+
+def write_matter(path: str|Path,m:dict, action:str='revision',detail:dict|None=None, *, expected_revision:str|None=None) -> dict:
+    issues=validate_matter(m)
+    if issues:
+        raise MatterError('; '.join(issues))
+    file=Path(path)
+    file.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+    with _matter_lock(file):
+        _recover_pending(file)
+        history=_audit_events(audit_path(file))
+        old=json.loads(file.read_text(encoding='utf-8')) if file.exists() else None
+        old_hash=digest(old) if old is not None else None
+        prior=history[-1] if history else None
+        if (prior['new_matter_hash'] if prior else None)!=old_hash:
+            raise MatterError('Matter audit failed: refusing overwrite')
+        if old_hash!=expected_revision:
+            raise MatterError('Matter changed or already exists; reload and review before retrying')
+        if old is not None and old.get('review',{}).get('decision') in ('approved','lawyer-approved'):
+            raise MatterError('Cannot automatically overwrite a lawyer-approved matter')
+        event={'seq':len(history)+1,'at':timestamp(),'action':action,
+               'prev_hash':prior['event_hash'] if prior else 'GENESIS','old_matter_hash':old_hash,
+               'new_matter_hash':digest(m),'detail':detail or {}}
+        event['event_hash']=digest(event)
+        # The journal only contains the audit event, not a second matter copy.
+        # Readers and writers recover an interrupted transaction under the lock.
+        journal=_journal_path(file)
+        _atomic_text(journal, json.dumps(event,ensure_ascii=False,sort_keys=True)+'\n')
+        _atomic_text(file,json.dumps(m,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+        _write_audit(file, [*history,event])
+        journal.unlink()
+        _sync_directory(file.parent)
+        return {'path':str(file),'matter_id':m['matter_id'],'audit_event':event['seq'],'integrity':True}

@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from datetime import date
 import json
 from pathlib import Path
 import re
-import shutil
-from tempfile import mkdtemp
+import string as characters
+
+from .enquiry_output import private_revision
 
 GROUPS = (
     "Contract and auction", "Title and plan", "Charges and restrictions",
@@ -26,7 +28,10 @@ def string(record, key, optional=False):
     value = record.get(key, "" if optional else None)
     if not isinstance(value, str) or (not optional and not value.strip()):
         raise ValueError(f"{key} must be {'a' if optional else 'a non-empty'} text field")
-    return value.strip()
+    value = value.strip()
+    if key in record:
+        record[key] = value
+    return value
 
 
 def records(record, key):
@@ -36,17 +41,21 @@ def records(record, key):
     return value
 
 
-def indexed(items):
+def indexed(items, pattern=r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}"):
     result = {}
     for item in items:
         identifier = string(item, "id")
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}", identifier) or identifier in result:
+        if not re.fullmatch(pattern, identifier) or identifier in result:
             raise ValueError("Invalid or duplicate record ID")
         result[identifier] = item
     return result
 
 
 def validate(data):
+    return _validate(deepcopy(data))
+
+
+def _validate(data):
     if not isinstance(data, dict) or data.get("schema_version") != 1:
         raise ValueError("Expected input schema_version 1")
     matter = data.get("matter")
@@ -68,28 +77,31 @@ def validate(data):
             raise ValueError(f"Invalid {field}")
     if matter["stage"] == "pre_bid" and matter["route"] != "auction":
         raise ValueError("Pre-bid stage requires an auction")
+    if matter["stage"] == "pre_exchange" and matter["route"] == "auction":
+        raise ValueError("Use pre_bid, exchanged or unconfirmed for an auction")
     for field in ("titles", "roles"):
         values = matter.get(field)
         if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
             raise ValueError(f"{field} must be a list of non-empty strings")
+        matter[field] = [value.strip() for value in values]
     if "buyer" not in matter["roles"]:
         raise ValueError("This module requires a buyer-side role")
 
     date.fromisoformat(string(matter, "draft_date"))
-    documents = indexed(records(data, "documents"))
+    documents = indexed(records(data, "documents"), r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
     for document in documents.values():
         string(document, "name")
         string(document, "version")
-        if document.get("visibility") not in ("seller_shared", "internal"):
+        if string(document, "visibility") not in ("seller_shared", "internal"):
             raise ValueError("Invalid source visibility")
-        if document.get("status") not in DOCUMENT_STATUS:
+        if string(document, "status") not in DOCUMENT_STATUS:
             raise ValueError("Invalid document review status")
     coverage = records(data, "coverage")
     topics = [string(item, "subject") for item in coverage]
     if len(topics) != len(GROUPS) or set(topics) != set(GROUPS):
         raise ValueError("Coverage must contain each subject once")
     for item in coverage:
-        if item.get("status") not in COVERAGE:
+        if string(item, "status") not in COVERAGE:
             raise ValueError("Invalid coverage status")
         string(item, "note")
 
@@ -98,15 +110,28 @@ def validate(data):
     for issue in issues.values():
         kind = string(issue, "kind")
         question = string(issue, "question", optional=True)
-        if kind not in KINDS or issue.get("subject") not in GROUPS:
+        if kind not in KINDS or string(issue, "subject") not in GROUPS:
             raise ValueError("Invalid issue classification or subject")
         for field in ("summary", "next_action", "owner", "deadline", "constraint_check"):
             string(issue, field, optional=field in {"owner", "deadline", "constraint_check"})
         if issue.get("deadline"):
             date.fromisoformat(issue["deadline"])
-        if issue.get("risk") not in ("R0", "R1", "R2", "R3", "R4"):
-            raise ValueError("Invalid risk level")
-        if issue.get("recipient") not in ("seller_solicitor", "internal"):
+        risk = string(issue, "risk", optional=True)
+        allowed_risks = {"R0", "R1", "R2", "R3", "R4"}
+        classifications = records(issue, "risk_classifications") if "risk_classifications" in issue else [
+            {"level": risk, "next_action": issue["next_action"]}
+        ]
+        levels = set()
+        for classification in classifications:
+            level = string(classification, "level")
+            if level not in allowed_risks or level in levels:
+                raise ValueError("Invalid or duplicate risk level")
+            levels.add(level)
+            string(classification, "next_action")
+        if not levels or (risk and risk not in levels):
+            raise ValueError("Provide risk classifications consistent with any legacy risk field")
+        issue["risk_classifications"] = classifications
+        if string(issue, "recipient") not in ("seller_solicitor", "internal"):
             raise ValueError("Invalid recipient")
         if kind == "missing_document":
             string(issue, "missing_document")
@@ -118,11 +143,11 @@ def validate(data):
                 raise ValueError("Unknown document ID in issue reference")
             string(source, "locator")
             string(source, "fact")
-            if source.get("weight") not in ("E0", "E1", "E2", "E3"):
+            if string(source, "weight") not in ("E0", "E1", "E2", "E3"):
                 raise ValueError("Invalid evidence weight")
             share_label = string(source, "external_locator", optional=True)
             if share_label:
-                if doc["visibility"] != "seller_shared" or doc["status"] not in ("reviewed", "partial"):
+                if doc["visibility"] != "seller_shared" or doc["status"] != "reviewed":
                     raise ValueError("External locator requires a reviewed, seller-shared source")
                 if source["weight"] == "E0":
                     raise ValueError("Unreadable or missing evidence cannot anchor an external locator")
@@ -229,52 +254,59 @@ def write_word(path, matter, external, numbers):
     doc.save(path)
 
 
-def write_schedule(path, matter, coverage, documents, issues, numbers):
+def _md(value):
+    # Numeric references are rendered as inert text rather than Markdown
+    # syntax or raw HTML. Normalise newlines so data cannot begin new blocks.
+    cleaned = " ".join(value.split())
+    return "".join(f"&#{ord(char)};" if char in characters.punctuation else char for char in cleaned)
+
+
+def write_schedule(file, matter, coverage, documents, issues, numbers):
     lines = ["# Internal evidence schedule", "", "**Private | Supervising solicitor review pending**", "",
-             matter["reference"], matter["property"], "",
+             _md(matter["reference"]), _md(matter["property"]), "",
              f'{matter["jurisdiction"]} | {matter["tenure"]} | {matter["use"]} | '
              f'{matter["route"]} | {matter["stage"]}',
-             f'Reviewer: {matter.get("reviewer") or "To be assigned"}', "",
+             f'Reviewer: {_md(matter.get("reviewer") or "To be assigned")}', "",
              "## Purchase-pack coverage", ""]
-    lines.extend(f'- **{r["subject"]}** ({r["status"]}) — {r["note"]}' for r in coverage)
+    lines.extend(f'- **{r["subject"]}** ({r["status"]}) — {_md(r["note"])}' for r in coverage)
     lines += ["", "## Document inventory", ""]
-    lines.extend(f'- {doc["id"]} · {doc["name"]} · {doc["version"]} · {doc["status"]} · '
+    lines.extend(f'- {_md(doc["id"])} · {_md(doc["name"])} · {_md(doc["version"])} · {doc["status"]} · '
                  f'{doc["visibility"]}' for doc in documents.values())
     lines += ["", "## Issue and evidence records"]
     for identifier, issue in issues.items():
         number = f"Enquiry {numbers[identifier]}" if identifier in numbers else "Internal record"
-        lines += ["", f"### {identifier} | {number}", "", issue["summary"], "",
-                  f'- Subject and classification: {issue["subject"]} / {issue["kind"]} / {issue["risk"]}',
-                  f'- Next action: {issue["next_action"]}',
-                  f'- Owner: {issue.get("owner") or "To be assigned"}',
-                  f'- Deadline: {issue.get("deadline") or "Unverified or unspecified"}']
+        lines += ["", f"### {_md(identifier)} | {number}", "", _md(issue["summary"]), "",
+                  f'- Subject and classification: {_md(issue["subject"])} / {_md(issue["kind"])}',
+                  f'- Next action: {_md(issue["next_action"])}',
+                  f'- Owner: {_md(issue.get("owner") or "To be assigned")}',
+                  f'- Deadline: {_md(issue.get("deadline") or "Unverified or unspecified")}']
+        for risk in issue["risk_classifications"]:
+            lines.append(f'- Risk {risk["level"]}: {_md(risk["next_action"])}')
         if issue.get("missing_document"):
-            lines.append(f'- Missing document: {issue["missing_document"]}')
+            lines.append(f'- Missing document: {_md(issue["missing_document"])}')
         if issue.get("constraint_check"):
-            lines.append(f'- Contract or stage check: {issue["constraint_check"]}')
+            lines.append(f'- Contract or stage check: {_md(issue["constraint_check"])}')
         for source in issue["sources"]:
             doc = documents[source["document_id"]]
-            lines.append(f'- {doc["id"]} · {doc["name"]} · {doc["version"]} · '
-                         f'{source["locator"]} · {source["weight"]} — {source["fact"]}')
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            lines.append(f'- {_md(doc["id"])} · {_md(doc["name"])} · {_md(doc["version"])} · '
+                         f'{_md(source["locator"])} · {source["weight"]} — {_md(source["fact"])}')
+    file.write(("\n".join(lines) + "\n").encode("utf-8"))
 
 
 def generate(data, output):
-    matter, documents, issues = validate(data)
+    data = deepcopy(data)
+    matter, documents, issues = _validate(data)
     external = sorted(
         (issue for issue in issues.values()
          if issue["recipient"] == "seller_solicitor" and issue["kind"] != "answered"),
         key=lambda issue: GROUPS.index(issue["subject"]),
     )
     numbers = {issue["id"]: i for i, issue in enumerate(external, 1)}
-    output = Path(output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    # Reserve a fresh revision directory so existing replies cannot be overwritten.
-    output.mkdir(mode=0o700)
-    try:
-        staged = Path(mkdtemp(dir=output))
-        write_word(staged / "Enquiries_Raised.docx", matter, external, numbers)
-        write_schedule(staged / "Internal_Evidence.md", matter, data["coverage"], documents, issues, numbers)
+    with private_revision(output) as open_file:
+        with open_file("Enquiries_Raised.docx") as file:
+            write_word(file, matter, external, numbers)
+        with open_file("Internal_Evidence.md") as file:
+            write_schedule(file, matter, data["coverage"], documents, issues, numbers)
         tracker = {
             "tracker_version": 1, "matter": matter, "review_status": "pending",
             "documents": list(documents.values()), "coverage": data["coverage"],
@@ -285,15 +317,8 @@ def generate(data, output):
                 for identifier, issue in issues.items()
             ],
         }
-        (staged / "Enquiry_Tracker.json").write_text(
-            json.dumps(tracker, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
-        )
-        for path in staged.iterdir():
-            path.rename(output / path.name)
-        staged.rmdir()
-    except Exception:
-        shutil.rmtree(output)
-        raise
+        with open_file("Enquiry_Tracker.json") as file:
+            file.write((json.dumps(tracker, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
 def main(argv=None):

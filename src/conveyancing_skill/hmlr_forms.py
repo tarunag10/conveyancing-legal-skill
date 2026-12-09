@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 import re
 
 from .engine import load
-from .hmlr_word import populate_word, tr1_word as tr1_word
+from .form_outputs import publish, safe_output
+from .hmlr_word import CHECK_TARGETS, TEXT_TARGETS, _INLINE_TARGETS, populate_word, tr1_word as tr1_word
 
 # These panels contain prescribed wording, operative dates, or human declarations.
 RESERVED = {
@@ -24,6 +25,7 @@ def prepare(record):
     evidence = record.get("evidence", {})
     rows = record.get("fields", {})
     fields = {}
+    mapped = TEXT_TARGETS[code] | _INLINE_TARGETS.get(code, {}) | CHECK_TARGETS.get(code, {})
     for key, entry in rows.items():
         if not re.fullmatch(r"[1-9][0-9]*\.[a-z][a-z0-9_]*", key):
             raise ValueError(f"Invalid field ID: {key}")
@@ -36,12 +38,15 @@ def prepare(record):
         refs = entry.get("evidence", [])
         if not isinstance(refs, list) or not all(isinstance(ref, str) for ref in refs):
             raise ValueError(f"{key}: expected a list of evidence IDs")
-        if panel in RESERVED[code]:
+        if panel in RESERVED[code] or (code == "CH1" and panel == 7 and key != "7.title_guarantee"):
             status = "reserved"
         elif not value or not value.strip():
             status = "blank"
+        elif key not in mapped:
+            status = "unsupported"
         elif refs and all(evidence.get(ref, {}).get("status") == "reviewed"
-                          and evidence[ref].get("document") and evidence[ref].get("locator")
+                          and all(isinstance(evidence[ref].get(key), str) and evidence[ref][key].strip()
+                                  for key in ("document", "locator"))
                           for ref in refs):
             status = "draft_value"
         else:
@@ -63,7 +68,7 @@ def prepare(record):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
-    parser.add_argument("output", type=Path, help="New review log path")
+    parser.add_argument("output", type=Path, help="New JSON log path, or new bundle directory with --official-word")
     templates = parser.add_mutually_exclusive_group()
     templates.add_argument("--official-word", type=Path, help="Optional hash-verified official Word original")
     templates.add_argument("--official-tr1", type=Path, help="Legacy spelling for a TR1 Word original")
@@ -71,33 +76,15 @@ def main():
     try:
         record = json.loads(args.input.read_text(encoding="utf-8"))
         result = prepare(record)
-        output = args.output.resolve()
-        if record.get("synthetic") is not True and any((path / ".git").exists() for path in output.parents):
-            raise ValueError("Use approved private matter storage outside the Git checkout")
-        review = output.with_name(f"{output.stem}-review.docx")
+        output = safe_output(args.output)
         document = None
         source = args.official_word or args.official_tr1
         if args.official_tr1 and result["form"] != "TR1":
             raise ValueError("--official-tr1 requires a TR1 evidence record")
         if source:
-            if output.exists() or review.exists():
-                raise ValueError("Choose a new log and Word review path")
             with TemporaryDirectory(prefix=".hmlr-form-", dir=output.parent) as scratch:
                 document = populate_word(source, result, Path(scratch))
-        with output.open("x", encoding="utf-8") as file:
-            try:
-                json.dump(result, file, indent=2, ensure_ascii=False)
-                file.write("\n")
-                if document is not None:
-                    with review.open("xb") as word:
-                        try:
-                            word.write(document)
-                        except OSError:
-                            review.unlink()
-                            raise
-            except (OSError, ValueError):
-                output.unlink()
-                raise
+        publish(output, result, document)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
         parser.exit(2, f"Form review log failed: {exc}\n")
 

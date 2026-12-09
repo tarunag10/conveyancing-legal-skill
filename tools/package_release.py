@@ -7,7 +7,9 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
+import stat
 import subprocess
 import tempfile
 import zipfile
@@ -43,6 +45,8 @@ def main() -> int:
         with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as package:
             for name in sorted(set(tracked)):
                 path = ROOT / name
+                if path.is_symlink() or path.resolve() != path:
+                    raise ValueError(f"Symlinked worktree path is not distributable: {name}")
                 if path.is_file():
                     package.write(path, f"{prefix}{name}")
         archive = buffer.getvalue()
@@ -61,6 +65,8 @@ def main() -> int:
         bad_member = package.testzip()
         if bad_member:
             raise RuntimeError(f"Corrupt ZIP member: {bad_member}")
+        if any(stat.S_ISLNK(info.external_attr >> 16) for info in package.infolist()):
+            raise ValueError("Symlinked release members are not supported")
         member_names = set(package.namelist())
         required = {
             f"{prefix}SKILL.md",
@@ -84,9 +90,11 @@ def main() -> int:
             raise RuntimeError(f"ZIP is missing required paths: {sorted(missing)}")
 
         package_version = tomllib.loads(read_member("pyproject.toml").decode("utf-8"))["project"]["version"]
+        compatible_manifests = ("plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json",
+                                ".cursor-plugin/plugin.json", "gemini-extension.json")
         plugin_versions = [
             json.loads(read_member(path).decode("utf-8"))["version"]
-            for path in ("plugin.json", ".codex-plugin/plugin.json")
+            for path in compatible_manifests if f"{prefix}{path}" in member_names
         ]
         if any(version != package_version for version in plugin_versions):
             raise RuntimeError(f"Manifest version mismatch: pyproject={package_version}, plugin manifests={plugin_versions}")
@@ -103,10 +111,33 @@ def main() -> int:
                 raise RuntimeError("ZIP extraction check failed")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(archive)
     digest = hashlib.sha256(archive).hexdigest()
     checksum_path = args.output.with_suffix(args.output.suffix + ".sha256")
-    checksum_path.write_text(f"{digest}  {args.output.name}\n", encoding="utf-8")
+    marker = f"{digest}  {args.output.name}\n".encode("utf-8")
+    if "\n" in args.output.name or "\r" in args.output.name:
+        raise ValueError("Archive names must be single-line")
+    if os.path.lexists(args.output):
+        if args.output.is_symlink() or not args.output.is_file() or args.output.read_bytes() != archive:
+            raise FileExistsError("Existing release archive differs; choose a new output path")
+    # Outputs are immutable. Visible archive always has a matching checksum;
+    # if interrupted after linking only the checksum, retry with the same ref.
+    with tempfile.TemporaryDirectory(prefix=".release-", dir=args.output.parent) as staged:
+        pending = Path(staged)
+        for path, data in ((pending / "archive", archive), (pending / "checksum", marker)):
+            with path.open("xb") as file:
+                file.write(data)
+                file.flush()
+                os.fsync(file.fileno())
+        try:
+            os.link(pending / "checksum", checksum_path)
+        except FileExistsError:
+            if checksum_path.is_symlink() or not checksum_path.is_file() or checksum_path.read_bytes() != marker:
+                raise FileExistsError("Existing release checksum differs; choose a new output path") from None
+        try:
+            os.link(pending / "archive", args.output)
+        except FileExistsError:
+            if args.output.is_symlink() or not args.output.is_file() or args.output.read_bytes() != archive:
+                raise FileExistsError("Existing release archive differs; choose a new output path") from None
     print(f"Verified {args.output} ({len(archive)} bytes)")
     print(f"SHA-256: {digest}")
     print(f"Source commit: {commit_label}")

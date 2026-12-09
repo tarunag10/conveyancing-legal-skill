@@ -31,6 +31,21 @@ class PackageReleaseTests(unittest.TestCase):
             self.assertIn(prefix + "tools/check_release_docs.py", names)
             self.assertIn(prefix + ".github/workflows/release.yml", names)
 
+    def test_existing_archive_and_checksum_are_not_replaced(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "existing.zip"
+            checksum = output.with_suffix(".zip.sha256")
+            output.write_bytes(b"older archive")
+            checksum.write_bytes(b"older checksum")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--version", __version__, "--output", str(output)],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("Existing release archive differs", result.stderr)
+            self.assertEqual(b"older archive", output.read_bytes())
+            self.assertEqual(b"older checksum", checksum.read_bytes())
+
     def test_requested_version_must_match_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "mismatch.zip"
