@@ -4,6 +4,8 @@
 
 For any electronic execution method, first use `knowledge/practice/ELECTRONIC_SIGNING.md`. Do not conflate a deed executed through Mercury/CCES under PG82 with a non-deed Notice 2 QES dispositionary document under LRA 2002 s91 or with the separate Notice 1 digital mortgage service. Keep HMLR eligibility, lender requirements and internal approval as separate evidenced gates.
 
+For title numbering, especially on a lease closure or AP1 based on a historic deed, apply the filed-deed reconciliation in `knowledge/practice/TITLE_REGISTERED.md`. A filed-copy cover title may identify only the registry file. Validate the draft title against the official register, plan and operative instrument for the estate actually affected; leave any unsupported title field blank and flag a wrong-title draft for correction before filing.
+
 ## Form control
 
 Current official HMLR index is `https://www.gov.uk/government/collections/hm-land-registry-forms`. All form names and listed update dates in `knowledge/forms/catalogue.json` were checked against publisher index on 27 October 2026; that is NOT independent binary form revision verification. Retrieve the latest original Word/PDF and matching instructions when actually preparing a form. Check Land Registration Rules 2003 and HMLR PG8 (updated 14 September 2026) for prescribed execution.

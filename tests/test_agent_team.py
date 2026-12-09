@@ -265,6 +265,26 @@ class AgentTeamTests(unittest.TestCase):
                 score = grade(case_id, fixture_bundle(case_id), AS_OF)
                 self.assertEqual(score["status"], "PASS", score["assertions"])
 
+    def test_filed_deed_mapping_rejects_false_title_conflict(self):
+        case_id = "27-filed-deed-title-map"
+        bundle = fixture_bundle(case_id)
+        title = next(row for row in bundle["results"] if row["agent_id"] == "title-investigation")
+        extent = next(check for check in title["checks"] if check["id"] == "title_extent")
+        extent["status"] = "fail"
+        req = case_request(case_id, AS_OF)
+        bundle["summary"] = summarise(req, bundle["results"])
+        self.assertEqual(grade(case_id, bundle, AS_OF)["status"], "FAIL")
+
+    def test_wrong_lease_closure_rejects_passing_title_check(self):
+        case_id = "28-wrong-lease-closure-title"
+        bundle = fixture_bundle(case_id)
+        forms = next(row for row in bundle["results"] if row["agent_id"] == "forms-registration")
+        titles = next(check for check in forms["checks"] if check["id"] == "application_titles")
+        titles["status"] = "pass"
+        req = case_request(case_id, AS_OF)
+        bundle["summary"] = summarise(req, bundle["results"])
+        self.assertEqual(grade(case_id, bundle, AS_OF)["status"], "FAIL")
+
     def test_grader_detects_missing_expected_finding(self):
         case_id = "01-historic-charge"
         bundle = fixture_bundle(case_id)
