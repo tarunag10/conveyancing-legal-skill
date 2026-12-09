@@ -1,3 +1,9 @@
+## 0.6.7 — 9 December 2026
+
+- Reconciles the CPSE selection, evidence and drafting workflow and purchaser enquiry review from the private plugin with the current public source.
+- Retains AP1, HMLR Word drafts, the evidence-linked enquiry generator, the specialist agent team and the filed-deed title safeguards.
+- Private lender materials are not part of the public source. No GitHub release is implied.
+
 # 0.6.4 — 5 December 2026 (seller freehold workflow)
 
 - Add the evidence-linked registered freehold seller workflow, practical form guidance, pack and completion worksheets, and synthetic test scenarios.
