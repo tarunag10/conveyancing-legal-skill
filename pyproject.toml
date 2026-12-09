@@ -42,6 +42,7 @@ conveyancing-pack-ingest = "conveyancing_skill.pack_ingest:main"
 conveyancing-pack-audit = "conveyancing_skill.pack_assurance:main"
 conveyancing-building-safety = "conveyancing_skill.building_safety:main"
 conveyancing-agent-team = "conveyancing_skill.agent_team:main"
+conveyancing-agent-benchmark = "conveyancing_skill.agent_benchmark:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

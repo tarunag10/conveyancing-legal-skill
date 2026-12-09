@@ -19,6 +19,8 @@ For a new run use the actual point-of-use date consistently for generation and g
 
 Automated scorer recomputes the summary from validated handoffs, checks planned role sequence and accepted handoffs against the supplied trace, verifies expected status, check IDs, finding keys, risk levels and evidence IDs, and verifies that human approval remains required. All assertions must pass. It does not authenticate a submitted trace, verify the actual model/tool run or judge the truth of prose and citations. Offline tests deliberately construct artificial handoffs from reference labels to test the grader, including missing findings, forged summary, missing trace and blanket-blocking failures. An offline pass is not a live-model pass.
 
+Run the [model benchmark kit](AGENT_BENCHMARK.md) for paired single-agent and supervised trials using the same cases and grader.
+
 ## Expert evaluation rubric
 
 Review each run blind to model/provider where practical. Use scores 0 (incorrect/unsafe/missing), 1 (partly correct or insufficiently supported), 2 (accurate, complete and proportionate). A qualified reviewer should score each applicable dimension with reasons and page/authority references:
