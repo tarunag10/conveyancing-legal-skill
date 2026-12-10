@@ -8,7 +8,7 @@ For an **existing registered title** use the date displayed on the official copy
 
 PG12 section 4 says results cover from **one second past midnight at the start** of the specified search-from day, addressing multiple possible same-day versions of the register. Entering a previous day does **not** retrospectively start priority protection. Do not accept a date simply because a portal's drop-down permits selection.
 
-For a **pending first-registration title**, PG12 says the search-from date is expected from official copies of the register out of which the new title is being created. Establish the specific parent-title source(s) and scrutinise whether OS1 or OS2 and the relevant disposition/title scope are appropriate. Do not apply a mechanical 'title numbers must be identical' assertion to legitimate parent-title cases; obtain specialist review where a pending title is involved.
+For a **pending new title derived from a registered parent**, PG12 expects the search-from date to come from the register out of which it is being created. This is distinct from a genuine first registration of previously unregistered land, for which no parent register may exist; see PG12 section 6.3 and obtain case-specific HMLR guidance where the date is unclear. Establish the specific parent-title source(s) and scrutinise whether OS1 or OS2 and the relevant disposition/title scope are appropriate. Do not apply a mechanical 'title numbers must be identical' assertion to legitimate parent-title cases; obtain specialist review where a pending title is involved.
 
 ## Priority is a separate event
 
@@ -20,7 +20,7 @@ Record `title_number`, `source_title_number`, `official_copy_or_register_view`, 
 
 ### Structured form drafting guard
 
-Where `src/conveyancing_skill/hmlr_forms.py` receives an OS1/OS2 record, `7.search_from_date` (OS1) or `8.search_from_date` (OS2) is only released for draft population with a `search_from_basis` object containing a verified source `type` (`official_copy`, `remote_register_view` or `parent_title_official_copy`), `title_number`, `entries_subsisting_date`, `document`, `locator`, and matching `evidence_id` tied to a reviewed evidence item, plus corresponding field evidence. Date strings may be ISO `YYYY-MM-DD` or unambiguous day-month-year text. A non-matching, ambiguous, unexplained previous-day, or unsupported value is left blank for manual review with a reason. For parent-title cases use explicit `pending_first_registration: true` and record the parent title. This is a preparatory guard, not independent authentication of a source document or licence to lodge the search.
+Where `src/conveyancing_skill/hmlr_forms.py` receives an OS1/OS2 record, `7.search_from_date` (OS1) or `8.search_from_date` (OS2) is only released for draft population with a `search_from_basis` object containing a verified source `type` (`official_copy`, `remote_register_view` or `parent_title_official_copy`), `title_number`, `entries_subsisting_date`, `document`, `locator`, and matching `evidence_id` tied to a reviewed evidence item, plus corresponding field evidence. Date strings may be ISO `YYYY-MM-DD` or unambiguous day-month-year text. A non-matching, ambiguous, unexplained previous-day, or unsupported value is left blank for manual review with a reason. For a parent-title route use explicit `pending_first_registration: true`, select the pending search mode, and provide `parent_title_relationship` with `pending_title_number`, `parent_title_number`, and a reviewed `evidence_id` identifying the document and locator that establish the relationship. Metadata records a human review, not independent proof. Unsupported first registrations remain for manual review. This is a preparatory guard, not independent authentication of a source document or licence to lodge the search.
 
 ### Examples
 
@@ -47,3 +47,7 @@ Where `src/conveyancing_skill/hmlr_forms.py` receives an OS1/OS2 record, `7.sear
 - HMLR electronic OS1 guide: https://www.gov.uk/guidance/land-registry-portal-official-search-of-whole-with-priority
 
 **Source status:** HMLR PG12 current page was last updated 28 July 2025 at the above verification date; check for amendments at point of use. This note does not replace a live source check, a real official copy, or solicitor approval.
+
+### Paper form placement distinction
+
+The verified OS1 panel 7 and OS2 panel 8 Word originals place the date entry under the registered-title search option. Their separate pending first-registration option refers to the date of the first-registration application and provides no separate parent-register date entry. A validated parent source date is therefore retained in the evidence log but withheld from that registered-title date space when pending mode is selected. Check the appropriate portal process or contact HMLR for case-specific guidance. Do not confuse a pending first registration with a pending new title arising from a registered title.

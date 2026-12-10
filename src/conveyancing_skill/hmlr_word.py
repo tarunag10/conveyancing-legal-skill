@@ -230,7 +230,8 @@ def populate_word(source, result, folder):
             continue
         if field in dependencies:
             related, required = dependencies[field]
-            if fields.get(related, {}).get("value") != required:
+            allowed = required if isinstance(required, tuple) else (required,)
+            if fields.get(related, {}).get("status") != "draft_value" or fields[related].get("value") not in allowed:
                 manual.append(field)
                 continue
         value = entry["value"]

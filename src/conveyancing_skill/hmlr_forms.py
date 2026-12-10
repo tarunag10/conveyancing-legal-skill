@@ -26,6 +26,10 @@ def prepare(record):
     evidence = record.get("evidence", {})
     rows = record.get("fields", {})
     fields = {}
+    if code in {"OS1", "OS2"}:
+        rows = dict(rows)
+        date_key = "7.search_from_date" if code == "OS1" else "8.search_from_date"
+        rows.setdefault(date_key, {"value": None, "evidence": []})
     mapped = TEXT_TARGETS[code] | _INLINE_TARGETS.get(code, {}) | CHECK_TARGETS.get(code, {})
     for key, entry in rows.items():
         if not re.fullmatch(r"[1-9][0-9]*\.[a-z][a-z0-9_]*", key):
@@ -56,7 +60,7 @@ def prepare(record):
         # OS1 panel 7 / OS2 panel 8 must be exactly the documented subsisting-entries date,
         # not a day before or a date inferred from title edition/download.
         # Missing or inconsistent evidence stays blank for human review.
-        if code in {"OS1", "OS2"} and key == ("7.search_from_date" if code == "OS1" else "8.search_from_date") and value and value.strip():
+        if code in {"OS1", "OS2"} and key == ("7.search_from_date" if code == "OS1" else "8.search_from_date"):
             issue = search_from_date_issue(record, entry)
             if issue:
                 status = "manual_review"
@@ -68,12 +72,17 @@ def prepare(record):
         if not any(key.startswith(f"{panel}.") for key in fields):
             fields[f"{panel}.review"] = {"status": "reserved" if panel in RESERVED[code] else "blank",
                                          "value": None, "evidence": []}
-    return {
+    report = {
         "form": code, "reference_revision": source["revision"],
         "status": "DRAFT — SUPERVISING SOLICITOR APPROVAL REQUIRED",
         "fields": dict(sorted(fields.items(), key=lambda item: int(item[0].split(".")[0]))),
         "evidence": evidence,
     }
+    if code in {"OS1", "OS2"}:
+        for key in ("search_from_basis", "pending_first_registration", "parent_title_relationship"):
+            if key in record:
+                report[key] = record[key]
+    return report
 
 
 def main():

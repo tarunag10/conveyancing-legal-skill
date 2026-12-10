@@ -19,7 +19,12 @@ class FormEvidenceTests(unittest.TestCase):
         self.assertEqual(set(manifest), set(RESERVED))
         for code, form in manifest.items():
             keys = prepare({"form": code})["fields"]
-            self.assertEqual(set(keys), {f"{panel}.review" for panel in range(1, form["panels"] + 1)})
+            expected = {f"{panel}.review" for panel in range(1, form["panels"] + 1)}
+            if code in {"OS1", "OS2"}:
+                panel = 7 if code == "OS1" else 8
+                expected.remove(f"{panel}.review")
+                expected.add(f"{panel}.search_from_date")
+            self.assertEqual(set(keys), expected)
             for kind in ("word", "pdf"):
                 self.assertRegex(form[kind]["sha256"], r"^[a-f0-9]{64}$")
                 self.assertTrue(form[kind]["url"].startswith("https://assets.publishing.service.gov.uk/"))

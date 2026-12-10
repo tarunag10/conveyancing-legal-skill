@@ -322,12 +322,17 @@ def summarise(request, results, *, _scoped=None):
     }
 
 
-def instructions_for(role, definitions):
+def instruction_paths(role, definitions):
     definition = definitions[role]
     paths = ["SKILL.md", "core/OPERATING_STANDARD.md", "core/EVIDENCE_AND_RISK.md",
              "core/SOURCE_POLICY.md", PREFIX + "PROTOCOL.md", PREFIX + "ISSUE_KEYS.md", definition["prompt"]]
     paths.extend(ref for ref in definition["references"] if ref not in paths)
-    return "\n\n".join(f"Reference: {path}\n{reference_text(path)}" for path in paths)
+    return paths
+
+
+def instructions_for(role, definitions):
+    return "\n\n".join(f"Reference: {path}\n{reference_text(path)}"
+                        for path in instruction_paths(role, definitions))
 
 
 def private_plan(request, roles, scopes):
