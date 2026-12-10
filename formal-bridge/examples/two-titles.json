@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "required_titles": [
+    "SYNTH-A",
+    "SYNTH-B"
+  ],
+  "title_evidence": {
+    "SYNTH-A": "confirmed",
+    "SYNTH-B": "missing"
+  },
+  "priority": "confirmed",
+  "insurance": "confirmed",
+  "redemption": "confirmed",
+  "lender_conditions": "confirmed"
+}

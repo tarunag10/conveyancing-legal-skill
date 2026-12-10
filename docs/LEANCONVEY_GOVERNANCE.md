@@ -1,0 +1,17 @@
+# LeanConvey governance and assurance
+The legal knowledge base is canonical. Source record changes are review triggers, not interpretations. The formal layer must not modify existing knowledge automatically. Required candidate metadata for production: rule ID, source URL/pinpoint, jurisdiction, binding/guidance/lender authority type, effective interval and transitional rules, source hash, formal theorem/predicate and scope, assumptions, exceptions, evidence requirements, reviewer identities/dates and disposition. Missing fields preclude a legal-review claim.
+
+Lifecycle: not formalised → candidate → compiled → technical review → legal review → accepted within scope; changes mark stale, source removal marks removed, discretionary issues require human determination. Current mapping uses only candidate and drift statuses, and has zero approved legal interpretations. Proof checking establishes a theorem relative to definitions and assumptions, not that the definitions are correct law.
+
+Trust policy: forbid unfinished proofs and unapproved axioms, audit theorem dependencies, pin toolchain and dependencies, avoid native proof shortcuts, review theorem strength and vacuity. Treat generated code as untrusted; separate generation from execution; use isolated read-only workflows and no production keys. Audit standard foundational axioms separately. No legal conclusion inferred from a build.
+
+Confidentiality: synthetic cases only in public repo and CI. Keep privileged client matter data, IDs, lender offers and source extracts with restricted rights out of Git and logs. Future service requires approved firm security, data protection assessment, minimal retention, authentication and traceability.
+
+Licensing: existing root LICENSE continues for original work. Lean 4 is Apache-2.0; no third-party source is copied in this foundation. Before vendoring other projects, check exact repository licence, notices, patent terms, dependencies and compatibility. Do not imply proprietary portions of an open-core project are available. Keep third-party notices separately. See root LICENSE and docs/USE_PERMISSION.md.
+
+## Foundation audit implementation
+The broad external namespace audit on Lean 4.19.0 reports compiler-generated executable internals (including lcProof/lcUnreachable and representation helpers), despite a successful Lake build. Rather than allow these as theorem axioms, CI explicitly prints kernel dependencies for all named theorem declarations and checks them against only propext, Classical.choice and Quot.sound. The source scanner also rejects explicit unfinished proofs, custom axiom declarations and native proof shortcuts. This is a targeted foundation check, not a general-purpose audit of arbitrary future generated Lean code; extend it when new theorem declaration forms or modules are added.
+
+The bridge selects only its fixed locally built executable; no request or command-line argument may select a binary. Source-index changes and missing linked authority records invalidate the corresponding candidate. Wider knowledge edits are reported as changed paths for review, not automatically interpreted.
+
+Persisted technical baseline hashes and IDs require deliberate review before refresh; they do not confer legal approval. JSON record digests are type-sensitive. Supplement registries participate in duplicate-ID and linked-authority checks. Generic structural schema validation is supplemented by the bridge's exact cross-field validation or a specialised title schema.

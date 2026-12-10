@@ -1,0 +1,58 @@
+name: LeanConvey experimental verification
+on:
+  push:
+    paths:
+      - 'formal/**'
+      - 'formal-bridge/**'
+      - 'knowledge/**'
+      - 'core/**'
+      - 'SKILL.md'
+      - '.github/workflows/lean-verification.yml'
+  pull_request:
+    paths:
+      - 'formal/**'
+      - 'formal-bridge/**'
+      - 'knowledge/**'
+      - 'core/**'
+      - 'SKILL.md'
+      - '.github/workflows/lean-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof-and-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Reject explicit unfinished proofs and custom axioms
+        run: |
+          if grep -REn '\b(sorry|admit|axiom|native_decide)\b' formal --include='*.lean'; then
+            exit 1
+          fi
+      - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865
+        with:
+          lake-package-directory: formal
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          axiom-audit: 'false'
+      - name: Audit kernel dependencies of every named theorem
+        run: |
+          (cd formal && lake env lean Audit.lean) > "$RUNNER_TEMP/leanconvey-axioms.txt"
+          cat "$RUNNER_TEMP/leanconvey-axioms.txt"
+          python formal-bridge/check_axioms.py "$RUNNER_TEMP/leanconvey-axioms.txt"
+      - name: Build output and paired tests
+        run: |
+          test -x formal/.lake/build/bin/leanconvey
+          LEANCONVEY_REQUIRE_REAL_BINARY=1 python -m unittest discover -s formal-bridge/tests -v
+          python formal-bridge/leanconvey_bridge.py verify formal-bridge/examples/two-titles.json
+      - name: Candidate coverage and drift report
+        run: |
+          python formal-bridge/leanconvey_bridge.py inventory --output "$RUNNER_TEMP/leanconvey-inventory.json"
+          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-inventory.json")); print(r["counts"])'
+          # Stale candidates are review findings, not blockers for existing plugin changes.
+          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-inventory.json")); print("Review required for new/stale/removed candidates or knowledge drift" if r["changed_paths_since_baseline"] or any(r["counts"].get(k,0) for k in ("new_unformalised","stale_candidate","removed_source_rule")) else "No drift from technical baseline")'
