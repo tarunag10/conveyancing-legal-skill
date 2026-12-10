@@ -1,0 +1,10 @@
+# LeanConvey governance and assurance
+The legal knowledge base is canonical. Source record changes are review triggers, not interpretations. The formal layer must not modify existing knowledge automatically. Required candidate metadata for production: rule ID, source URL/pinpoint, jurisdiction, binding/guidance/lender authority type, effective interval and transitional rules, source hash, formal theorem/predicate and scope, assumptions, exceptions, evidence requirements, reviewer identities/dates and disposition. Missing fields preclude a legal-review claim.
+
+Lifecycle: not formalised → candidate → compiled → technical review → legal review → accepted within scope; changes mark stale, source removal marks removed, discretionary issues require human determination. Current mapping uses only candidate and drift statuses, and has zero approved legal interpretations. Proof checking establishes a theorem relative to definitions and assumptions, not that the definitions are correct law.
+
+Trust policy: forbid unfinished proofs and unapproved axioms, audit theorem dependencies, pin toolchain and dependencies, avoid native proof shortcuts, review theorem strength and vacuity. Treat generated code as untrusted; separate generation from execution; use isolated read-only workflows and no production keys. Audit standard foundational axioms separately. No legal conclusion inferred from a build.
+
+Confidentiality: synthetic cases only in public repo and CI. Keep privileged client matter data, IDs, lender offers and source extracts with restricted rights out of Git and logs. Future service requires approved firm security, data protection assessment, minimal retention, authentication and traceability.
+
+Licensing: existing root LICENSE continues for original work. Lean 4 is Apache-2.0; no third-party source is copied in this foundation. Before vendoring other projects, check exact repository licence, notices, patent terms, dependencies and compatibility. Do not imply proprietary portions of an open-core project are available. Keep third-party notices separately. See root LICENSE and docs/USE_PERMISSION.md.

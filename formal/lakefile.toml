@@ -1,0 +1,8 @@
+name = "leanconvey"
+version = "0.1.0"
+defaultTargets = ["LeanConvey", "leanconvey"]
+[[lean_lib]]
+name = "LeanConvey"
+[[lean_exe]]
+name = "leanconvey"
+root = "Main"

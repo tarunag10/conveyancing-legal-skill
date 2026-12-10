@@ -1,0 +1,32 @@
+name: LeanConvey legal knowledge change queue
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'knowledge/**'
+      - 'core/**'
+      - 'SKILL.md'
+      - 'formal-bridge/**'
+  pull_request:
+    paths:
+      - 'knowledge/**'
+      - 'core/**'
+      - 'SKILL.md'
+      - 'formal-bridge/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Review queue
+        run: |
+          python formal-bridge/leanconvey_bridge.py inventory --output "$RUNNER_TEMP/leanconvey-queue.json"
+          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-queue.json")); print(json.dumps({"counts":r["counts"],"entries":r["entries"]},indent=2))'
+          echo "Candidate report only; no automated changes or approvals." >> "$GITHUB_STEP_SUMMARY"
