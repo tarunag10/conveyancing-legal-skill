@@ -39,7 +39,12 @@ jobs:
           build: 'true'
           test: 'false'
           lint: 'false'
-          axiom-audit: 'true'
+          axiom-audit: 'false'
+      - name: Audit kernel dependencies of every named theorem
+        run: |
+          (cd formal && lake env lean Audit.lean) > "$RUNNER_TEMP/leanconvey-axioms.txt"
+          cat "$RUNNER_TEMP/leanconvey-axioms.txt"
+          python formal-bridge/check_axioms.py "$RUNNER_TEMP/leanconvey-axioms.txt"
       - name: Build output and paired tests
         run: |
           test -x formal/.lake/build/bin/leanconvey
