@@ -6,6 +6,11 @@
       "status": "reviewed",
       "document": "Synthetic OS1 worked-case evidence",
       "locator": "Purchase of the whole of a registered title, agreed particulars table"
+    },
+    "REGISTER": {
+      "status": "reviewed",
+      "document": "Synthetic official register",
+      "locator": "Entries subsisting header"
     }
   },
   "fields": {
@@ -60,7 +65,7 @@
     "7.search_from_date": {
       "value": "1 December 2026",
       "evidence": [
-        "E1"
+        "REGISTER"
       ]
     },
     "8.applicant": {
@@ -87,5 +92,13 @@
         "MISSING"
       ]
     }
+  },
+  "search_from_basis": {
+    "type": "official_copy",
+    "title_number": "ZZ900001",
+    "entries_subsisting_date": "2026-12-01",
+    "document": "Synthetic official register",
+    "locator": "Entries subsisting header",
+    "evidence_id": "REGISTER"
   }
 }

@@ -2,8 +2,13 @@
 
 These are navigation prompts, not approved panel-by-panel instructions or a binary form library. Check current form, guidance, execution, evidence, fees and submission route for the actual matter. Record publisher page and revision, actual filename/hash only after inspection, check date and reviewer using `templates/SOURCE_REVIEW_RECORD.md`. The following links were checked on 2 November 2026; form binaries and individual panels were not independently validated.
 
+**OS1/OS2 search-from date mandatory check (verified 9 December 2026):** Read `knowledge/practice/OS1_OS2_SEARCH_FROM_DATE.md` and the specific official register's **entries-subsisting** date or qualifying register view (Land Registration Rules 2003 rule 131; HMLR PG12 sections 3.4 and 4). Do **not** subtract a day, use the title edition date, or substitute the completion date. HMLR searches from the beginning of the stated day. For pending new titles derived from registered parent titles check the parent-title route. A first registration of unregistered land may have no parent register; obtain case-specific guidance. The priority interval separately begins on the day-list entry (rule 148) and ends under PG12 section 5.2; confirm the actual certificate. Withhold unsupported form dates pending human review.
+
 | Form | Potential use and review focus | Official starting point |
 |---|---|---|
+| OS1 | Priority search against whole title or pending first registration; source register date, applicant, protectable disposition, certificate and expiry | https://www.gov.uk/government/publications/official-search-with-priority-whole-title-os1 |
+| OS2 | Priority search against part; same date checks, with precise affected extent and acceptable plan | https://www.gov.uk/government/publications/official-search-with-priority-part-of-the-title-os2 |
+| OS3 | Official search without priority; never treat as protective | https://www.gov.uk/government/publications/official-search-without-priority-os3 |
 | AP1 | Change a registered title; reconcile applications, parties, documents, restrictions, identity and fee | https://www.gov.uk/government/publications/change-the-register-ap1 |
 | TR1 | Transfer whole of registered title; check parties, extent, consideration, trusts and execution. Panel 6: per transferee, up to three addresses, at least one postal; care-of postal accepted; others may be postal, UK DX or email. | https://www.gov.uk/government/publications/registered-titles-whole-transfer-tr1 |
 | TP1 | Transfer part; inspect plan, rights and retained land, and consider lender release | https://www.gov.uk/government/publications/registered-titles-part-transfer-tp1 |

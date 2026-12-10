@@ -1,3 +1,7 @@
+## 0.6.10 — 9 December 2026
+
+- Validate OS1 panel 7 and OS2 panel 8 against evidenced register subsisting dates; add synthetic regressions.
+
 ## 0.6.9 — 9 December 2026
 
 - Addresses outstanding code review findings across evidence handling, document preparation, specialist handoffs, execution, workbench updates and packaging.

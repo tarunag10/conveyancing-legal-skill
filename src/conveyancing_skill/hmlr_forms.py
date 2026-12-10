@@ -8,6 +8,7 @@ import re
 from .engine import load
 from .form_outputs import publish, safe_output
 from .hmlr_word import CHECK_TARGETS, TEXT_TARGETS, _INLINE_TARGETS, populate_word, tr1_word as tr1_word
+from .priority_search_dates import search_from_date_issue
 
 # These panels contain prescribed wording, operative dates, or human declarations.
 RESERVED = {
@@ -25,6 +26,10 @@ def prepare(record):
     evidence = record.get("evidence", {})
     rows = record.get("fields", {})
     fields = {}
+    if code in {"OS1", "OS2"}:
+        rows = dict(rows)
+        date_key = "7.search_from_date" if code == "OS1" else "8.search_from_date"
+        rows.setdefault(date_key, {"value": None, "evidence": []})
     mapped = TEXT_TARGETS[code] | _INLINE_TARGETS.get(code, {}) | CHECK_TARGETS.get(code, {})
     for key, entry in rows.items():
         if not re.fullmatch(r"[1-9][0-9]*\.[a-z][a-z0-9_]*", key):
@@ -38,6 +43,7 @@ def prepare(record):
         refs = entry.get("evidence", [])
         if not isinstance(refs, list) or not all(isinstance(ref, str) for ref in refs):
             raise ValueError(f"{key}: expected a list of evidence IDs")
+        issue = None
         if panel in RESERVED[code] or (code == "CH1" and panel == 7 and key != "7.title_guarantee"):
             status = "reserved"
         elif not value or not value.strip():
@@ -51,18 +57,32 @@ def prepare(record):
             status = "draft_value"
         else:
             status = "unsupported"
+        # OS1 panel 7 / OS2 panel 8 must be exactly the documented subsisting-entries date,
+        # not a day before or a date inferred from title edition/download.
+        # Missing or inconsistent evidence stays blank for human review.
+        if code in {"OS1", "OS2"} and key == ("7.search_from_date" if code == "OS1" else "8.search_from_date"):
+            issue = search_from_date_issue(record, entry)
+            if issue:
+                status = "manual_review"
         fields[key] = {"status": status, "value": value if status == "draft_value" else None,
                        "evidence": refs}
+        if issue:
+            fields[key]["issue"] = issue
     for panel in range(1, source["panels"] + 1):
         if not any(key.startswith(f"{panel}.") for key in fields):
             fields[f"{panel}.review"] = {"status": "reserved" if panel in RESERVED[code] else "blank",
                                          "value": None, "evidence": []}
-    return {
+    report = {
         "form": code, "reference_revision": source["revision"],
         "status": "DRAFT — SUPERVISING SOLICITOR APPROVAL REQUIRED",
         "fields": dict(sorted(fields.items(), key=lambda item: int(item[0].split(".")[0]))),
         "evidence": evidence,
     }
+    if code in {"OS1", "OS2"}:
+        for key in ("search_from_basis", "pending_first_registration", "parent_title_relationship"):
+            if key in record:
+                report[key] = record[key]
+    return report
 
 
 def main():
