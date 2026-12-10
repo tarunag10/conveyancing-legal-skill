@@ -27,7 +27,7 @@ def main (args : List String) : IO UInt32 := do
   | ["check-stdin"] =>
     let stream ← IO.getStdin
     let line ← stream.getLine
-    runCheck (line.trimAscii.toString.splitOn " ")
+    runCheck (line.trim.splitOn " ")
   | "check" :: values => runCheck values
   | _ =>
     IO.eprintln "Usage: leanconvey check PRIORITY INSURANCE REDEMPTION LENDER TITLE..."

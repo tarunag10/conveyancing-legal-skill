@@ -139,6 +139,13 @@ class BridgeTests(unittest.TestCase):
         # Technical snapshot can legitimately drift as the main plugin grows.
         self.assertEqual(bridge.has_drift(report), bool(report["changed_paths_since_baseline"] or any(report["counts"].get(s, 0) for s in ("new_unformalised", "stale_candidate", "removed_source_rule"))))
 
+    def test_strict_drift_independent_signals(self):
+        clean = {"counts": {"not_formalised": 56}, "changed_paths_since_baseline": []}
+        self.assertFalse(bridge.has_drift(clean))
+        for state in ("new_unformalised", "stale_candidate", "removed_source_rule"):
+            self.assertTrue(bridge.has_drift({"counts": {state: 1}, "changed_paths_since_baseline": []}))
+        self.assertTrue(bridge.has_drift({"counts": {}, "changed_paths_since_baseline": [{"path": "SKILL.md", "status": "modified"}]}))
+
     def test_duplicate_json_key_via_file_reader(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "duplicate.json"
