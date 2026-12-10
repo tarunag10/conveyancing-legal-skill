@@ -49,3 +49,6 @@ Separate version for formal project. Default plugin behaviour and release manife
 
 ## References
 Lean: https://github.com/leanprover/lean4 ; Lake: https://lean-lang.org/ ; Lean action: https://github.com/leanprover/lean-action ; Mathlib: https://github.com/leanprover-community/mathlib4 ; Leanvidhan: https://github.com/Kuberwastaken/leanvidhan ; LegalLean: https://legal-lean.aguilar-pelaez.co.uk/ ; Catala: https://catala-lang.org/ ; Z3: https://github.com/Z3Prover/z3 . Study as references; no third-party code vendored at this stage. Check exact licence and notices before any incorporation.
+
+## Foundation inventory refinement
+Include both primary and building-safety supplemental rules and authorities. Persist a technical knowledge snapshot and compare all tracked knowledge paths to it; classify new unmapped IDs independently of legacy gaps. Report baseline drift and event-specific changed paths; explicit strict CLI detects drift while ordinary plugin updates remain nonblocking. Neither baseline nor candidate mapping is legal approval.

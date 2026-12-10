@@ -35,14 +35,14 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
         run: |
           python formal-bridge/leanconvey_bridge.py inventory --output "$RUNNER_TEMP/leanconvey-queue.json"
-          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-queue.json")); print(json.dumps({"counts":r["counts"],"entries":r["entries"]},indent=2))'
+          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-queue.json")); print(json.dumps({"counts":r["counts"],"entries":r["entries"],"changed_paths_since_baseline":r["changed_paths_since_baseline"]},indent=2))'
           if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             git diff --name-status "$BASE_SHA" HEAD -- knowledge core SKILL.md > "$RUNNER_TEMP/leanconvey-changed-paths.txt"
           else
             printf "No comparable base revision (manual or initial run).\n" > "$RUNNER_TEMP/leanconvey-changed-paths.txt"
           fi
           cat "$RUNNER_TEMP/leanconvey-changed-paths.txt"
-          echo "Candidate report only; no automated changes or approvals." >> "$GITHUB_STEP_SUMMARY"
+          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-queue.json")); print("## LeanConvey review queue"); print("Candidate counts:", r["counts"]); print("Changed paths since technical baseline:", len(r["changed_paths_since_baseline"])); print("Review required for new/stale/removed entries or changed paths; no automated approval.")' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: leanconvey-review-queue

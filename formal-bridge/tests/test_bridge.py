@@ -31,7 +31,9 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(result["lean_outcome"], "blocked")
         self.assert_no_approval(result)
         args, kwargs = run.call_args
-        self.assertEqual(args[0], [str(bridge.BINARY), "check", "confirmed", "confirmed", "confirmed", "confirmed", "confirmed", "missing"])
+        self.assertEqual(args[0], ["./formal/.lake/build/bin/leanconvey", "check-stdin"])
+        self.assertEqual(kwargs["cwd"], bridge.ROOT)
+        self.assertEqual(kwargs["input"], "confirmed confirmed confirmed confirmed confirmed missing\n")
         self.assertFalse(kwargs["shell"])
         self.assertEqual(kwargs["timeout"], 15)
 
@@ -82,32 +84,78 @@ class BridgeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             directory = root / "knowledge/legislation"
+            supplement = root / "knowledge/building-safety"
             directory.mkdir(parents=True)
-            authority = {"id": "s", "text": "original"}
-            original = {"id": "a", "source_id": "s", "text": "old"}
+            supplement.mkdir()
+            authority = {"id": "s", "text": "original", "monitor": True}
+            original = {"id": "a", "source_id": "s", "text": "old", "approved": False}
             rule_path = directory / "rules.json"
             source_path = directory / "source-index.json"
+            extra_rule = {"id": "supplement", "source_id": "supp"}
+            extra_source = {"id": "supp"}
             rule_path.write_text(json.dumps([original, {"id": "new"}]))
             source_path.write_text(json.dumps([authority]))
+            (supplement / "rules.json").write_text(json.dumps([extra_rule]))
+            (supplement / "sources.json").write_text(json.dumps([extra_source]))
             mapping = root / "mapping.json"
             mapping.write_text(json.dumps({"mappings": [{"rule_id": "a", "baseline": original, "source_baseline": authority}, {"rule_id": "removed", "baseline": {"id": "removed", "source_id": "s"}, "source_baseline": authority}]}))
-            report = bridge.inventory(root, mapping)
-            self.assertEqual(report["counts"], {"candidate_not_legally_reviewed": 1, "not_formalised": 1, "removed_source_rule": 1})
+            baseline = root / "baseline.json"
+            baseline.write_text(json.dumps({"rule_ids": ["a", "removed", "supplement"], "files": {}}))
+            def scan():
+                return bridge.inventory(root, mapping, baseline)
+            def status(report):
+                return {e["rule_id"]: e["status"] for e in report["entries"]}
+            report = scan()
+            self.assertEqual(status(report), {"a": "candidate_not_legally_reviewed", "new": "new_unformalised", "removed": "removed_source_rule", "supplement": "not_formalised"})
+            self.assertEqual(report["source_rule_count"], 3)
+            self.assertEqual(report["source_authority_count"], 2)
             self.assertEqual(report["legally_verified_count"], 0)
-            source_path.write_text(json.dumps([dict(authority, text="changed")]))
-            self.assertEqual(bridge.inventory(root, mapping)["counts"]["stale_candidate"], 1)
+            self.assertTrue(bridge.has_drift(report))
+            self.assertIn({"path": "knowledge/building-safety/rules.json", "status": "added"}, report["changed_paths_since_baseline"])
+            for changed in (dict(authority, text="changed"), dict(authority, monitor=1)):
+                source_path.write_text(json.dumps([changed]))
+                self.assertEqual(status(scan())["a"], "stale_candidate")
             source_path.write_text("[]")
-            self.assertEqual(bridge.inventory(root, mapping)["counts"]["stale_candidate"], 1)
+            self.assertEqual(status(scan())["a"], "stale_candidate")
             source_path.write_text(json.dumps([authority]))
-            rule_path.write_text(json.dumps([dict(original, text="changed")]))
-            self.assertEqual(bridge.inventory(root, mapping)["counts"]["stale_candidate"], 1)
+            for changed in (dict(original, text="changed"), dict(original, approved=0)):
+                rule_path.write_text(json.dumps([changed]))
+                self.assertEqual(status(scan())["a"], "stale_candidate")
             source_path.write_text(json.dumps([authority, authority]))
             with self.assertRaises(ValueError):
-                bridge.inventory(root, mapping)
+                scan()
+            source_path.write_text(json.dumps([authority, extra_source]))
+            with self.assertRaises(ValueError):
+                scan()
 
-    def test_duplicate_json_key(self):
+    def test_checked_in_baseline_and_broader_drift(self):
+        report = bridge.inventory()
+        # Verify supplement is present and persisted baseline has matching paths.
+        self.assertIn("r-bsa-building", {e["rule_id"] for e in report["entries"]})
+        self.assertGreater(report["source_rule_count"], 40)
+        self.assertIn("knowledge/building-safety/rules.json", report["knowledge_manifest"])
+        baseline = bridge.read_json(HERE / "knowledge-baseline.json")
+        self.assertIn("SKILL.md", baseline["files"])
+        # Technical snapshot can legitimately drift as the main plugin grows.
+        self.assertEqual(bridge.has_drift(report), bool(report["changed_paths_since_baseline"] or any(report["counts"].get(s, 0) for s in ("new_unformalised", "stale_candidate", "removed_source_rule"))))
+
+    def test_duplicate_json_key_via_file_reader(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "duplicate.json"
+            for text in ('{"a": 1, "a": 2}', '{"title_evidence":{"A":"missing","A":"confirmed"}}'):
+                path.write_text(text)
+                with self.assertRaises(ValueError):
+                    bridge.read_json(path)
+
+    def test_specialised_schema_requires_exact_title_set(self):
+        schema = bridge.schema_for_titles(["A", "B"])
+        self.assertEqual(schema["properties"]["required_titles"]["const"], ["A", "B"])
+        title = schema["properties"]["title_evidence"]
+        self.assertEqual(title["required"], ["A", "B"])
+        self.assertEqual(set(title["properties"]), {"A", "B"})
+        self.assertFalse(title["additionalProperties"])
         with self.assertRaises(ValueError):
-            json.loads('{"a": 1, "a": 2}', object_pairs_hook=bridge.unique_pairs)
+            bridge.schema_for_titles(["A", "A"])
 
     @unittest.skipUnless(os.environ.get("LEANCONVEY_REQUIRE_REAL_BINARY") == "1", "requires built Lean executable")
     def test_real_binary(self):

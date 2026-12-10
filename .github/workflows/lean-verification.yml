@@ -55,4 +55,4 @@ jobs:
           python formal-bridge/leanconvey_bridge.py inventory --output "$RUNNER_TEMP/leanconvey-inventory.json"
           python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-inventory.json")); print(r["counts"])'
           # Stale candidates are review findings, not blockers for existing plugin changes.
-          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-inventory.json")); print("Review required for stale/removed candidates" if any(r["counts"].get(k,0) for k in ("stale_candidate","removed_source_rule")) else "No mapped rule/authority drift")'
+          python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-inventory.json")); print("Review required for new/stale/removed candidates or knowledge drift" if r["changed_paths_since_baseline"] or any(r["counts"].get(k,0) for k in ("new_unformalised","stale_candidate","removed_source_rule")) else "No drift from technical baseline")'

@@ -62,5 +62,6 @@
         "contradictory"
       ]
     }
-  }
+  },
+  "description": "Structural request schema only. Standard JSON Schema cannot express dynamic key equality across fields. Use schema-for-titles to generate a specialised schema from an independently established title list, or the bridge validate command to enforce all cross-field constraints."
 }

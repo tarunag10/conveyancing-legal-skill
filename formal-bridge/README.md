@@ -8,3 +8,6 @@ Verification accepts only explicit required-title IDs and statuses, rejecting du
 Inventory: python formal-bridge/leanconvey_bridge.py inventory
 Strict mapped-drift check: python formal-bridge/leanconvey_bridge.py inventory --fail-on-drift
 Verify: python formal-bridge/leanconvey_bridge.py verify formal-bridge/examples/two-titles.json
+
+## Baseline and schema
+The inventory includes both the primary and building-safety supplement rule/source registries. `knowledge-baseline.json` is a technical snapshot of the original main commit (not a legal approval); current Git blob identities are compared against it for added, changed and removed paths. Newly added unmapped IDs are `new_unformalised`, distinct from legacy unmapped entries. The explicit `--fail-on-drift` returns nonzero for new unmapped rules, stale/removed candidates or broader knowledge changes; normal CI reports these without blocking the existing plugin. Refresh the baseline only by reviewed commit, never automatically. The generic JSON Schema validates structure; standard JSON Schema cannot express dynamic equality of keys in separate fields. Run `validate INPUT.json` for complete validation or `schema-for-titles TITLES.json` to generate a specialised schema requiring exactly the independently established title IDs. The bridge uses a fixed command and stdin, not caller-controlled argv.
