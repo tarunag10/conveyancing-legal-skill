@@ -10,6 +10,6 @@ From the repository root run:
 - python formal-bridge/leanconvey_bridge.py verify formal-bridge/examples/two-titles.json
 - python -m unittest discover -s formal-bridge/tests -v
 
-Verification uses the built executable at formal/.lake/build/bin/leanconvey (or an explicitly selected trusted binary). Missing runtime, invalid input and mismatch never yield a verified result. All outputs retain human_review_required.
+Verification uses the built executable at formal/.lake/build/bin/leanconvey. The executable is fixed to this checkout; custom binary paths are not accepted. Missing runtime, invalid input and mismatch never yield a verified result. All outputs retain human_review_required.
 
 Read the [implementation plan](../docs/LEANCONVEY_PLAN.md), [governance](../docs/LEANCONVEY_GOVERNANCE.md), [integration contract](../docs/LEANCONVEY_INTEGRATION.md) and [bridge documentation](../formal-bridge/README.md). No private client information in Git, CI logs or public issues.

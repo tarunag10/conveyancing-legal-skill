@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Candidate mappings only; no legal review or legal proof claim. Baselines are exact source records.",
+  "description": "Candidate mappings only; no legal review or legal proof claim. Exact baseline rule and linked authority records.",
   "mappings": [
     {
       "rule_id": "r-sdlt-window",
@@ -20,7 +20,20 @@
         "legal_reviewer_approved": false
       },
       "status": "candidate",
-      "scope": "Generic calendar offset only; applicability and trigger not proved"
+      "scope": "Generic calendar offset only; applicability and trigger not proved",
+      "source_baseline": {
+        "id": "sdlt-returns",
+        "title": "HMRC SDLT return",
+        "url": "https://www.gov.uk/guidance/check-if-you-need-to-send-a-stamp-duty-land-tax-return",
+        "authority_type": "tax_guidance",
+        "jurisdiction": "England",
+        "last_verified_date": "2026-10-27",
+        "verification_status": "official_source_checked",
+        "scope_note": "Usually within 14 days of effective transaction date",
+        "monitor": true,
+        "licence": "publisher terms apply; reference/link only",
+        "effective_date": null
+      }
     },
     {
       "rule_id": "r-ltt-window",
@@ -40,7 +53,20 @@
         "legal_reviewer_approved": false
       },
       "status": "candidate",
-      "scope": "Generic calendar offset only; applicability and trigger not proved"
+      "scope": "Generic calendar offset only; applicability and trigger not proved",
+      "source_baseline": {
+        "id": "wra-returns",
+        "title": "WRA returns and payments technical guidance",
+        "url": "https://www.gov.wales/land-transaction-tax-returns-and-payments-technical-guidance",
+        "authority_type": "tax_guidance",
+        "jurisdiction": "Wales",
+        "last_verified_date": "2026-10-27",
+        "verification_status": "official_source_checked",
+        "scope_note": "Section 44: 30 calendar days beginning the day after effective date",
+        "monitor": true,
+        "licence": "publisher terms apply; reference/link only",
+        "effective_date": null
+      }
     },
     {
       "rule_id": "r-mr01",
@@ -60,7 +86,20 @@
         "legal_reviewer_approved": false
       },
       "status": "candidate",
-      "scope": "Generic calendar offset only; applicability and trigger not proved"
+      "scope": "Generic calendar offset only; applicability and trigger not proved",
+      "source_baseline": {
+        "id": "co-mr01",
+        "title": "Companies House filing MR01",
+        "url": "https://www.gov.uk/government/publications/register-particulars-of-a-charge-mr01/how-to-complete-paper-form-mr01",
+        "authority_type": "official_guidance",
+        "jurisdiction": "United Kingdom",
+        "last_verified_date": "2026-10-27",
+        "verification_status": "official_source_checked",
+        "scope_note": "21 days beginning day after charge creation; signed instrument certified copy",
+        "monitor": true,
+        "licence": "publisher terms apply; reference/link only",
+        "effective_date": null
+      }
     },
     {
       "rule_id": "r-search-priority",
@@ -80,7 +119,20 @@
         "legal_reviewer_approved": false
       },
       "status": "candidate",
-      "scope": "Working-day model deferred; no calendar-day substitution"
+      "scope": "Working-day model deferred; no calendar-day substitution",
+      "source_baseline": {
+        "id": "hmlr-pg12",
+        "title": "Practice guide 12: official searches",
+        "url": "https://www.gov.uk/government/publications/official-searches-and-outline-applications/practice-guide-12-official-searches-and-outline-applications",
+        "authority_type": "official_guidance",
+        "jurisdiction": "England and Wales",
+        "last_verified_date": "2026-10-27",
+        "verification_status": "official_source_checked",
+        "scope_note": "Priority period normally ends 30th working day under LRR 2003 rule 131",
+        "monitor": true,
+        "licence": "publisher terms apply; reference/link only",
+        "effective_date": null
+      }
     },
     {
       "rule_id": "r-hmlr-pg85-qes",
@@ -100,7 +152,20 @@
         "legal_reviewer_approved": false
       },
       "status": "candidate",
-      "scope": "Execution route model deferred"
+      "scope": "Execution route model deferred",
+      "source_baseline": {
+        "id": "hmlr-pg85",
+        "title": "Practice guide 85: dispositionary documents and Qualified Electronic Signatures",
+        "url": "https://www.gov.uk/government/publications/dispositionary-documents-and-qualified-electronic-signatures-pg85/practice-guide-85-dispositionary-documents-and-qualified-electronic-signatures",
+        "authority_type": "official_guidance",
+        "jurisdiction": "England and Wales",
+        "last_verified_date": "2026-12-02",
+        "verification_status": "official_source_checked; solicitor_review_pending",
+        "scope_note": "Published 30 November 2026. Sections 1-5 checked live 2 December 2026: s91 dispositionary documents, Notice 2 QES, no witnessing, single-document/signature integrity conditions, company/agent limits, prescribed blocks and registration preflight. Professional approval remains pending.",
+        "monitor": true,
+        "licence": "Open Government Licence v3.0; reference/link only",
+        "effective_date": null
+      }
     },
     {
       "rule_id": "r-registration",
@@ -120,7 +185,20 @@
         "legal_reviewer_approved": false
       },
       "status": "candidate",
-      "scope": "Disposition model deferred"
+      "scope": "Disposition model deferred",
+      "source_baseline": {
+        "id": "lra-2002-s27",
+        "title": "Land Registration Act 2002 s27",
+        "url": "https://www.legislation.gov.uk/ukpga/2002/9/section/27",
+        "authority_type": "legislation",
+        "jurisdiction": "England and Wales",
+        "last_verified_date": "2026-10-27",
+        "verification_status": "official_source_checked",
+        "scope_note": "Dispositions required to be completed by registration",
+        "monitor": true,
+        "licence": "publisher terms apply; reference/link only",
+        "effective_date": null
+      }
     },
     {
       "rule_id": "r-lender-parts",
@@ -140,7 +218,20 @@
         "legal_reviewer_approved": false
       },
       "status": "candidate",
-      "scope": "Generic safety gate only; case-specific lender rules deferred"
+      "scope": "Generic safety gate only; case-specific lender rules deferred",
+      "source_baseline": {
+        "id": "uk-finance",
+        "title": "UK Finance Mortgage Lenders Handbook",
+        "url": "https://lendershandbook.ukfinance.org.uk/",
+        "authority_type": "contractual_instructions",
+        "jurisdiction": "England and Wales",
+        "last_verified_date": "2026-11-29",
+        "verification_status": "official_homepage_faq_and_indexed_instructions_reviewed; authenticated_case_access_not_available",
+        "scope_note": "Homepage and FAQ reviewed 29 November 2026 confirm voluntary participation, Part 1 general, Part 2 lender-specific, and Part 3 England/Wales separate representation read with Parts 1 and 2. On 28 November, official indexed Part 1/Santander Part 2 answers and the Together §9.1 answer were reviewed for searches/environmental reports, search insurance, CoT, advance deductions and delay. The FAQ says conveyancers must register to view/search; current authenticated lender cases/products were not accessed. Confirm actual offer/case terms and ask lender where access is restricted or Part 2 absent/blank.",
+        "monitor": false,
+        "licence": "publisher terms apply; reference/link only",
+        "effective_date": null
+      }
     }
   ]
 }

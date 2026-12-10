@@ -11,6 +11,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
+BINARY = ROOT / "formal/.lake/build/bin/leanconvey"
 STATUSES = {"confirmed", "missing", "unknown", "contradictory"}
 GATES = ("priority", "insurance", "redemption", "lender_conditions")
 EXPECTED = {"schema_version", "required_titles", "title_evidence", *GATES}
@@ -34,27 +35,51 @@ def digest(record: Any) -> str:
                                      separators=(",", ":")).encode()).hexdigest()
 
 
+def index_records(records: Any, key: str) -> dict[str, dict]:
+    if not isinstance(records, list):
+        raise ValueError("record list required")
+    result = {}
+    for record in records:
+        if not isinstance(record, dict) or not isinstance(record.get(key), str) or not record[key]:
+            raise ValueError("invalid record identifier")
+        if record[key] in result:
+            raise ValueError("duplicate record identifier")
+        result[record[key]] = record
+    return result
+
+
 def inventory(root: Path = ROOT, mapping_path: Path = HERE / "rule-mapping.json") -> dict[str, Any]:
     rules = read_json(root / "knowledge/legislation/rules.json")
+    sources = index_records(read_json(root / "knowledge/legislation/source-index.json"), "id")
     mappings = read_json(mapping_path)["mappings"]
-    by_id = {r["id"]: r for r in rules}
-    by_mapping = {m["rule_id"]: m for m in mappings}
-    if len(by_id) != len(rules) or len(by_mapping) != len(mappings):
-        raise ValueError("duplicate rule or mapping ID")
+    by_id = index_records(rules, "id")
+    by_mapping = index_records(mappings, "rule_id")
+    for rule_id, mapping in by_mapping.items():
+        baseline = mapping.get("baseline")
+        source_baseline = mapping.get("source_baseline")
+        if (not isinstance(baseline, dict) or baseline.get("id") != rule_id
+                or not isinstance(source_baseline, dict)
+                or not isinstance(baseline.get("source_id"), str)
+                or source_baseline.get("id") != baseline["source_id"]):
+            raise ValueError("invalid mapping baseline")
     entries = []
     for rule_id in sorted(by_id.keys() | by_mapping.keys()):
         record = by_id.get(rule_id)
         mapping = by_mapping.get(rule_id)
+        source_id = record.get("source_id") if record else None
+        source = sources.get(source_id) if isinstance(source_id, str) else None
         if record is None:
             state = "removed_source_rule"
         elif mapping is None:
             state = "not_formalised"
-        elif mapping.get("baseline") != record:
+        elif mapping.get("baseline") != record or source is None or mapping.get("source_baseline") != source:
             state = "stale_candidate"
         else:
             state = "candidate_not_legally_reviewed"
         entries.append({"rule_id": rule_id, "status": state,
-                        "source_sha256": digest(record) if record is not None else None,
+                        "rule_sha256": digest(record) if record is not None else None,
+                        "source_id": source_id,
+                        "source_sha256": digest(source) if source is not None else None,
                         "scope": mapping.get("scope") if mapping else None})
     counts = {s: sum(e["status"] == s for e in entries)
               for s in sorted({e["status"] for e in entries})}
@@ -89,7 +114,7 @@ def validate(data: Any) -> list[str]:
     return states
 
 
-def verify(data: Any, binary: Path) -> dict[str, Any]:
+def verify(data: Any) -> dict[str, Any]:
     states = validate(data)
     expected = "conditions_satisfied" if all(s == "confirmed" for s in states) else "blocked"
     result = {"schema_version": 1, "scope": "modelled safety conditions only",
@@ -97,9 +122,17 @@ def verify(data: Any, binary: Path) -> dict[str, Any]:
               "human_review_required": True, "completion_authorised": False,
               "legal_interpretation_verified": False}
     try:
-        process = subprocess.run([str(binary.resolve()), "check", *states], capture_output=True,
-                                 text=True, timeout=15, check=False)
-    except (OSError, subprocess.TimeoutExpired):
+        # Executable is fixed to the trusted local build, never supplied by
+        # request data or command-line flags. All arguments are enumerated
+        # statuses; no shell or untrusted executable selection is involved.
+        if BINARY.resolve() != BINARY:
+            return result
+        process = subprocess.run([str(BINARY), "check", *states], capture_output=True,
+                                 encoding="utf-8", timeout=15, check=False, shell=False)
+    except (OSError, subprocess.TimeoutExpired, RuntimeError):
+        return result
+    except UnicodeError:
+        result["status"] = "runtime_error"
         return result
     observed = process.stdout.strip()
     if process.returncode != 0 or observed not in {"conditions_satisfied", "blocked"}:
@@ -118,7 +151,6 @@ def main() -> int:
     scan.add_argument("--output", type=Path)
     check = commands.add_parser("verify")
     check.add_argument("input", type=Path)
-    check.add_argument("--binary", type=Path, default=ROOT / "formal/.lake/build/bin/leanconvey")
     args = parser.parse_args()
     try:
         if args.command == "inventory":
@@ -129,12 +161,13 @@ def main() -> int:
             else:
                 print(rendered, end="")
             return int(args.fail_on_drift and any(result["counts"].get(s, 0) for s in ("stale_candidate", "removed_source_rule")))
-        result = verify(read_json(args.input), args.binary)
+        result = verify(read_json(args.input))
         print(json.dumps(result, indent=2))
         return 0 if result["status"] == "model_agreement" else 2
     except (ValueError, OSError, TypeError, KeyError) as error:
         print(json.dumps({"status": "invalid_input_or_inventory", "error_type": type(error).__name__,
-                          "human_review_required": True, "completion_authorised": False}))
+                          "human_review_required": True, "completion_authorised": False,
+                          "legal_interpretation_verified": False}))
         return 2
 
 

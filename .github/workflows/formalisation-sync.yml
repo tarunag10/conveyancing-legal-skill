@@ -7,12 +7,14 @@ on:
       - 'core/**'
       - 'SKILL.md'
       - 'formal-bridge/**'
+      - '.github/workflows/formalisation-sync.yml'
   pull_request:
     paths:
       - 'knowledge/**'
       - 'core/**'
       - 'SKILL.md'
       - 'formal-bridge/**'
+      - '.github/workflows/formalisation-sync.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,11 +24,30 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
       - name: Review queue
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
         run: |
           python formal-bridge/leanconvey_bridge.py inventory --output "$RUNNER_TEMP/leanconvey-queue.json"
           python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-queue.json")); print(json.dumps({"counts":r["counts"],"entries":r["entries"]},indent=2))'
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git diff --name-status "$BASE_SHA" HEAD -- knowledge core SKILL.md > "$RUNNER_TEMP/leanconvey-changed-paths.txt"
+          else
+            printf "No comparable base revision (manual or initial run).\n" > "$RUNNER_TEMP/leanconvey-changed-paths.txt"
+          fi
+          cat "$RUNNER_TEMP/leanconvey-changed-paths.txt"
           echo "Candidate report only; no automated changes or approvals." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: leanconvey-review-queue
+          path: |
+            ${{ runner.temp }}/leanconvey-queue.json
+            ${{ runner.temp }}/leanconvey-changed-paths.txt
+          retention-days: 14
+          if-no-files-found: error

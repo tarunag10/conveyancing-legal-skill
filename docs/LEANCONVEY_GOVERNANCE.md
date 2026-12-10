@@ -11,3 +11,5 @@ Licensing: existing root LICENSE continues for original work. Lean 4 is Apache-2
 
 ## Foundation audit implementation
 The broad external namespace audit on Lean 4.19.0 reports compiler-generated executable internals (including lcProof/lcUnreachable and representation helpers), despite a successful Lake build. Rather than allow these as theorem axioms, CI explicitly prints kernel dependencies for all named theorem declarations and checks them against only propext, Classical.choice and Quot.sound. The source scanner also rejects explicit unfinished proofs, custom axiom declarations and native proof shortcuts. This is a targeted foundation check, not a general-purpose audit of arbitrary future generated Lean code; extend it when new theorem declaration forms or modules are added.
+
+The bridge selects only its fixed locally built executable; no request or command-line argument may select a binary. Source-index changes and missing linked authority records invalidate the corresponding candidate. Wider knowledge edits are reported as changed paths for review, not automatically interpreted.
