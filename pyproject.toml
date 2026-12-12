@@ -26,6 +26,7 @@ Repository = "https://github.com/tarunag10/conveyancing-legal-skill"
 [project.optional-dependencies]
 documents = ["lxml>=4.9", "python-docx>=1.0", "pypdf>=4.0"]
 ocr = ["Pillow>=10.0", "pypdf>=4.0"]
+structured-pdf = ["pdfplumber>=0.11,<0.12"]
 dev = [
   "build>=1.2",
   "mypy>=1.10",
