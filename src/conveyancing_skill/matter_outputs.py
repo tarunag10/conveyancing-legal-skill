@@ -228,6 +228,7 @@ def markdown_report(report:dict)->str:
            '## Findings','']
     for i,x in enumerate(report['issues'],1):
         lines.extend([f"### {i}. {x['title']} ({x['severity']})",'',
+                      'Finding ID: '+str(x.get('id') or x.get('issue_id') or 'Unassigned'),
                       'Evidence: '+(', '.join(x.get('evidence_refs') or []) or 'Not supplied'),'',
                       'Action: '+x.get('suggested_action',''), ''])
     lines.extend(['## Deadlines',''])

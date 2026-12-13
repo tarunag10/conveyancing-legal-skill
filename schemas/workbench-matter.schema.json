@@ -278,6 +278,7 @@
             "evidence_received",
             "verified",
             "waived_by_lender",
+            "conditionally_accepted_by_lender",
             "not_applicable",
             "rejected",
             "disputed",
@@ -308,8 +309,43 @@
         "lender_written_approval_ref": {
           "type": "string"
         },
+        "lender_decision_scope": {
+          "type": "string"
+        },
+        "lender_id": {
+          "type": "string"
+        },
+        "decision_requirement_id": {
+          "type": "string"
+        },
+        "decision_lender_id": {
+          "type": "string"
+        },
+        "title_numbers": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "covered_title_numbers": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "decision_title_numbers": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "superseded": {
+          "type": "boolean"
+        },
         "lender_decision_date": {
           "type": "string"
+        },
+        "conditional_requirements": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
         }
       },
       "additionalProperties": true

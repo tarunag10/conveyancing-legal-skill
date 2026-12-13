@@ -117,38 +117,81 @@ def lender_lookup(name:str, directory:dict)->dict:
 
 def evaluate_requirements(m:dict)->tuple[list[dict],dict]:
     issues=[];statuses={};recs=m.get('requirements',[]); open_count=0
+    docs={d.get('document_id'):d for d in m.get('documents',[]) if isinstance(d,dict) and d.get('document_id')}
+    seen_ids=set()
     aliases={
         'verified_evidence':'verified',
         'written_acceptance':'accepted_by_lender', 'accepted_in_writing':'accepted_by_lender',
         'expressly_waived_in_writing':'waived_by_lender',
+        'conditional_acceptance':'conditionally_accepted_by_lender',
+        'conditionally_accepted':'conditionally_accepted_by_lender',
         'not_applicable_with_reason':'not_applicable',
     }
-    accepted={'verified','accepted_by_lender','waived_by_lender','not_applicable'}
+    accepted={'verified','accepted_by_lender','waived_by_lender','conditionally_accepted_by_lender','not_applicable'}
     for req in recs:
         if not isinstance(req,dict):
             open_count+=1
             continue
         rid=req.get('id','?');raw=req.get('status','outstanding')
+        duplicate=rid in seen_ids
+        seen_ids.add(rid)
         key=raw.strip().lower().replace(' ','_') if isinstance(raw,str) else 'invalid'
         st=aliases.get(key,key)
         statuses[st]=statuses.get(st,0)+1
         evidence=req.get('evidence_refs',[])
         start=len(issues)
+        if duplicate:
+            issues.append(issue('LENDER-DUPLICATE-'+str(rid),'Duplicate lender requirement ID prevents reliable status tracking','critical',evidence,'Assign a unique requirement ID and re-check dependent decisions.'))
         if st not in accepted and req.get('blocking',True):
             issues.append(issue('LENDER-'+rid,'Lender requirement not completed: '+req.get('description',rid),'high',evidence,'Obtain evidence, report adverse matters and any necessary written lender decision.'))
-        if st=='verified' and (not evidence or not req.get('reviewed_by') or not req.get('reviewed_at')):
+        evidence_resolved=(isinstance(evidence,list) and bool(evidence) and all(
+            isinstance(ref,str) and bool(ref.strip()) and
+            (ref.strip() in docs or ref.strip().split(maxsplit=1)[0] in docs) for ref in evidence))
+        if st=='verified' and (not evidence_resolved or not req.get('reviewed_by') or not req.get('reviewed_at')):
             issues.append(issue('LENDER-EVIDENCE-'+rid,'Claimed verified lender condition lacks documented solicitor review/evidence','high',evidence,'Record documentary evidence and qualified reviewer details; re-check original offer.'))
-        if st=='accepted_by_lender' and not all(req.get(field) for field in (
-            'lender_written_approval_ref','lender_decision_date','lender_decision_scope','reviewed_by','reviewed_at'
-        )):
-            issues.append(issue('LENDER-ACCEPTANCE-'+rid,'Claimed written lender acceptance lacks its decision, scope or documented review','high',evidence,'Record the actual written acceptance, its scope and any outstanding conditions; do not treat acceptance as a waiver.'))
-        if st=='waived_by_lender' and (not req.get('lender_written_approval_ref') or not req.get('lender_decision_date')):
-            issues.append(issue('LENDER-WAIVER-'+rid,'Lender waiver has no written decision reference','critical',evidence,'Obtain and retain genuine lender written waiver, identifying condition and scope.'))
-        if st=='not_applicable' and not req.get('applicability_rationale'):
+        if st in ('accepted_by_lender','waived_by_lender','conditionally_accepted_by_lender'):
+            decision_ref=req.get('lender_written_approval_ref')
+            scope=req.get('lender_decision_scope')
+            decision_doc=docs.get(decision_ref) if isinstance(decision_ref,str) else None
+            try:
+                decision_text=req.get('lender_decision_date','')
+                reviewed_text=req.get('reviewed_at','')
+                decision_date=date.fromisoformat(decision_text)
+                reviewed_at=date.fromisoformat(reviewed_text)
+                dates_valid=(decision_date.isoformat()==decision_text and reviewed_at.isoformat()==reviewed_text
+                    and reviewed_at>=decision_date)
+            except (TypeError,ValueError):
+                dates_valid=False
+            valid_decision=(decision_doc is not None and decision_doc.get('review_state')!='superseded'
+                and isinstance(scope,str) and bool(scope.strip())
+                and isinstance(req.get('reviewed_by'),str) and bool(req.get('reviewed_by').strip()) and dates_valid)
+            lender_id=req.get('lender_id') or m.get('lender',{}).get('id')
+            title_numbers=req.get('title_numbers') or req.get('covered_title_numbers')
+            decision_titles=req.get('decision_title_numbers')
+            valid_decision=valid_decision and req.get('decision_requirement_id')==rid
+            valid_decision=valid_decision and isinstance(lender_id,str) and bool(lender_id.strip())
+            valid_decision=valid_decision and req.get('decision_lender_id')==lender_id
+            valid_decision=valid_decision and isinstance(title_numbers,list) and bool(title_numbers)
+            valid_decision=valid_decision and isinstance(decision_titles,list) and set(decision_titles)==set(title_numbers)
+            if not valid_decision:
+                code='LENDER-WAIVER-' if st=='waived_by_lender' else 'LENDER-ACCEPTANCE-'
+                issues.append(issue(code+str(rid),'Lender decision lacks a registered written record, exact scope, valid dates or reviewer','critical' if st=='waived_by_lender' else 'high',evidence,'Link the actual lender decision document, identify its lender and exact condition/title scope, and record a valid review.'))
+            if st=='conditionally_accepted_by_lender':
+                dependencies=req.get('conditional_requirements',[])
+                by_id={x.get('id'):x for x in recs if isinstance(x,dict)}
+                if not isinstance(dependencies,list) or not dependencies or any(
+                    dep not in by_id or by_id[dep].get('status')!='verified' for dep in dependencies):
+                    issues.append(issue('LENDER-CONDITIONAL-'+str(rid),'Conditional lender acceptance still has unresolved conditions','high',evidence,'Record each condition as a separate requirement and verify it against evidence before treating the lender decision as satisfied.'))
+        if st=='not_applicable' and (not isinstance(req.get('applicability_rationale'),str) or not req.get('applicability_rationale').strip()):
             issues.append(issue('LENDER-NA-'+rid,'Non-applicable condition has no reason','medium',evidence,'Record reviewed rationale and person approving non-applicability.'))
-        if not req.get('source_document_id') or not req.get('source_locator'):
+        source_id=req.get('source_document_id')
+        if (req.get('blocking',True) or st in accepted) and (
+            not isinstance(source_id,str) or source_id not in docs or docs[source_id].get('review_state')=='superseded' or
+            not isinstance(req.get('source_locator'),str) or not req.get('source_locator').strip()):
             issues.append(issue('LENDER-SOURCE-'+rid,'Lender condition missing exact source locator','medium',evidence,'Link to actual offer, lender instructions, clause or page.'))
-        if st not in accepted or len(issues)>start:
+        if req.get('superseded') is True:
+            issues.append(issue('LENDER-SUPERSEDED-'+str(rid),'Requirement decision refers to a superseded offer or instruction','critical',evidence,'Reassess the requirement against the current lender offer and instructions.'))
+        if (st not in accepted and req.get('blocking',True)) or len(issues)>start:
             open_count+=1
     return issues,{'total':len(recs),'status_counts':statuses,'open':open_count}
 

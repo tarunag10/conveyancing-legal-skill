@@ -166,12 +166,15 @@ class DocumentTests(TestCase):
 class RulesTests(TestCase):
  def setUp(self):self.m=new_matter('ANON-123','England','auction_purchase')
  def test_lender_tracker_aliases_remain_evidence_gated(self):
+    self.m['documents']=[{'document_id':'D1'},{'document_id':'D2'}]
     self.m['requirements']=[{'id':'R1','status':'written_acceptance','source_document_id':'D1','source_locator':'clause 1'}]
     issues,summary=evaluate_requirements(self.m)
     self.assertEqual(summary['open'],1)
     self.assertIn('LENDER-ACCEPTANCE-R1',[issue['id'] for issue in issues])
     self.m['requirements'][0].update(lender_written_approval_ref='D2',lender_decision_date='2026-12-01',
-        lender_decision_scope='R1 only',reviewed_by='Reviewer',reviewed_at='2026-12-02')
+        lender_decision_scope='R1 only',reviewed_by='Reviewer',reviewed_at='2026-12-02',
+        lender_id='LENDER-A',decision_lender_id='LENDER-A',decision_requirement_id='R1',
+        title_numbers=['AB123'],decision_title_numbers=['AB123'])
     issues,summary=evaluate_requirements(self.m)
     self.assertEqual(summary['open'],0)
     self.assertEqual(summary['status_counts'],{'accepted_by_lender':1})
@@ -179,7 +182,91 @@ class RulesTests(TestCase):
     self.m['requirements'][0]['status']='submitted'
     self.assertEqual(evaluate_requirements(self.m)[1]['open'],1)
 
+ def test_waiver_bad_date_and_unresolvable_documents_remain_open(self):
+    self.m['requirements']=[{'id':'R1','status':'waived_by_lender','lender_written_approval_ref':'D9',
+        'lender_decision_date':'bad','lender_decision_scope':'R1 only','reviewed_by':'Reviewer',
+        'reviewed_at':'2026-12-02','source_document_id':'D8','source_locator':'clause 1'}]
+    issues,summary=evaluate_requirements(self.m)
+    self.assertEqual(summary['open'],1)
+    self.assertTrue({'LENDER-WAIVER-R1','LENDER-SOURCE-R1'}.issubset({x['id'] for x in issues}))
+
+ def test_waiver_review_cannot_predate_decision_or_superseded_offer(self):
+    self.m['documents']=[{'document_id':'D1'},{'document_id':'D2'}]
+    req={'id':'R1','status':'waived_by_lender','lender_written_approval_ref':'D2',
+        'lender_decision_date':'2026-12-02','lender_decision_scope':'R1 only','reviewed_by':'Reviewer',
+        'reviewed_at':'2026-12-01','source_document_id':'D1','source_locator':'clause 1','superseded':True}
+    self.m['requirements']=[req]
+    issues,summary=evaluate_requirements(self.m)
+    self.assertEqual(summary['open'],1)
+    self.assertIn('LENDER-SUPERSEDED-R1',{x['id'] for x in issues})
+
+ def test_lender_decision_must_match_lender_requirement_and_all_titles(self):
+    self.m['documents']=[{'document_id':'D1'},{'document_id':'D2'}]
+    req={'id':'R1','status':'waived_by_lender','lender_written_approval_ref':'D2',
+        'lender_decision_date':'2026-12-01','lender_decision_scope':'R1: titles AB123 and CD456',
+        'reviewed_by':'Reviewer','reviewed_at':'2026-12-02','source_document_id':'D1','source_locator':'clause 1',
+        'lender_id':'LENDER-A','decision_lender_id':'LENDER-A','decision_requirement_id':'R1',
+        'title_numbers':['AB123','CD456'],'decision_title_numbers':['AB123']}
+    self.m['requirements']=[req]
+    issues,_=evaluate_requirements(self.m)
+    self.assertIn('LENDER-WAIVER-R1',{x['id'] for x in issues})
+    req['decision_title_numbers']=['CD456','AB123']
+    self.assertNotIn('LENDER-WAIVER-R1',{x['id'] for x in evaluate_requirements(self.m)[0]})
+    req['decision_lender_id']='LENDER-B'
+    self.assertIn('LENDER-WAIVER-R1',{x['id'] for x in evaluate_requirements(self.m)[0]})
+
+ def test_conditional_acceptance_stays_open_until_each_condition_is_verified(self):
+    self.m['documents']=[{'document_id':'D1'},{'document_id':'D2'}]
+    decision={'id':'R1','status':'conditionally_accepted_by_lender','lender_written_approval_ref':'D2',
+        'lender_decision_date':'2026-12-01','lender_decision_scope':'R1: title AB123',
+        'reviewed_by':'Reviewer','reviewed_at':'2026-12-02','source_document_id':'D1','source_locator':'clause 1',
+        'lender_id':'LENDER-A','decision_lender_id':'LENDER-A','decision_requirement_id':'R1',
+        'title_numbers':['AB123'],'decision_title_numbers':['AB123'],'conditional_requirements':['R2']}
+    self.m['requirements']=[decision,{'id':'R2','status':'outstanding','blocking':True}]
+    issues,summary=evaluate_requirements(self.m)
+    self.assertEqual(summary['open'],2)
+    self.assertIn('LENDER-CONDITIONAL-R1',{x['id'] for x in issues})
+    self.m['requirements'][1].update(status='verified',evidence_refs=['D1'],reviewed_by='Reviewer',reviewed_at='2026-12-03',
+        source_document_id='D1',source_locator='schedule 2')
+    self.assertNotIn('LENDER-CONDITIONAL-R1',{x['id'] for x in evaluate_requirements(self.m)[0]})
+
+ def test_nonblocking_administrative_item_does_not_block_open_summary(self):
+    self.m['requirements']=[{'id':'ADMIN-1','status':'outstanding','blocking':False}]
+    issues,summary=evaluate_requirements(self.m)
+    self.assertEqual(summary['open'],0)
+    self.assertFalse(issues)
+
+ def test_duplicate_requirement_id_is_blocked(self):
+    self.m['requirements']=[{'id':'R1','status':'not_applicable','applicability_rationale':'Scoped out'},
+                            {'id':'R1','status':'not_applicable','applicability_rationale':'Scoped out'}]
+    issues,summary=evaluate_requirements(self.m)
+    self.assertEqual(summary['open'],2)
+    self.assertIn('LENDER-DUPLICATE-R1',{x['id'] for x in issues})
+
+ def test_cli_review_and_exports_preserve_waiver_blocker(self):
+    from conveyancing_skill.matter_outputs import export_handoff
+    from conveyancing_skill.matter_store import write_matter
+    from conveyancing_skill.workbench import main
+    self.m['documents']=[{'document_id':'D1','document_type':'offer','sha256':'a','review_state':'reviewed_by_lawyer'}]
+    self.m['requirements']=[{'id':'R1','status':'waived_by_lender','lender_written_approval_ref':'missing',
+        'lender_decision_date':'not-a-date','source_document_id':'missing','source_locator':'clause 4'}]
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as directory:
+     matter_path=Path(directory)/'matter.json'
+     report_path=Path(directory)/'review.json'
+     write_matter(matter_path,self.m,'test_fixture')
+     main(['review',str(matter_path),'--output',str(report_path)])
+     r=json.loads(report_path.read_text())
+     target=Path(directory)/'handoff.json'
+     ids={x['id'] for x in r['issues']}
+     self.assertTrue({'LENDER-WAIVER-R1','LENDER-SOURCE-R1'}.issubset(ids))
+     self.assertFalse(r['ready_to_exchange'])
+     export_handoff(r,str(target),'json')
+     self.assertIn('LENDER-WAIVER-R1',target.read_text())
+
  def test_verified_evidence_and_not_applicable_require_base_evidence(self):
+    self.m['documents']=[{'document_id':'D1'},{'document_id':'D2'}]
     basereq={'id':'R1','status':'verified evidence','source_document_id':'D1','source_locator':'clause 1'}
     self.m['requirements']=[basereq]
     self.assertEqual(evaluate_requirements(self.m)[1]['open'],1)
