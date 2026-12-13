@@ -1,14 +1,14 @@
-# Conveyancing skill
+# EW Conveyancing Legal
 
 The 9 November 2026 review and limitations are recorded in `docs/REVIEW_2026-11-09.md`. The package includes 100 form entries, 83 source records, 63 rule records, 39 workflow profiles (including additive building safety supplements) and 15 stages. Counts describe inventory, not live legal verification. Source-check dates have not been refreshed wholesale.
 
 Use `PYTHONPATH=src python -m unittest discover -s tests -v` from the source root. Python wheels also include the reference bundle. GitHub has verification and scheduled source-watch workflows; the installed plugin does not itself run those workflows. Host adapters are provided for convenience; their presence does not prove host integration testing. See `docs/PRACTITIONER_HANDOFF.md` for matter records, source review and host acceptance.
 
-# England and Wales Conveyancing Legal Skill
+## A supervised conveyancing toolkit for England and Wales
 
 **Source version:** 0.6.10 | **Private ChatGPT plugin:** separately distributed | **Published releases:** see GitHub Releases; merging source does not publish an archive | **General legal research baseline:** 27 October 2026 | **Audience:** qualified solicitors, licensed conveyancers and supervised legal support staff | **Status:** usable foundation; **not** a certified autonomous legal practice system.
 
-A portable, evidence-gated conveyancing knowledge and workflow package for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
+EW Conveyancing Legal is a portable, evidence-gated conveyancing toolkit for the law of England and Wales, covering residential, commercial, agricultural, specialist property, purchase, sale and secured lending work. A single canonical `SKILL.md` selects independently maintainable practice modules and rules. A Python CLI supplies deterministic quality gates and calculations. **Human legal verification and lender-specific sign-off remain mandatory.**
 
 For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.md). Release steps and post-publish checks are in the [tag and publish runbook](docs/RELEASE_RUNBOOK_0.6.4.md); private-plugin distribution is covered by the [sync checklist](docs/PRIVATE_PLUGIN_SYNC_CHECKLIST.md). For a step-by-step use sequence, recorded update dates and the 2030-and-later position, see [the app use and update timeline](docs/APP_TIMELINE.md). There is no general 2030 expiry, but stored legal research is not guaranteed current through 2030; check current sources before relying on it.
 
@@ -31,15 +31,17 @@ For the shortest supported install route in each host, see [Install the public s
 
 ## Download the complete package
 
-When published, the source ZIP and checksum for 0.6.10 are available from the [`v0.6.10` GitHub release](https://github.com/tarunag10/conveyancing-legal-skill/releases/tag/v0.6.10). Until then, use an exact commit checkout for this source or the latest published archive from [GitHub Releases](https://github.com/tarunag10/conveyancing-legal-skill/releases). The private ChatGPT release is distributed separately. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
+The current source is version 0.6.10; the latest published archive is [v0.6.4](https://github.com/tarunag10/ew-conveyancing-legal/releases/tag/v0.6.4) and does not contain later source changes. Use an exact commit checkout for the current source, or choose a published archive from [GitHub Releases](https://github.com/tarunag10/ew-conveyancing-legal/releases). The private ChatGPT release is distributed separately. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
 
 **Permission is required before any use.** The ZIP does not grant a licence. Read the included `LICENSE` and [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md), and obtain prior written permission from the copyright holder for the intended use. Commercial use requires separate prior written permission. Platform installation does not amount to legal verification, professional approval, or permission to use the contents. Check current law, lender instructions, firm requirements, and the supplied research at the point of use.
+
+Published archives and the marketplace retain the historical `conveyancing-legal-skill` name for compatibility; the repository is now `ew-conveyancing-legal`. The plugin identifier remains `ew-conveyancing-legal`.
 
 ### Install from the extracted folder
 
 | Platform | Steps |
 |---|---|
-| **ChatGPT desktop plugin** | Open a terminal in the extracted `conveyancing-legal-skill-v0.6.10` folder and run `codex plugin marketplace add .`. In ChatGPT desktop, open the Plugins Directory, select the `conveyancing-legal-skill` marketplace, and install **Conveyancing Legal Skill**. Restart the app if it does not appear. This installs the local copy for the signed-in desktop app. See [OpenAI's plugin packaging and installation guide](https://developers.openai.com/plugins/build/plugins). |
+| **ChatGPT desktop plugin** | Open a terminal in the extracted `conveyancing-legal-skill-v0.6.4` folder and run `codex plugin marketplace add .`. In ChatGPT desktop, open the Plugins Directory, select the `conveyancing-legal-skill` marketplace, and install **Conveyancing Legal Skill**. Restart the app if it does not appear. This installs the local copy for the signed-in desktop app. See [OpenAI's plugin packaging and installation guide](https://developers.openai.com/plugins/build/plugins). |
 | **ChatGPT Projects** | Create a Project. Copy `adapters/chatgpt/PROJECT_INSTRUCTIONS.md` into the Project instructions, then upload the root `SKILL.md` and only the reference files needed for that Project. Keep related files together where possible because the instructions use relative paths. This is a manual, knowledge-file installation; the Python CLI is not available in ordinary Projects chat. |
 | **Claude Code** | Open the extracted repository folder as the project. Claude Code discovers `.claude/skills/conveyancing-legal` and `CLAUDE.md`. Alternatively, copy that skill folder into the project and keep the referenced repository files accessible. |
 | **OpenAI Codex** | Open the extracted repository root as the workspace. Codex discovers `.agents/skills/conveyancing-legal/SKILL.md` and `AGENTS.md` in supported versions. |
@@ -51,7 +53,7 @@ For the Python CLI, install from that folder with the Quick start commands below
 
 ### Verify the downloaded ZIP
 
-Download the ZIP and its `.sha256` file from the same release. From the download directory, run `sha256sum -c conveyancing-legal-skill-v0.6.10.zip.sha256` on Linux, `shasum -a 256 -c conveyancing-legal-skill-v0.6.10.zip.sha256` on macOS, or compare the hash printed by `Get-FileHash .\conveyancing-legal-skill-v0.6.10.zip -Algorithm SHA256` on Windows with the value in the checksum file. Then extract the ZIP and confirm that the top-level folder contains `SKILL.md`, `LICENSE`, `README.md`, `src/`, `knowledge/`, `templates/`, and `adapters/`.
+Download the ZIP and its `.sha256` file from the same release. From the download directory, run `sha256sum -c conveyancing-legal-skill-v0.6.4.zip.sha256` on Linux, `shasum -a 256 -c conveyancing-legal-skill-v0.6.4.zip.sha256` on macOS, or compare the hash printed by `Get-FileHash .\conveyancing-legal-skill-v0.6.4.zip -Algorithm SHA256` on Windows with the value in the checksum file. Then extract the ZIP and confirm that the top-level folder contains `SKILL.md`, `LICENSE`, `README.md`, `src/`, `knowledge/`, `templates/`, and `adapters/`.
 
 ## Quick start (Python 3.10+)
 

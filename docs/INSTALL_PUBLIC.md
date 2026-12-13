@@ -1,4 +1,6 @@
-# Install the public-source Conveyancing Legal Skill
+# Install EW Conveyancing Legal
+
+The repository was renamed from `conveyancing-legal-skill`. The marketplace identifier and display name below remain unchanged for compatibility with existing installations.
 
 A GitHub URL in a normal chat is a link to source, not a plugin installation. Your host needs to load the package through its own installation feature. This repository does not contain another person's private ChatGPT installation, conversations, matter evidence, or private lender materials. Have the maintainer's permission before use; the [repository licence](../LICENSE) applies.
 
@@ -7,7 +9,7 @@ A GitHub URL in a normal chat is a link to source, not a plugin installation. Yo
 In a terminal with a current Codex CLI, add the repository marketplace:
 
 ```sh
-codex plugin marketplace add tarunag10/conveyancing-legal-skill
+codex plugin marketplace add tarunag10/ew-conveyancing-legal
 ```
 
 In ChatGPT desktop, open **Plugins**, select **Conveyancing Legal Skill**, choose **ew-conveyancing-legal**, and select **Install**. This is a local install, not web/mobile distribution. Start a new chat. If the current Codex CLI provides `codex plugin add`, the CLI equivalent after registering the marketplace is:
@@ -23,13 +25,13 @@ The two terminal commands can be joined with `&&` in Bash, Zsh or PowerShell 7. 
 On Claude Code v2.1.292 or later, review the source, then run this single command in a terminal:
 
 ```sh
-claude plugin install ew-conveyancing-legal --marketplace tarunag10/conveyancing-legal-skill
+claude plugin install ew-conveyancing-legal --marketplace tarunag10/ew-conveyancing-legal
 ```
 
 On older versions that support plugins, use the two native commands below:
 
 ```sh
-claude plugin marketplace add tarunag10/conveyancing-legal-skill
+claude plugin marketplace add tarunag10/ew-conveyancing-legal
 claude plugin install ew-conveyancing-legal@conveyancing-legal-skill
 ```
 
@@ -40,14 +42,14 @@ Run `claude plugin list` and start a new Claude Code session. This does not inst
 With Gemini CLI and Git installed, run in a terminal outside an interactive Gemini session:
 
 ```sh
-gemini extensions install https://github.com/tarunag10/conveyancing-legal-skill
+gemini extensions install https://github.com/tarunag10/ew-conveyancing-legal
 ```
 
 Review the native consent prompt, then start a new session. Check `gemini extensions list` and later use `gemini extensions update ew-conveyancing-legal`. The package includes the shared skills directory and `GEMINI.md`; it does not install into the Gemini consumer app. See [Gemini CLI's extension guide](https://geminicli.com/docs/extensions/reference/).
 
 ## Cursor
 
-On a Cursor client that supports importing plugins from a GitHub repository, open its plugin search and paste `https://github.com/tarunag10/conveyancing-legal-skill`, then review and install **EW Conveyancing Legal**. If that import is unavailable under your client or plan, open a local public checkout and use its existing project rules. See [Cursor's plugin distribution overview](https://cursor.com/blog/marketplace) and [a published example of repository import](https://developers.openai.com/learn/developers-codex-plugin).
+On a Cursor client that supports importing plugins from a GitHub repository, open its plugin search and paste `https://github.com/tarunag10/ew-conveyancing-legal`, then review and install **EW Conveyancing Legal**. If that import is unavailable under your client or plan, open a local public checkout and use its existing project rules. See [Cursor's plugin distribution overview](https://cursor.com/blog/marketplace) and [a published example of repository import](https://developers.openai.com/learn/developers-codex-plugin).
 
 ## ChatGPT web or mobile
 
