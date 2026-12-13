@@ -1,4 +1,5 @@
 """Regression tests for tools/check_release_docs.py. No network or client data."""
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,20 @@ class ReleaseDocsCheckTests(unittest.TestCase):
         result = run_checker()
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn("Release documentation check: PASS", result.stdout)
+
+    def test_source_release_target_drift_fails(self):
+        source = (ROOT / "README.md").read_text(encoding="utf-8")
+        candidate_text, replacements = re.subn(
+            r"(\*\*Source release target:\*\*\s*`v)[0-9]+\.[0-9]+\.[0-9]+(`)",
+            r"\g<1>0.0.0\2", source,
+        )
+        self.assertEqual(1, replacements)
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate = Path(tmp) / "README.md"
+            candidate.write_text(candidate_text, encoding="utf-8")
+            result = run_checker("--readme", str(candidate))
+        self.assertEqual(1, result.returncode)
+        self.assertIn("README source release target: document says 0.0.0", result.stderr)
 
     def test_readme_count_drift_fails(self):
         source = (ROOT / "README.md").read_text(encoding="utf-8")

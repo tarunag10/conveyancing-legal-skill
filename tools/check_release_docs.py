@@ -37,8 +37,7 @@ INVENTORY_CLAIMS = {
 
 VERSION_CLAIMS = {
     "README source version": r"\*\*Source version:\*\*\s*([0-9]+\.[0-9]+\.[0-9]+)",
-    "README artifact filename": r"conveyancing-legal-skill-v([0-9]+\.[0-9]+\.[0-9]+)",
-    "README release link": r"/releases/tag/v([0-9]+\.[0-9]+\.[0-9]+)",
+    "README source release target": r"\*\*Source release target:\*\*\s*`v([0-9]+\.[0-9]+\.[0-9]+)`",
 }
 
 

@@ -15,6 +15,8 @@ For the end-to-end setup pack, see [Conveyancing setup](docs/CONVEYANCING_SETUP.
 For the shortest supported install route in each host, see [Install the public skill](docs/INSTALL_PUBLIC.md). Pasting a repository URL into a normal chat does not install a plugin. The public source does not include privately distributed reference material.
 
 
+See the [capability and validation matrix](docs/CAPABILITIES.md) for implementation status, evidence and limits, and [source-watch coverage](docs/SOURCE_WATCH_COVERAGE.md) for monitoring gaps.
+
 ## What is included
 
 - 15 stages for intake, CDD/AML, title, searches, enquiries, finance, reporting, exchange, completion, tax, registration and closing. Each workflow output includes stage-specific deliverables and fillable evidence, findings, actions, client/lender decisions and human-review records. **39 transaction profiles**, including commercial, auction, unregistered, bridging, corporate, transfers, shared ownership and development.
@@ -31,9 +33,11 @@ For the shortest supported install route in each host, see [Install the public s
 
 ## Download the complete package
 
+**Source release target:** `v0.6.10` (not yet published).
+
 The current source is version 0.6.10; the latest published archive is [v0.6.4](https://github.com/tarunag10/ew-conveyancing-legal/releases/tag/v0.6.4) and does not contain later source changes. Use an exact commit checkout for the current source, or choose a published archive from [GitHub Releases](https://github.com/tarunag10/ew-conveyancing-legal/releases). The private ChatGPT release is distributed separately. The ZIP contains the repository source, canonical skill, knowledge modules, Python implementation, templates, tests, documentation, licence, and platform adapters. Extract it before installing; keep the directory structure intact.
 
-**Permission is required before any use.** The ZIP does not grant a licence. Read the included `LICENSE` and [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md), and obtain prior written permission from the copyright holder for the intended use. Commercial use requires separate prior written permission. Platform installation does not amount to legal verification, professional approval, or permission to use the contents. Check current law, lender instructions, firm requirements, and the supplied research at the point of use.
+**All rights reserved.** The ZIP does not grant a general licence. Subject to applicable law and platform terms, obtain prior written permission from the copyright holder for the intended use; commercial use requires separate permission. See `LICENSE` and [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md). Platform installation does not amount to legal verification, professional approval, or permission to use the contents. Check current law, lender instructions, firm requirements, and the supplied research at the point of use.
 
 Published archives and the marketplace retain the historical `conveyancing-legal-skill` name for compatibility; the repository is now `ew-conveyancing-legal`. The plugin identifier remains `ew-conveyancing-legal`.
 
@@ -141,7 +145,7 @@ Read `docs/SOURCE_VERIFICATION_REPORT.md`, `docs/VALIDATION_AND_LIMITATIONS.md`,
 
 ## Licence and confidentiality
 
-No licence is granted automatically. Any use, including internal evaluation or non-commercial research, requires prior written permission from the copyright holder. Using the tool on fee-earning client matters is likely commercial use and requires separate prior written permission. See [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md) for a permission request checklist. No proprietary Law Society forms, premium Handbook content, lender internal terms or third-party confidential legal pack is included or sublicensed. Official materials remain under their publisher's rights.
+No general licence is granted. Subject to applicable law and platform terms, use, including internal evaluation or non-commercial research, requires prior written permission from the copyright holder. Using the tool on fee-earning client matters is likely commercial use and requires separate prior written permission. See [`docs/USE_PERMISSION.md`](docs/USE_PERMISSION.md) for a permission request checklist. No proprietary Law Society forms, premium Handbook content, lender internal terms or third-party confidential legal pack is included or sublicensed. Official materials remain under their publisher's rights.
 
 ### Extract candidate lender conditions and compare documents
 

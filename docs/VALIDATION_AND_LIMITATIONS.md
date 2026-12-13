@@ -23,11 +23,11 @@
 - Run explicitly requested local OCR on bounded PDF or image input using installed Tesseract, Poppler and Pillow; results are unverified and must be compared against originals. Export action rows as a local CSV for manual case-system mapping; this does not connect to a vendor system.
 - Create editable **original** report Word documents, and replace explicit placeholders in a user-provided template while preserving unrelated runs and logging every change. Does not verify visual/layout fidelity or process tracked changes safely.
 - Check reference integrity, duplicate IDs, mandatory fields and skill architecture; run automated fictional scenario tests.
-- Network watcher, when explicitly enabled, checks **allowed public domains only** and stores byte hashes/HTTP metadata; does not determine legally material change or approve any new rule.
+- The local source watcher requires explicit network opt-in and checks **allowed public domains only**. It records technical fingerprints and HTTP metadata; it does not determine legal effect or approve a rule. The separately configured GitHub workflow has its own scheduled and manual triggers. See [coverage](SOURCE_WATCH_COVERAGE.md).
 
 ## Material limitations requiring solicitor/editorial review
 
-1. **Individual prescribed forms:** most 98 listings do not yet have a verified binary download/version, complete clause/panel-by-panel guidance, execution matrix, fee, or accurate requisition statistics. The protected Law Society and CPSE forms are excluded from reproduction. Links usually lead to the official *landing page* or catalogue, not to a PDF download.
+1. **Individual prescribed forms:** most of the 100 listings (98 base entries and two building-safety supplements) do not yet have a verified binary download/version, complete clause/panel-by-panel guidance, execution matrix, fee, or accurate requisition statistics. The protected Law Society and CPSE forms are excluded from reproduction. Links usually lead to the official *landing page* or catalogue, not to a PDF download.
 2. **Actual title evaluation:** OCR, plans, deeds, scales and boundary overlays cannot be reliably established by the text extractor. Structured JSON inputs need a careful human transcription and source citation. It cannot give an opinion on marketability or certify title.
 3. **Lender obligations:** no stored lender-specific UK Finance Part 2 tables, lender password-protected material or commercial banking instructions. Each live lender agreement, COT and security demand must be separately read, sourced and checked.
 4. **Completion:** no verified client account balance, lender drawdown, exchange authority, CLEARED same-day money, signed undertaking or legal authority for client transfer. Never treat `ready_to_send_funds: false` as a tool defect.
@@ -35,7 +35,7 @@
 6. **Building safety:** English high-rise applicability, complex landlord/leaseholder certificates, remediation and mortgage acceptance require specialist document review. Wales rules and territorial application differ.
 7. **Platform integrations:** the local plugin marketplace is registered and the CLI reports the plugin installed and enabled. Its visibility in the ChatGPT desktop UI has not been independently confirmed; it is not published to a workspace or the public directory. Claude Desktop, Cursor and Gemini account installation remain untested.
 8. **No secure multi-tenant document repository:** no retention/access-control layer, encryption-at-rest, firm DMS integration or case-management API. Sensitive files must stay in a firm's approved environment; this repo contains fictional fixtures only.
-9. **Monitoring:** GitHub Actions definitions exist but no schedule is active until separately installed/enabled in GitHub. Raw hashes may change for unrelated website layout updates. No automatic legal rule mutation.
+9. **Monitoring:** The repository workflow is configured for scheduled, manual and selected push runs; GitHub reported it active on 13 December 2026. This does not establish that a scheduled run succeeded or every source was reachable. Cached technical baselines can be lost; first observations are not comparisons. Content changes and failures require review; there is no automatic legal rule mutation. See [source-watch coverage](SOURCE_WATCH_COVERAGE.md).
 10. **Regulatory review:** firm-specific SRA/CLC confidentiality, AML, data protection, client money and professional indemnity obligations are not delegated to the software.
 
 ## Acceptance steps before deployment on actual matters

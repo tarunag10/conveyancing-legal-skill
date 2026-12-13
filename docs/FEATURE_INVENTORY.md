@@ -17,7 +17,7 @@
 | Buyer-side completion money reconciliation | Yes, executable | Input-only; actual client account/lender evidence not confirmed |
 | Narrow basic residential SDLT/LTT calculator | Yes, executable | Illustrative bands with freshness warnings; complex cases refused |
 | Selected statutory days / OS priority date | Yes, executable | Holiday list required; contractual notice analysis manual |
-| PDF/Word evidence text extraction | Yes, optional dependencies | Text only; OCR/visual signature or plan checks not provided |
+| PDF/Word evidence text extraction | Yes, optional dependencies | Text extraction and explicit bounded local OCR are available; OCR needs separate dependencies and visual signature or plan checks remain manual |
 | Editable original Word and replacement change logs | Yes, optional dependency | Only literal same-run placeholders; no protected form mutation or guaranteed preservation of layout |
 | Content change watcher | Yes, opt-in | Domain allowlist and SHA256; no actual law effect determination |
 | GitHub Actions CI / periodic watch definitions | Yes | GitHub repository has CI and scheduled source-watch definitions; ChatGPT does not execute them |
