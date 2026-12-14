@@ -81,3 +81,7 @@ For sale instructions, seller pack, replies, exchange, redemption or completion,
 ## Supervised multi-agent route
 
 For an explicit team review or a complex cross-domain matter, see [agent team architecture](docs/AGENT_TEAM.md) and [evaluation programme](docs/AGENT_EVALS.md). Use the deterministic plan in `python -m conveyancing_skill.agent_team plan full` (or a relevant explicit scope); dispatch the required roles in separate contexts only in an approved capable host. Load `knowledge/agents/PROTOCOL.md` and each role prompt/reference, preserve original evidence and conflicting findings, validate handoffs, and finish with separate independent QA and supervising-lawyer review. If no approved runtime or subagent support exists, state that clearly and mark a manual review as not independently executed. Never store live matter evidence or outputs in this public repository. The structural gate is not legal certification, approval or external action authority. The existing legal-pack assurance and live-source gates are unchanged.
+
+**Form LL / counter-fraud certificates:** Read `knowledge/practice/FORM_LL.md`, actual restriction wording and current PG19/PG82. Keep certificate signing separate from the underlying disposition.
+
+**Contractual control rights:** For options, pre-emption, conditional or development agreements and related notices, read `knowledge/practice/CONTRACTUAL_CONTROL.md` and current PG84. Record applicability, transitional dates and any earlier reporting trigger; do not assume 6 October 2027 is a verified last day.

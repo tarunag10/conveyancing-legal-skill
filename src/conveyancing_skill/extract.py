@@ -53,13 +53,24 @@ def extract_document(path: str, *, max_chars: int = 2_000_000) -> dict:
             raise LegalReviewRequired('DOCX extraction requires pip install -e ".[documents]"') from exc
         try:
             document=Document(str(p))
-            for i, paragraph in enumerate(document.paragraphs,1):
-                if paragraph.text.strip():
-                    elements.append({'location':f'paragraph {i}','text':paragraph.text.strip()})
-            for ti, table in enumerate(document.tables,1):
-                for ri,row in enumerate(table.rows,1):
-                    for ci,cell in enumerate(row.cells,1):
-                        if cell.text.strip():elements.append({'location':f'table {ti}, row {ri}, cell {ci}','text':cell.text.strip()})
+            # Walk body XML in document order: paragraphs and tables may alternate.
+            from docx.oxml.ns import qn
+            from docx.table import Table
+            from docx.text.paragraph import Paragraph
+            pi = ti = 0
+            for child in document.element.body.iterchildren():
+                if child.tag == qn('w:p'):
+                    pi += 1
+                    paragraph = Paragraph(child, document)
+                    if paragraph.text.strip():
+                        elements.append({'location': f'paragraph {pi}', 'text': paragraph.text.strip()})
+                elif child.tag == qn('w:tbl'):
+                    ti += 1
+                    table = Table(child, document)
+                    for ri, row in enumerate(table.rows, 1):
+                        for ci, cell in enumerate(row.cells, 1):
+                            if cell.text.strip():
+                                elements.append({'location': f'table {ti}, row {ri}, cell {ci}', 'text': cell.text.strip()})
             if document.sections:
                 warnings.append('Headers, footers, text boxes, tracked changes and drawings must be checked in original Word file; extraction may omit them')
         except Exception as exc:

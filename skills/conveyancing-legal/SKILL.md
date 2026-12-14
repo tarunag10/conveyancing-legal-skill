@@ -41,3 +41,9 @@ For SDLT eligibility, joint purchasers, replacement main residences, worldwide o
 ## Seller-side freehold sales
 
 For sale instructions, seller pack, replies, exchange, redemption or completion, load `knowledge/practice/SELLER_FREEHOLD_SALE.md` and `templates/SELLER_FREEHOLD_SALE.md`. Use the registered-freehold-sale profile for conventional whole-title sales. For commercial, tenanted and auction matters also apply the relevant existing specialist routes. Use learning mode for explanations and the same evidence and supervising-solicitor approval gates for all modes.
+
+**Form LL / counter-fraud certificates:** Read `knowledge/practice/FORM_LL.md`, actual restriction wording and current PG19/PG82. Keep certificate signing separate from the underlying disposition.
+
+**Contractual control rights:** For options, pre-emption, conditional or development agreements and related notices, read `knowledge/practice/CONTRACTUAL_CONTROL.md` and current PG84. Record applicability, transitional dates and any earlier reporting trigger; do not assume 6 October 2027 is a verified last day.
+
+**Evidence and matter follow-through:** Use `docs/EVIDENCE_REVIEW.md` for exact extracted-location checks, unresolved conflicts and issue-to-enquiry/lender/registration handoff. The optional structured PDF parser is described in `docs/STRUCTURED_PDF.md`; its ordering and table candidates require visual review and do not replace OCR.

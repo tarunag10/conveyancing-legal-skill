@@ -45,3 +45,7 @@ For each open `Legal source review` issue:
 | `fetch_failed` | Failed request/timeout/other error | Retry or manually check; not proof unchanged |
 
 Use GitHub Actions status for operational health; an ordinary change-detection event should not make the scheduled workflow fail. A failed workflow after these changes means actual operational troubleshooting is needed (for example missing GitHub permissions or a code error). GitHub issue creation requires `issues:write` for the workflow token.
+
+## Release-state handoff
+
+Record separately: source checked or inaccessible; candidate change and source version; legal review and decision; repository commit and test results; deployed plugin version and release; host acceptance test. A successful fetch or CI run does not imply legal approval or plugin publication. Capture last successful run and failures from actual workflow evidence; do not infer that a scheduled run occurred. Compare the installed release against the repository explicitly and record unknown when the host cannot be queried.
