@@ -9,6 +9,8 @@ Matter / title(s) / reviewer / actual review date:
 - [ ] Executed transfer/charge/deeds and attestation method reviewed against current HMLR guidance
 - [ ] Existing charges and DS1/e-DS1 or undertakings accounted for; incoming charge registered at correct rank
 - [ ] Every applicable restriction: exact wording, certificate/consent/deed, source and evidence attached
+- [ ] For applicable identity evidence, PG67 verifier role, practising status, route and form reviewed separately
+- [ ] For Form LL/company counter-fraud certificates, individual authority and precise professional designation, own-name personal signature, exact wording/date and accepted signing method reviewed against PG19/PG82; practitioner approval still required
 - [ ] SDLT5 / WRA certificate where required, or documented non-notifiability basis
 - [ ] Correct application type and verified current fee, reference, priority search and expiry
 - [ ] Landlord/management notice/covenant/certificate requirements identified and evidenced if triggered
