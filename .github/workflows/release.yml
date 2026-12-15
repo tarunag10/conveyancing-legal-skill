@@ -75,11 +75,12 @@ jobs:
         run: python tools/check_release_docs.py
 
       - name: Install package
-        run: python -m pip install -e ".[documents,ocr]"
+        run: python -m pip install -e ".[documents,ocr,structured-pdf]" reportlab
 
       - name: Validate package and run tests
         env:
           PYTHONPATH: src
+          REQUIRE_STRUCTURED_PDF: "1"
         run: |
           python -m conveyancing_skill.cli validate
           python -m unittest discover -s tests -v
