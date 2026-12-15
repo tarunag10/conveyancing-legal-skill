@@ -16,6 +16,10 @@
 
 “Electronic signature” is not one universal registration route. A deed validly signed in law is not automatically eligible for HMLR registration by that signing method. HMLR acceptance is separate from (1) lender/chargee instructions, (2) the transaction parties' authority and agreement to the method, and (3) the firm's professional risk, identity, AML, fraud, file-retention and supervisor approval. Record each separately. A lender may require wet ink, its own platform, witness arrangements or other conditions even where HMLR accepts a method.
 
+## Form LL and company counter-fraud restriction certificates
+
+From 14 December 2026 PG19 sections 3.1.5.4, 3.1.5.6 and 3.1.6.8 permit wet ink or a simple electronic signature for these certificates. Verify the individual certifier's authority under rule 217A(2), their precise designation where CILEX-qualified, personal signature in their own name, first-person certificate, authenticity, restriction wording and date. Under [PG82 section 7](https://www.gov.uk/government/publications/electronic-signatures-accepted-by-hm-land-registry-pg82/practice-guide-82-electronic-signatures-accepted-by-hm-land-registry), a typed name or inserted signature image can qualify where it shows intent to authenticate. This is not a deed or CCES certificate route; it does not permit delegated signing or convert a PG67 identity verifier into an authorised certifier. See [registration](REGISTRATION.md) for the separate eligibility gate and qualified practitioner review.
+
 ## Eligibility preflight before choosing a route
 
 For each instrument, record the instrument's purpose, title status, disposition type, parties/capacities, exact signing method, lender requirements and the human reviewer. Do not choose the method from the file extension or the platform's label alone.

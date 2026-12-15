@@ -131,7 +131,156 @@
     },
     "registration": {
       "type": "object",
-      "additionalProperties": true
+      "additionalProperties": true,
+      "properties": {
+        "identity_verifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "form": {
+                "type": "string"
+              },
+              "professional_evidence_ref": {
+                "type": "string"
+              },
+              "identity_evidence_ref": {
+                "type": "string"
+              },
+              "id5_evidence_ref": {
+                "type": "string"
+              },
+              "video_screenshot_ref": {
+                "type": "string"
+              },
+              "professional_status_checked": {
+                "type": "boolean"
+              },
+              "personal_conveyancing_authority_confirmed": {
+                "type": "boolean"
+              },
+              "currently_practising": {
+                "type": "boolean"
+              },
+              "independent_of_subject_and_transaction": {
+                "type": "boolean"
+              },
+              "id3_route_conditions_checked": {
+                "type": "boolean"
+              },
+              "resident_overseas": {
+                "type": "boolean"
+              },
+              "uk_conveyancer_not_possible": {
+                "type": "boolean"
+              },
+              "local_practice_authority_confirmed": {
+                "type": "boolean"
+              },
+              "authority_evidence_language_checked": {
+                "type": "boolean"
+              },
+              "both_serving_together_overseas": {
+                "type": "boolean"
+              },
+              "verifier_passport_number_recorded": {
+                "type": "boolean"
+              },
+              "video_call_used": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "compliance_route": {
+                "type": "string"
+              },
+              "alternative_route_evidence_ref": {
+                "type": "string"
+              },
+              "alternative_route_reviewed_by_practitioner": {
+                "type": "boolean"
+              },
+              "counter_fraud_certificate": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "professional_designation": {
+                    "type": "string"
+                  },
+                  "signer_name": {
+                    "type": "string"
+                  },
+                  "professional_evidence_ref": {
+                    "type": "string"
+                  },
+                  "certificate_evidence_ref": {
+                    "type": "string"
+                  },
+                  "signed_date": {
+                    "type": "string"
+                  },
+                  "signature_method": {
+                    "type": "string"
+                  },
+                  "personal_conveyancing_authority_confirmed": {
+                    "type": "boolean"
+                  },
+                  "professional_status_checked": {
+                    "type": "boolean"
+                  },
+                  "personally_signed": {
+                    "type": "boolean"
+                  },
+                  "signed_in_own_name": {
+                    "type": "boolean"
+                  },
+                  "first_person_certificate": {
+                    "type": "boolean"
+                  },
+                  "restriction_wording_matched": {
+                    "type": "boolean"
+                  },
+                  "authenticity_checked": {
+                    "type": "boolean"
+                  },
+                  "historical_practice_reviewed": {
+                    "type": "boolean"
+                  },
+                  "company_officer_requirements_reviewed": {
+                    "type": "boolean"
+                  },
+                  "intent_to_authenticate_confirmed": {
+                    "type": "boolean"
+                  },
+                  "pg82_section7_checked": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "wording": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     },
     "execution": {
       "type": "array",

@@ -9,6 +9,8 @@ from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
+from .professional_eligibility import SOURCE_URLS, certificate_findings, identity_findings
+
 ROOT = Path(__file__).resolve().parents[2]
 if not (ROOT/'knowledge').is_dir():
     ROOT=Path(__file__).resolve().parent/'data'
@@ -280,7 +282,15 @@ def review_matter(m:dict):
             add('UNPROVEN_CHARGE_DISCHARGE',['R2','R3','R4'],f'Claimed {state} for charge {c.get("id","unknown")}','Satisfactory executed/recorded discharge and full scope of release','Obtain discharge evidence and verify registration / lender acceptance',c.get('evidence_ref'),blocker=True,document_id=c.get('evidence_document_id'),locator=c.get('evidence_locator'))
         elif state not in ('vacated','discharged','redeemed','released'):
             add('OUTSTANDING_CHARGE',['R2','R3','R4'],f'Charge {c.get("id","unknown")} not proven discharged','Redemption and release mechanism','Seek documentary release and assess lender priority',c.get('evidence_ref'),blocker=True,document_id=c.get('evidence_document_id'),locator=c.get('evidence_locator'))
-    for r in m.get('restrictions',[]):
+    for code, message, source in identity_findings(m.get('identity_verifications', [])):
+        add(code, ['R2','R4'], message, 'Professional status and identity evidence', 'Review identity route and professional evidence with practitioner', blocker=True)
+        issues[-1]['authority_url'] = SOURCE_URLS[source]
+    for index, r in enumerate(m.get('restrictions',[]), 1):
+        for code, message, source in certificate_findings(r):
+            add(f'REG-CERT-{index}-{code}', ['R2','R4'], message, 'Certificate and professional authority evidence',
+                'Review actual certificate and professional authority with practitioner', r.get('evidence_ref'),
+                blocker=True, document_id=r.get('evidence_document_id'), locator=r.get('evidence_locator'))
+            issues[-1]['authority_url'] = SOURCE_URLS[source]
         if r.get('required') and (r.get('status') not in ('verified','authorised_waiver') or not r.get('evidence_ref') or r.get('checked_by_human') is not True):
             add('UNSATISFIED_RESTRICTION',['R2','R4'],r.get('wording','Restriction recorded'),'Correct certificate/consent or registrar-acceptable removal','Request evidence satisfying the exact restriction',r.get('evidence_ref'),blocker=True,document_id=r.get('evidence_document_id'),locator=r.get('evidence_locator'))
     access=m.get('access',{})

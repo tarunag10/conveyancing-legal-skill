@@ -598,5 +598,50 @@
     "last_verified_date": "2026-12-02",
     "verification_status": "official_source_checked; solicitor_review_pending",
     "legal_reviewer_approved": false
+  },
+  {
+    "id": "r-hmlr-pg67-professional-identity",
+    "proposition": "Identity verifier eligibility is route-specific: authorised conveyancers and specified additional professionals may verify identity; this is distinct from authority to certify restriction compliance.",
+    "source_id": "hmlr-pg67",
+    "authority_url": "https://www.gov.uk/government/publications/evidence-of-identity-conveyancers/practice-guide-67-evidence-of-identity-conveyancers",
+    "reference": "sections 3.1–3.2, 8.3–8.6, 9.1–9.2",
+    "authority_type": "official_guidance",
+    "jurisdiction": "England and Wales",
+    "effective_date": null,
+    "applicability": "proposed_guidance_pending_practitioner_approval",
+    "transitional_or_scope_note": "PG67 update 14 December 2026 clarifies CILEX conveyancing designation, not a new statutory commencement; verify current status and actual ID route.",
+    "last_verified_date": "2026-12-15",
+    "verification_status": "official_source_checked; solicitor_review_pending",
+    "legal_reviewer_approved": false
+  },
+  {
+    "id": "r-hmlr-pg19-counter-fraud-certifier",
+    "proposition": "Form LL and company counter-fraud certificates require the personally authorised individual certifier, including properly designated CILEX conveyancing practitioners, signing in their own name; identity-only or delegated staff status is insufficient.",
+    "source_id": "hmlr-pg19",
+    "authority_url": "https://www.gov.uk/government/publications/notices-restrictions-and-protection-of-third-party-interests-pg19/practice-guide-19-notices-restrictions-and-the-protection-of-third-party-interests-in-the-register",
+    "reference": "sections 3.1.5.6 and 3.1.6.8; LRR 2003 rule 217A(2)",
+    "authority_type": "official_guidance",
+    "jurisdiction": "England and Wales",
+    "effective_date": null,
+    "applicability": "proposed_guidance_pending_practitioner_approval",
+    "transitional_or_scope_note": "Clarification dated 14 December 2026; verify individual authority, precise designation and the exact restriction. Do not backdate entitlement.",
+    "last_verified_date": "2026-12-15",
+    "verification_status": "official_source_checked; solicitor_review_pending",
+    "legal_reviewer_approved": false
+  },
+  {
+    "id": "r-hmlr-pg19-counter-fraud-signature",
+    "proposition": "HMLR accepts wet ink or a qualifying simple electronic signature on counter-fraud certificates; the personal certification requirements remain.",
+    "source_id": "hmlr-pg19",
+    "authority_url": "https://www.gov.uk/government/publications/notices-restrictions-and-protection-of-third-party-interests-pg19/practice-guide-19-notices-restrictions-and-the-protection-of-third-party-interests-in-the-register",
+    "reference": "sections 3.1.5.4, 3.1.5.6 and 3.1.6.8; PG82 section 7",
+    "authority_type": "official_guidance",
+    "jurisdiction": "England and Wales",
+    "effective_date": "2026-12-14",
+    "applicability": "proposed_guidance_pending_practitioner_approval",
+    "transitional_or_scope_note": "Practice change, not statute; historic signing or transition uncertainty requires practitioner review. Not a deed execution or universal ID-form signing route.",
+    "last_verified_date": "2026-12-15",
+    "verification_status": "official_source_checked; solicitor_review_pending",
+    "legal_reviewer_approved": false
   }
 ]

@@ -8,6 +8,7 @@ from decimal import Decimal, InvalidOperation
 
 from .matter_store import MatterError, validate_matter
 from .matter_intelligence import contradictions, normalize
+from .professional_eligibility import certificate_findings, identity_findings
 
 SOURCE_DATE = '2026-11-20'
 AUTHORITIES = {
@@ -20,6 +21,8 @@ AUTHORITIES = {
     'hmlr_pg50':{'url':'https://www.gov.uk/government/publications/requisition-and-cancellation-procedures/practice-guide-50-requisition-and-cancellation-procedures','checked':'2026-11-20'},
     'hmlr_drs':{'url':'https://www.gov.uk/government/publications/digital-registration-service','checked':'2026-11-20'},
     'hmlr_execution':{'url':'https://www.gov.uk/government/publications/execution-of-deeds','checked':'2026-11-20'},
+    'hmlr_pg67':{'url':'https://www.gov.uk/government/publications/evidence-of-identity-conveyancers/practice-guide-67-evidence-of-identity-conveyancers','checked':'2026-12-15'},
+    'hmlr_pg19':{'url':'https://www.gov.uk/government/publications/notices-restrictions-and-protection-of-third-party-interests-pg19/practice-guide-19-notices-restrictions-and-the-protection-of-third-party-interests-in-the-register','checked':'2026-12-15'},
     'hmlr_pg8':{'url':'https://www.gov.uk/government/publications/execution-of-deeds/practice-guide-8-execution-of-deeds','checked':'2026-12-09'},
     'hmlr_pg82':{'url':'https://www.gov.uk/government/publications/electronic-signatures-accepted-by-hm-land-registry-pg82/practice-guide-82-electronic-signatures-accepted-by-hm-land-registry','checked':'2026-12-09'},
     'hmlr_pg85':{'url':'https://www.gov.uk/government/publications/dispositionary-documents-and-qualified-electronic-signatures-pg85/practice-guide-85-dispositionary-documents-and-qualified-electronic-signatures','checked':'2026-12-09'},
@@ -249,7 +252,20 @@ def registration_preflight(m:dict)->list[dict]:
         o.append(issue('REG-TITLE','No title numbers provided for registered application','high',refs,'Compare with official copies and executed deeds.'))
     if not r.get('deeds_reviewed'):
         o.append(issue('REG-DEEDS','Executed deeds not confirmed as reviewed','high',refs,'Check actual original/electronic execution against current HMLR practice guides.'))
-    if r.get('restrictions') and any(x.get('status')!='satisfied_with_evidence' for x in r.get('restrictions',[])):
+    for code, message, source in identity_findings(r.get('identity_verifications', [])):
+        o.append(issue('REG-'+code, message, 'critical', refs, 'Review primary evidence with supervising practitioner.', 'solicitor', source))
+    restrictions = r.get('restrictions', [])
+    if not isinstance(restrictions, list):
+        o.append(issue('REG-RESTRICTIONS-RECORD', 'Restrictions must be recorded as an array', 'critical', refs))
+        restrictions = []
+    for index, restriction in enumerate(restrictions, 1):
+        if not isinstance(restriction, dict):
+            o.append(issue(f'REG-RESTRICTION-{index}-RECORD', 'Restriction record must be an object', 'critical', refs))
+            continue
+        for code, message, source in certificate_findings(restriction):
+            o.append(issue(f'REG-CERT-{index}-{code}', message, 'critical', refs,
+                           'Review signed certificate and primary evidence with supervising practitioner.', 'solicitor', source))
+    if any(not isinstance(x, dict) or x.get('status')!='satisfied_with_evidence' for x in restrictions):
         o.append(issue('REG-RESTRICTION','Title restriction not evidenced as satisfied','critical',refs,'Obtain proper consent, certificate or other compliance evidence.'))
     if r.get('tax_return_required') and not r.get('tax_certificate_ref'):
         o.append(issue('REG-TAX','Missing tax certificate/evidence','high',refs,'Check SDLT5/LTT certificate or applicable no-return grounds.'))
