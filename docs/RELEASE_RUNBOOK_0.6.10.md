@@ -21,25 +21,25 @@ Do not tag an earlier commit: the tag must include the release-document checker 
 RELEASE_COMMIT="$(git rev-parse HEAD)"
 
 PYTHONPATH=src python tools/check_release_docs.py
-# expect: PASS (version 0.6.10; 83 sources, 63 rules, 100 forms, 15 stages, 39 profiles)
+# expect: PASS (version 0.6.10; 83 sources, 66 rules, 100 forms, 15 stages, 39 profiles)
 
 PYTHONPATH=src python -m conveyancing_skill.cli validate
 # expect: PASS, 0.6.10, the same counts
 
 python -m pip install -e '.[documents,ocr,structured-pdf,dev]' reportlab
 REQUIRE_STRUCTURED_PDF=1 PYTHONPATH=src python -m unittest discover -s tests
-# expect: Ran 483 tests ... OK (skipped=7)
+# expect: Ran 497 tests ... OK (skipped=7)
 # skipped tests need local Tesseract tools or HMLR_WORD_SOURCE_DIR
 
 python tools/package_release.py \
   --ref "$RELEASE_COMMIT" --version 0.6.10 \
   --output dist/conveyancing-legal-skill-v0.6.10.zip
 
-unzip -Z1 dist/conveyancing-legal-skill-v0.6.10.zip | grep -vc '/$'   # 520 files
-unzip -Z1 dist/conveyancing-legal-skill-v0.6.10.zip | wc -l           # 619 entries
+unzip -Z1 dist/conveyancing-legal-skill-v0.6.10.zip | grep -vc '/$'   # 523 files
+unzip -Z1 dist/conveyancing-legal-skill-v0.6.10.zip | wc -l           # 622 entries
 ```
 
-The tag-built archive has **520 file entries** and **99 directory entries**: **619 `unzip -Z1` entries** in total, including this runbook. `unzip -l` also counts directory entries, so use `unzip -Z1` for the count.
+The tag-built archive has **523 file entries** and **99 directory entries**: **622 `unzip -Z1` entries** in total, including this runbook. `unzip -l` also counts directory entries, so use `unzip -Z1` for the count.
 
 ```bash
 git fetch origin --prune --tags
@@ -115,8 +115,8 @@ gh release download v0.6.10 --dir "$tmp"
 (cd "$tmp" && sha256sum -c conveyancing-legal-skill-v0.6.10.zip.sha256)
 
 ZIP="$tmp/conveyancing-legal-skill-v0.6.10.zip"
-unzip -Z1 "$ZIP" | grep -vc '/$'   # 520 files
-unzip -Z1 "$ZIP" | wc -l           # 619 entries (520 files + 99 dirs)
+unzip -Z1 "$ZIP" | grep -vc '/$'   # 523 files
+unzip -Z1 "$ZIP" | wc -l           # 622 entries (523 files + 99 dirs)
 sha256sum "$ZIP"
 gh run view "$RUN_ID" --log | grep "SHA-256"   # must match the published checksum
 ```
@@ -139,7 +139,7 @@ unzip -p "$ZIP" "$P/pyproject.toml"                      | grep -F 'version = "0
 unzip -p "$ZIP" "$P/src/conveyancing_skill/__init__.py"  | grep -F '0.6.10'
 unzip -p "$ZIP" "$P/README.md"                           | grep -F '**Source version:** 0.6.10'
 unzip -p "$ZIP" "$P/README.md"                           | grep -F '**100 indexed forms**'
-unzip -p "$ZIP" "$P/README.md"                           | grep -F '**83 authoritative source records** and **63 indexed legal rules**'
+unzip -p "$ZIP" "$P/README.md"                           | grep -F '**83 authoritative source records** and **66 indexed legal rules**'
 unzip -p "$ZIP" "$P/CHANGELOG.md" | head -1
 # expect: ## 0.6.10 — 9 December 2026
 
@@ -172,10 +172,10 @@ PYTHONPATH=src python tools/check_release_docs.py
 # expect: PASS, 0.6.10
 
 REQUIRE_STRUCTURED_PDF=1 PYTHONPATH=src python -m unittest discover -s tests
-# expect: Ran 483 tests ... OK (skipped=7)
+# expect: Ran 497 tests ... OK (skipped=7)
 
 PYTHONPATH=src python -m conveyancing_skill.cli validate
-# expect: PASS, 0.6.10, 83 sources / 63 rules / 100 forms / 15 stages / 39 profiles
+# expect: PASS, 0.6.10, 83 sources / 66 rules / 100 forms / 15 stages / 39 profiles
 
 git status --porcelain
 # expect: empty
@@ -191,5 +191,5 @@ git status --porcelain
 ## Notes
 
 - The local `dist/` ZIP is a verification build. The workflow rebuilds from the tag and publishes its own ZIP, checksum and SBOM; use only those published assets.
-- The archive counts above apply only while the release commit contains **519 files** other than this runbook, making **520 with it, and 99 directories**. Recount after any further commit.
+- The archive counts above apply only while the release commit contains **522 files** other than this runbook, making **523 with it, and 99 directories**. Recount after any further commit.
 - Validation and tests are software checks only. They are not legal verification, lender approval or solicitor sign-off.

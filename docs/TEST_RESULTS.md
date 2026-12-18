@@ -1,4 +1,8 @@
-# Current source validation: 0.6.10
+# Validation after PR #49 (PG67/PG19 preflight)
+
+18 December 2026, PR #49 branch rebased on main commit `f502bf4`: `REQUIRE_STRUCTURED_PDF=1 python -m unittest discover -s tests` with the full extras ran **497 tests: OK (skipped=7)**. `tools/check_release_docs.py` returned PASS at 0.6.10 with **66 rules** (up from 63), 83 sources, 100 forms, 15 stages and 39 profiles; `conveyancing validate` returned PASS. These are software checks only; qualified solicitor review of the PG67/PG19 change remains pending and is not implied by this record.
+
+# Source validation: 0.6.10 (before PR #49)
 
 15 December 2026, commit `e05ded697dbadbab87ad0136cdc304ac144c5878` (main after PR #48): local `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests` on Python 3.12 with only the `documents` extra installed ran **483 tests: OK (skipped=24)**. The skips need optional local tools or settings: Tesseract, `pdftoppm`, Pillow, pdfplumber, `HMLR_WORD_SOURCE_DIR` for official Word render tests, and POSIX publication checks. GitHub `Offline skill verification` passed all six jobs (tests on 3.10/3.11/3.12, quality, audit, wheel) and CodeQL `Analyze Python` passed for this commit. `PYTHONPATH=src python3 tools/check_release_docs.py` returned PASS at 0.6.10 (83 sources, 63 rules, 100 forms, 15 stages, 39 profiles), and `conveyancing validate` returned PASS with the same counts. These are software and packaging checks only; none is legal approval.
 
