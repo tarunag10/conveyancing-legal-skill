@@ -21,9 +21,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install -e '.[documents,ocr,dev]'
+      - run: python -m pip install -e '.[documents,ocr,dev,structured-pdf]' reportlab
       - run: python tools/check_release_docs.py
       - run: python -m unittest discover -s tests -v
+        env:
+          REQUIRE_STRUCTURED_PDF: "1"
       - run: PYTHONPATH=src python -m conveyancing_skill.cli validate
 
   quality:
@@ -46,7 +48,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[documents,dev]'
+      - run: python -m pip install -e '.[documents,dev,structured-pdf]'
       - run: python -m pip_audit --skip-editable
 
   wheel:
@@ -81,3 +83,27 @@ jobs:
           print("wheel reference bundle OK", conveyancing_skill.__version__)
           PY
       - run: wheelcheck/bin/python -m conveyancing_skill.agent_team validate
+      - name: Verify base wheel refuses absent optional parser
+        run: |
+          wheelcheck/bin/python - <<'PYCODE'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from conveyancing_skill.engine import LegalReviewRequired
+          from conveyancing_skill.pdfplumber_adapter import parse_pdf
+          with TemporaryDirectory() as directory:
+              path = Path(directory) / "fixture.pdf"
+              path.write_bytes(b"%PDF-1.4")
+              try:
+                  parse_pdf(str(path))
+              except LegalReviewRequired as exc:
+                  assert "optional structured-pdf extra" in str(exc), str(exc)
+              else:
+                  raise AssertionError("Missing parser was not refused")
+          PYCODE
+      - name: Verify installed wheel with structured parser
+        env:
+          REQUIRE_STRUCTURED_PDF: "1"
+        run: |
+          wheel="$(find dist -maxdepth 1 -name '*.whl' -print -quit)"
+          wheelcheck/bin/python -m pip install "$wheel[structured-pdf]" reportlab pypdf
+          wheelcheck/bin/python -m unittest discover -s tests -p test_structured_document.py -v

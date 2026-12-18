@@ -1,8 +1,20 @@
+# Validation after PR #49 (PG67/PG19 preflight)
+
+18 December 2026, PR #49 branch rebased on main commit `f502bf4`: `REQUIRE_STRUCTURED_PDF=1 python -m unittest discover -s tests` with the full extras ran **497 tests: OK (skipped=7)**. `tools/check_release_docs.py` returned PASS at 0.6.10 with **66 rules** (up from 63), 83 sources, 100 forms, 15 stages and 39 profiles; `conveyancing validate` returned PASS. These are software checks only; qualified solicitor review of the PG67/PG19 change remains pending and is not implied by this record.
+
+# Source validation: 0.6.10 (before PR #49)
+
+15 December 2026, commit `e05ded697dbadbab87ad0136cdc304ac144c5878` (main after PR #48): local `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests` on Python 3.12 with only the `documents` extra installed ran **483 tests: OK (skipped=24)**. The skips need optional local tools or settings: Tesseract, `pdftoppm`, Pillow, pdfplumber, `HMLR_WORD_SOURCE_DIR` for official Word render tests, and POSIX publication checks. GitHub `Offline skill verification` passed all six jobs (tests on 3.10/3.11/3.12, quality, audit, wheel) and CodeQL `Analyze Python` passed for this commit. `PYTHONPATH=src python3 tools/check_release_docs.py` returned PASS at 0.6.10 (83 sources, 63 rules, 100 forms, 15 stages, 39 profiles), and `conveyancing validate` returned PASS with the same counts. These are software and packaging checks only; none is legal approval.
+
+# 0.6.4 tree validation after the release-document update
+
+9 December 2026, commit `ae8937a` (then the 0.6.4 main tree, later superseded by 0.6.5–0.6.10): `python -m unittest discover -s tests` ran **348 tests: OK (skipped=6)** locally with the `documents` extra. A `HEAD`-mode package build produced **452 file entries**, **89 directory entries** and **541 `unzip -Z1` entries**; `tools/check_release_docs.py` returned PASS. This is a historical record only; it does not describe the current source.
+
 # Main-branch verification before agent-team addition
 
 8 December 2026, commit `1d5fd47c10ebb18ad669e790fac8fecd13782b68`: GitHub Actions [Offline skill verification](https://github.com/tarunag10/conveyancing-legal-skill/actions/runs/48134322094) succeeded; Python 3.12 reported 320 tests (318 passed, two skipped), with Python 3.10 and 3.11 jobs, quality, dependency audit and wheel build successful. This is a historical baseline, not the result for later changes. New agent-team eval-grader tests are offline; no live-model evaluation or expert legal review has been executed by this record.
 
-# Current release validation: 0.6.4
+# 0.6.4 release validation (historical)
 
 5 December 2026, after merging the v0.6.4 registered freehold seller workflow: `python -m unittest discover -s tests` ran **299 tests: OK (skipped=2)**, and `tools/check_release_docs.py`, ruff, mypy, the registry validator and a `--ref HEAD` package build all passed locally at version 0.6.4. The GitHub `Offline skill verification` run passed all six jobs (tests on 3.10/3.11/3.12, quality, audit, wheel) and the CodeQL `Analyze Python` job passed for commit `a57a78e`. These checks cover software behaviour and packaging only; none of them is legal approval.
 

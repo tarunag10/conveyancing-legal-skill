@@ -1,6 +1,6 @@
 # Using this repository with a coding agent
 
-Repository: https://github.com/tarunag10/conveyancing-legal-skill
+Repository: https://github.com/tarunag10/ew-conveyancing-legal
 
 ## Before you start
 
@@ -20,7 +20,7 @@ Do not provide live client, identity, financial, privileged or confidential matt
 ## Copy-paste task prompt
 
 ```text
-Work in the repository at https://github.com/tarunag10/conveyancing-legal-skill.
+Work in the repository at https://github.com/tarunag10/ew-conveyancing-legal.
 
 I have written permission for this task. The permission and its limits are:
 [quote or describe them; if permission is absent, stop]

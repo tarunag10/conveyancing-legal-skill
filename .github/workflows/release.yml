@@ -75,11 +75,12 @@ jobs:
         run: python tools/check_release_docs.py
 
       - name: Install package
-        run: python -m pip install -e ".[documents,ocr]"
+        run: python -m pip install -e ".[documents,ocr,structured-pdf]" reportlab
 
       - name: Validate package and run tests
         env:
           PYTHONPATH: src
+          REQUIRE_STRUCTURED_PDF: "1"
         run: |
           python -m conveyancing_skill.cli validate
           python -m unittest discover -s tests -v
@@ -135,7 +136,7 @@ jobs:
           printf '%s  %s\n' "$digest" "$archive" | sha256sum --check --strict
 
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
           subject-path: dist/conveyancing-legal-skill-v${{ env.VERSION }}.zip
 
