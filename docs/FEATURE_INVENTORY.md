@@ -17,11 +17,19 @@
 | Buyer-side completion money reconciliation | Yes, executable | Input-only; actual client account/lender evidence not confirmed |
 | Narrow basic residential SDLT/LTT calculator | Yes, executable | Illustrative bands with freshness warnings; complex cases refused |
 | Selected statutory days / OS priority date | Yes, executable | Holiday list required; contractual notice analysis manual |
-| PDF/Word evidence text extraction | Yes, optional dependencies | Text extraction and explicit bounded local OCR are available; OCR needs separate dependencies and visual signature or plan checks remain manual |
+| PDF/Word evidence text extraction | Yes, optional dependencies | Text extraction, explicit bounded local OCR and experimental structured PDF parsing are available; OCR and structured output need separate dependencies, and visual signature or plan checks remain manual |
 | Editable original Word and replacement change logs | Yes, optional dependency | Only literal same-run placeholders; no protected form mutation or guaranteed preservation of layout |
 | Content change watcher | Yes, opt-in | Domain allowlist and SHA256; no actual law effect determination |
 | GitHub Actions CI / periodic watch definitions | Yes | GitHub repository has CI and scheduled source-watch definitions; ChatGPT does not execute them |
 | Test scenarios | Yes | Fictional stress tests in `tests/fixtures` with Python unit tests |
+| Registered freehold seller workflow | Yes (evidence-linked workflow, form guidance, pack and completion worksheets) | Public guidance checked 5 December 2026; licensed form binaries and matter-specific lender instructions require separate review |
+| AP1 preparation and register amendments | Yes (route guidance, evidence input, validator, optional Word draft) | AP1 Word and PDF hashes checked 8 December 2026; classification, priority, fee and authority decisions remain with the supervising solicitor |
+| Common HMLR forms preparation and official Word review copies | Yes (form guides, evidence templates, official Word review copies for TR1, TP1, CH1, DS1, OS1, OS2, FR1 and AS1) | Form revisions and hashes checked 8 December 2026; completion mapping, layout and execution need review |
+| OS1/OS2 priority search date validation | Yes, executable | Checks evidenced register subsisting dates; actual priority and search validity still need current HMLR practice and human review |
+| Commercial property enquiries (CPSE) | Yes (specialist skill, publisher register, worksheet, optional local DOCX filler) | Publisher listings inspected 4 December 2026; authorised forms are obtained at point of use and no real matter was tested |
+| Supervised agent team and benchmark kit | Yes (ten roles, planner, handoff schemas, fictional eval cases, offline benchmark and provider adapters) | Synthetic graders and mock runs only; no live-model or solicitor-reviewed legal performance is established |
+| Structured PDF extraction | Yes, optional dependency | Local candidate tables and headings with size and resource limits; visual inspection of originals is required |
+| Formal verification (LeanConvey) | Experimental, narrow | Models selected evidence and deadline properties; a proof does not validate current law, input facts or the whole implementation |
 | Full DMS, access control, authenticated user actions | No | Integrate only after firm security design and approval |
 | Automatic exchange, payment, filing and third-party communications | Intentionally no | Requires explicit professional authorisation plus tool permissions |
 
