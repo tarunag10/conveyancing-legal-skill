@@ -12,6 +12,7 @@ This register tracks outstanding professional-verification work. An entry is **n
 | Building safety certificates and liability | Current Building Safety Act guidance and certificates | Per building/lease | pending |  |  | Certificate evidence and remediation liability require document review |
 | SDLT/LTT eligibility and reliefs | FA 2003, current HMRC/WRA guidance | Per purchaser and transaction | pending |  |  | The calculator is illustrative and refuses complex cases |
 | PG85/PG82 electronic dispositions | Current HMLR guides, notices and rules | Per execution method | pending |  |  | Provider timestamp process and lender acceptance need confirmation |
+| PG67/PG19 identity and counter-fraud certification | Current HMLR PG67, PG19 and PG82 guidance and Land Registration Rules 2003 rule 217A | Per identity check, restriction and certificate date | pending |  |  | Proposed guidance from the 15 December 2026 review; qualified practitioner approval pending and issue #47 remains open |
 | TA6/TA7 applicability | Current Law Society editions and guidance | Per instruction date | pending |  |  | Licensed form binaries and question-level provisions remain unverified |
 | Legal-pack assurance findings | Actual pack documents and local originals | Per matter | pending |  |  | Machine checks do not certify semantic legal correctness |
 | Source-watch changes | Publication snapshot and direct source | Per changed source | pending |  |  | A hash change is a review trigger, never an approval |
