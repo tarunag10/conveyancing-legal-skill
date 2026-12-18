@@ -1,7 +1,7 @@
-# v0.6.4 tag and publish runbook
+# v0.6.4 tag and publish runbook (historical)
 
-**Status:** prepared; not tagged or published.  
-**Scope:** tag the release commit that contains this runbook, let the release workflow rebuild and publish the ZIP, then verify the result. Tagging and publishing are separate human decisions.
+**Status:** historical; superseded by [`docs/RELEASE_RUNBOOK_0.6.10.md`](RELEASE_RUNBOOK_0.6.10.md). The `v0.6.4` tag and GitHub release already exist. The tag points at commit `abc8e52` and the release was published on 5 December 2026. That release predates this runbook and does not contain it; do not tag or publish v0.6.4 again.  
+**Scope:** the steps below are kept as the intended procedure from 9 December 2026 only. They were not the procedure used for the published v0.6.4 release.
 
 ## Preconditions
 
@@ -153,7 +153,7 @@ git ls-remote origin refs/tags/v0.6.4 'refs/tags/v0.6.4^{}'
 
 vc="$(mktemp -d)"
 git clone --depth 1 --branch v0.6.4 \
-  https://github.com/tarunag10/conveyancing-legal-skill.git "$vc/repo"
+  https://github.com/tarunag10/ew-conveyancing-legal.git "$vc/repo"
 cd "$vc/repo"
 
 python3 -m venv .venv
@@ -184,4 +184,5 @@ git status --porcelain
 
 - The local `dist/` ZIP is a verification build. The workflow rebuilds from the tag and publishes its own ZIP and checksum; use only those published assets.
 - The archive counts above apply only while the release commit contains 451 files other than this runbook, making 452 with it, and 89 directories. Recount after any further commit.
+- The published v0.6.4 ZIP was built from tag commit `abc8e52`, not from the commit described by this runbook. It contains 354 files, 72 directories and 426 `unzip -Z1` entries, and includes `docs/RELEASE_RUNBOOK_0.6.3.md`. Its SHA-256 is `20571a364e3eb8498058a16ae8f28a80441075920e80bde6af139ea2ecc9048b`.
 - Validation and tests are software checks only. They are not legal verification, lender approval or solicitor sign-off.
