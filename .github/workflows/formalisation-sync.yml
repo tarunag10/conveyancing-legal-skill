@@ -43,7 +43,7 @@ jobs:
           fi
           cat "$RUNNER_TEMP/leanconvey-changed-paths.txt"
           python -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/leanconvey-queue.json")); print("## LeanConvey review queue"); print("Candidate counts:", r["counts"]); print("Changed paths since technical baseline:", len(r["changed_paths_since_baseline"])); print("Review required for new/stale/removed entries or changed paths; no automated approval.")' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: leanconvey-review-queue
           path: |
