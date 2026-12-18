@@ -2,7 +2,7 @@
 
 **Historical inventory snapshot:** 24 November 2026  
 **ChatGPT plugin at historical snapshot:** EW Conveyancing Legal v0.4.4 (`plugins_6ae7e06cd0b48191be31abcdb78d6aa1`)  
-**GitHub repository:** `tarunag10/conveyancing-legal-skill`
+**GitHub repository:** `tarunag10/ew-conveyancing-legal` (renamed from `tarunag10/conveyancing-legal-skill`)
 
 ## Full file inventory reconciliation
 
